@@ -1,0 +1,507 @@
+{
+  "date": "2026-11-30",
+  "window_hours": 72,
+  "sections": {
+    "stock": [
+      {
+        "section": "stock",
+        "title": "FPIs make record Rs 1.54 lakh cr investment in Indian equities in Nov",
+        "source": "ET Markets",
+        "score": 8,
+        "time_ist": "29 Nov 12:11 PM",
+        "ts": "2026-11-29T06:41:27+00:00",
+        "link": "https://economictimes.indiatimes.com/markets/stocks/news/fpis-make-record-rs-1-54-lakh-cr-investment-in-indian-equities-in-nov/articleshow/136261495.cms",
+        "snippet": "November witnessed a remarkable rebound in foreign portfolio investments, with FPIs injecting a staggering Rs 1.54 lakh crore into Indian equities. This influx comes on the heels of previous months' outflows exceeding Rs 1 lakh crore. Strong domestic earnings..."
+      },
+      {
+        "section": "stock",
+        "title": "South Korea Stock Rescue Fund May Double as Talks Said to Begin",
+        "source": "Mint Markets",
+        "score": 7,
+        "time_ist": "29 Nov 12:45 PM",
+        "ts": "2026-11-29T07:15:59+00:00",
+        "link": "https://www.livemint.com/market/south-korea-stock-rescue-fund-may-double-as-talks-said-to-begin-11795936560252.html",
+        "snippet": "South Korea’s stock rescue fund could roughly double to 20 trillion won ($15 billion) as the financial industry weighs increasing its commitments and prepares for talks with financial regulators, local media reported."
+      },
+      {
+        "section": "stock",
+        "title": "India’s defence boom enters its next phase: Why BEL and Solar Industries are in focus",
+        "source": "ET Markets",
+        "score": 7,
+        "time_ist": "29 Nov 11:52 AM",
+        "ts": "2026-11-29T06:22:18+00:00",
+        "link": "https://economictimes.indiatimes.com/markets/stocks/news/indias-defence-boom-enters-its-next-phase-why-bel-and-solar-industries-are-in-focus/articleshow/136261182.cms",
+        "snippet": "India's defence sector is witnessing strong execution, rising indigenisation and a growing order pipeline, keeping Bharat Electronics and Solar Industries in focus. Motilal Oswal highlights opportunities across missile electronics, counter-drone systems,..."
+      },
+      {
+        "section": "stock",
+        "title": "MSCI Rejig Alert: Adani Green, Coforge, Groww, NTPC, LIC among stocks to see action on Monday, November 30 | Check list",
+        "source": "Mint Markets",
+        "score": 7,
+        "time_ist": "29 Nov 11:18 AM",
+        "ts": "2026-11-29T05:48:09+00:00",
+        "link": "https://www.livemint.com/market/stock-market-news/msci-rejig-alert-adani-green-coforge-groww-ntpc-lic-among-stocks-to-see-action-on-monday-november-30-check-list-11795928001522.html",
+        "snippet": "MSCI’s index changes, effective 30 Nov, are expected to drive buying and selling by passive funds. India’s Emerging Markets weight rises from 11.5% to 11.7%, potentially bringing $2 billion in inflows. Global Standard additions include LIC, Adani Green Energy..."
+      },
+      {
+        "section": "stock",
+        "title": "Stock split, Tech Mahindra bonus issue and other corporate actions to watch this week",
+        "source": "The Economic Times",
+        "score": 7,
+        "time_ist": "29 Nov 10:31 AM",
+        "ts": "2026-11-29T05:01:31+00:00",
+        "link": "https://news.google.com/rss/articles/CBMi7wFBVV95cUxQTHVBRm9wdkRuMF9JQlNxR1VtUnotcHdBZ3lwcExXdXJzT25ES05NZjRnMUFPWnEwNk5nSXdKeHBSQ3hCMmJyU1VVcG1kVkFhenlZemdUYlJITzVDNzMtS3g0bnBQc2s2d0tXc05sVW1iNXFTcEt1OW1qMkJ6cVFWRGlreHprNmVqSHphbXhIeWZIS2hCaDJ6bEZJc3dTQl92ejA5b09nRVduUmtxd0d4VnRZdmwtZ2lUWXlBd29sajAteG1vbTB2UEhoXy0zbUhDckl5d3JyYW1rVTBrZ2toWXdzT20wRC1fcTlkX3hGSdIB9AFBVV95cUxNbVlOZ1dGNDYxdnFZam5NNnpuRXVhdnRDcElsUjJ0RVNkTmhvMXU4ZTRKU1g5cWJDNldaNEZXTVhkTk1XY0xQWkVVU3NEdjF1S2gtSHFXMTZEbDRDVHBtNWRKZmpiTXhQbDM5Ql9GbHhoNl9zbGJrR1VnSUtfYW1ET1hSaGhTcU5TZWRTQlM3eWZiS3lpZ2tVTF93Nm1Idm9ac2hvMU1lbmlVNVQ4T25vallmREVVYmhfWVQ5Qm9NQTZEeENXQVF4WjBqa2ppMjE0Qy0wWlFmeXJ5b2hpSHBJUXB1WWFyQUJCazNjRlVWTEhnTlZ2?oc=5",
+        "snippet": "Stock split, Tech Mahindra bonus issue and other corporate actions to watch this week The Economic Times"
+      },
+      {
+        "section": "stock",
+        "title": "Can Nifty bounce back to record best month since 2020? 4 factors that will decide market mood this week",
+        "source": "The Economic Times",
+        "score": 7,
+        "time_ist": "29 Nov 10:27 AM",
+        "ts": "2026-11-29T04:57:38+00:00",
+        "link": "https://news.google.com/rss/articles/CBMihwJBVV95cUxPUm9mWlZwYllDQTg4YlJnZC11UVkxSmRNOW1tZTFCVDhweU9Rd2xtNXZtZHlPZ213ZF91VFNGLURpM1dMRjFLVlpfTl8xU3FCZ3BvWnowOTR4RjZzWHI1TEo0NHk3MzRzR1NjcEUzbUJ2ekYydUZXSUUxQWphYkNhc2IxeWNjUkZ5bkxrN25sb0d3c3ZfYmwtdktPLXRiMG5SelliRU5fSnRhT3hHRWx6S0R0Q0NNME5LWWlHQnVoRVNvbmUtNUJTMklBQktsdTJpZ1Y4eDFBOWtmZFZKSzZJM0p3Q3FjTnlrR1NkNzVObmhNRzAybnQyaTJxbEVia3BWaE5sWUUzQdIBjAJBVV95cUxOY3hUeVRLMThweHRJRk1OdnVGczV4VDJseVcwYWxvX0JGdlEyUzlkVmNwMnR3dU53cUZrX3REYU5TYkpycEJYajNhdFVwSmhSN0Z6ZmtBOFY5czc5dHpwdVhFaDNpMGlyNjYtNDZiZWlKSVhmdnJnT0NTRm52TUZMSmF0anZ4Vl8yLUNmV3hTX0lKRmM0cFBtZzgwWmdjM0Z3QTFhYXROdXJjWVlZYl81NkFWR2JRYVlhUVR1MHF3dm45NzdsQThSVkNnWlFlUVRSSVFOQVJMeHpoZGdmdUM4Y3BPeGR0ZEc0bW90T2JtOEM2cTRyNUJFX2MwVGF1dGhOTHRkV3FpXzVOelll?oc=5",
+        "snippet": "Can Nifty bounce back to record best month since 2020? 4 factors that will decide market mood this week The Economic Times"
+      },
+      {
+        "section": "stock",
+        "title": "Wall St nears $400M bond suit payout",
+        "source": "ET Markets",
+        "score": 7,
+        "time_ist": "29 Nov 10:01 AM",
+        "ts": "2026-11-29T04:31:44+00:00",
+        "link": "https://economictimes.indiatimes.com/markets/us-stocks/news/wall-st-nears-400m-bond-suit-payout/articleshow/136259664.cms",
+        "snippet": "Major Wall Street banks are nearing a settlement of more than $400 million in a long-running lawsuit alleging price-fixing in the municipal bond market. The case, led by municipalities including Philadelphia, involved several major lenders accused of..."
+      },
+      {
+        "section": "stock",
+        "title": "Blackstone sells 1.55% stake in IGI for Rs 280 crore to meet public shareholding norms",
+        "source": "ET Markets",
+        "score": 7,
+        "time_ist": "27 Nov 10:03 PM",
+        "ts": "2026-11-27T16:33:18+00:00",
+        "link": "https://economictimes.indiatimes.com/markets/stocks/news/blackstone-sells-1-55-stake-in-igi-for-rs-280-crore-to-meet-public-shareholding-norms/articleshow/136228297.cms",
+        "snippet": "Blackstone completed the sale of a 1.5 percent stake in International Gemological Institute through block deals. The transaction involved selling over 67.16 lakh shares at an average of Rs 417 each. As a result, Blackstone's holding decreased from 76.55..."
+      },
+      {
+        "section": "stock",
+        "title": "Rupee rally takes a hit as AI trade revival dents shares, currency sees weekly dip",
+        "source": "ET Markets",
+        "score": 7,
+        "time_ist": "27 Nov 03:53 PM",
+        "ts": "2026-11-27T10:23:05+00:00",
+        "link": "https://economictimes.indiatimes.com/markets/forex/rupee-rally-takes-a-hit-as-ai-trade-revival-dents-shares-currency-sees-weekly-dip/articleshow/136218142.cms",
+        "snippet": "The Indian rupee has seen a downturn against the US dollar, driven by a drop in local stocks and a rise in oil prices. Interestingly, foreign investments in Indian equities have rebounded, reaching approximately $16 billion this month. With growing interest..."
+      },
+      {
+        "section": "stock",
+        "title": "Archer Hospitality targets Rs 300 cr revenue, 750 keys by 2031; plans Rs 200 cr investment",
+        "source": "ET Markets",
+        "score": 6,
+        "time_ist": "29 Nov 12:10 PM",
+        "ts": "2026-11-29T06:40:08+00:00",
+        "link": "https://economictimes.indiatimes.com/markets/stocks/news/archer-hospitality-targets-rs-300-cr-revenue-750-keys-by-2031-plans-rs-200-cr-investment/articleshow/136261459.cms",
+        "snippet": "Archer Hospitality plans to invest around Rs 200 crore to increase its portfolio to 750 keys. The company will focus on expanding its Astor brand into boutique hotels while adding new properties. New hotels are being signed in Goa and a major expansion is..."
+      },
+      {
+        "section": "stock",
+        "title": "Upcoming IPOs: Sterlite, Svatantra among 8 firms cleared by SEBI; 2 withdraw, fundraise plans top ₹4,870 crore",
+        "source": "Mint Markets",
+        "score": 6,
+        "time_ist": "29 Nov 10:21 AM",
+        "ts": "2026-11-29T04:51:19+00:00",
+        "link": "https://www.livemint.com/market/ipo/upcoming-ipos-sterlite-svatantra-among-8-firms-cleared-by-sebi-2-withdraw-fundraise-plans-top-rs-4-870-crore-11795925300986.html",
+        "snippet": "SEBI cleared eight companies, including Sterlite Electric and Svatantra Microfin, to proceed with their IPO plans. Six others also received regulatory observations. Meanwhile, Bvishal Oil and Energy and Pentacle Consultants withdrew their proposed public..."
+      },
+      {
+        "section": "stock",
+        "title": "Mrugesh Trading shares surge 285% in 6 months, market cap nears ₹9,670 cr",
+        "source": "Business Standard",
+        "score": 6,
+        "time_ist": "29 Nov 09:35 AM",
+        "ts": "2026-11-29T04:05:25+00:00",
+        "link": "https://www.business-standard.com/markets/news/mrugesh-trading-shares-surge-285-in-6-months-market-cap-nears-9-670-cr-126112701256_1.html",
+        "snippet": "Shares of Mrugesh Trading Ltd have surged nearly 285 per cent in six months, climbing from Rs 34.78 to Rs 133.85, taking the company's market capitalisation to approximately Rs 9,670 crore even as its latest quarterly financial results show relatively modest..."
+      },
+      {
+        "section": "stock",
+        "title": "US markets week ahead: Investors eye jobs data, manufacturing & services reports; Salesforce & Marvell earnings in focus",
+        "source": "Mint Markets",
+        "score": 6,
+        "time_ist": "28 Nov 10:45 PM",
+        "ts": "2026-11-28T17:15:02+00:00",
+        "link": "https://www.livemint.com/market/stock-market-news/us-markets-week-ahead-investors-eye-jobs-data-manufacturing-services-reports-salesforce-marvell-earnings-11795885001393.html",
+        "snippet": "The upcoming economic releases will be among the final major data points for 2026, at a time when households, businesses and policymakers continue to grapple with persistent inflation"
+      },
+      {
+        "section": "stock",
+        "title": "Sebi weighs separate trading platform for shares of companies eyeing IPOs",
+        "source": "Business Standard",
+        "score": 6,
+        "time_ist": "28 Nov 07:13 PM",
+        "ts": "2026-11-28T13:43:13+00:00",
+        "link": "https://www.business-standard.com/markets/news/sebi-weighs-separate-trading-platform-for-shares-of-companies-eyeing-ipos-126112800679_1.html",
+        "snippet": "The platform would be limited to shares of companies preparing for an IPO and wouldn't extend to other unlisted companies, Sebi chariman said"
+      },
+      {
+        "section": "stock",
+        "title": "SEBI planning new exchange for pre-IPO shares; consultation paper soon? What we know from SEBI chief statement",
+        "source": "Mint Markets",
+        "score": 6,
+        "time_ist": "28 Nov 05:37 PM",
+        "ts": "2026-11-28T12:07:46+00:00",
+        "link": "https://www.livemint.com/market/stock-market-news/sebi-planning-a-new-exchange-for-pre-ipo-shares-consultation-paper-to-be-released-soon-says-chairman-tuhin-kanta-11795865814182.html",
+        "snippet": "Pandey further said the proposal is among several initiatives being examined in response to the rapid growth of India's IPO market over the past three to four years"
+      }
+    ],
+    "sector": [
+      {
+        "section": "sector",
+        "title": "BSE, NSE fine JSW Dulux Rs 5.8 lakh over alleged non-compliance with board composition rules",
+        "source": "ET Industry",
+        "score": 6,
+        "time_ist": "29 Nov 01:42 PM",
+        "ts": "2026-11-29T08:12:03+00:00",
+        "link": "https://economictimes.indiatimes.com/industry/cons-products/paints/bse-nse-fine-jsw-dulux-rs-5-8-lakh-over-alleged-non-compliance-with-board-composition-rules/articleshow/136262647.cms",
+        "snippet": "BSE and NSE have imposed a combined fine of Rs 5.8 lakh on JSW Dulux, formerly Akzo Nobel India, for alleged non-compliance with board composition requirements under SEBI's LODR regulations. The company said it is reviewing the notices and may seek a waiver,..."
+      },
+      {
+        "section": "sector",
+        "title": "Is owning the broader NBFC ecosystem better than owning one stock? 8 stocks from the NBFC space with upsid",
+        "source": "The Economic Times",
+        "score": 5,
+        "time_ist": "29 Nov 11:17 AM",
+        "ts": "2026-11-29T05:47:23+00:00",
+        "link": "https://news.google.com/rss/articles/CBMiqgJBVV95cUxNM1Z3eU5sRlBWS29hRmg0QmpnRzg2UmdtR3g0N0tLZHlJRTRfQnFNZHZPRmhIZ1dXT0diNER0bUxTTUhpbU5ycC0tckQxaEtrZC02V3BtSDRMU29sYjlOendWTnhjRE96VVVyX0h2NkZXYnN2a2J5SEV0ejZ1ck1iTW15OFdZY1dzYXh6RjNpYmw0Y2p3clV1aTRiUlRyX0hkMVV4aDJCcEJxZ1RiSlV4VjRDdXhUT0t6a1Z4U0hSeVJLSS13Y25mYzR3OThncHd5elhmU0V5b0wzNEYwaElUcEZpcFRUMHlpZmY1MHI5bHh0REhBaUJDVGx0WWF5eVRPV0dTd3NiOVFZc0R6T0E0d0g4REkycEdCLW5EbVdiOHBHT1V5MzdjNWl30gGvAkFVX3lxTE5MTEdUMU91QjBHYlhKbUdIRzRsVHVVa2h2aHZxbEJCVTk0anY2bFV3Rk1XWERhelVkMTN1R3duME83NUt4bHF1NWtrel9lbG0xcFY0cU5oOEZZcWNBMWdhbWoxQXdFV1k5dzR3YXRYR1JjRFFRM2p1d3d6Zzg3eTFrTWE1VGZKWmRDaFdidW1TbEUzWC13eUU0UDFkejhGeWQwTHJKcFUybUUxLXI1dUZ1RzRTTko0SWxMck03UjVtSEtMTG1vWXBWcmF5WVFPMnpWV2UyZEwxNnpndjgybmxlS1pSeUtRS0htejdUNXQxZEVpWjFDcWxEbGdqWXpvb2ZGbGdFeE94SFJPWjA1cnpWNnBGbllTNF9NSUNhaXFvY0lRYnNXRFkzZy1Pd0x6MA?oc=5",
+        "snippet": "Is owning the broader NBFC ecosystem better than owning one stock? 8 stocks from the NBFC space with upsid The Economic Times"
+      },
+      {
+        "section": "sector",
+        "title": "Sensex, Nifty Open Higher as IT Stocks Lead Gains Despite Weak Global Cues",
+        "source": "DD News",
+        "score": 5,
+        "time_ist": "29 Nov 09:18 AM",
+        "ts": "2026-11-29T03:48:14+00:00",
+        "link": "https://news.google.com/rss/articles/CBMioAFBVV95cUxPNDZVUXVuQzRKY2xPemlPZXJLRWxzbWxYbW9BUXlXZkk2WHJRS21iZ1NRVG16bXJLYVhTZkl4S2M0OXpzbFJZYnhfanFwV2tiSUlTUjJhelZqWEt4YUxoeXZxd2taWGVwOWFkWV9NUWNuc1g0dThoR0FJRmttYUhfMHRNcVY1LWowTzRtZFd2cDZCSzRLVWViQVBsTkM5ODh4?oc=5",
+        "snippet": "Sensex, Nifty Open Higher as IT Stocks Lead Gains Despite Weak Global Cues DD News"
+      },
+      {
+        "section": "sector",
+        "title": "India markets regulator examining Tata Steel-APL Apollo deal, sources say",
+        "source": "ET Industry",
+        "score": 5,
+        "time_ist": "27 Nov 04:02 PM",
+        "ts": "2026-11-27T10:32:37+00:00",
+        "link": "https://economictimes.indiatimes.com/industry/indl-goods/svs/steel/india-markets-regulator-examining-tata-steel-apl-apollo-deal-sources-say/articleshow/136218356.cms",
+        "snippet": "India's markets regulator, SEBI, is examining Tata Steel's acquisition of control in APL Apollo Tubes. The scrutiny follows investor concerns regarding the $3.5 billion transaction's structure and potential conflicts of interest. APL Apollo's minority..."
+      },
+      {
+        "section": "sector",
+        "title": "India says Volkswagen misrepresented rivals' import practices in $1.2 billion tax fight",
+        "source": "ET Industry",
+        "score": 4,
+        "time_ist": "29 Nov 12:55 PM",
+        "ts": "2026-11-29T07:25:41+00:00",
+        "link": "https://economictimes.indiatimes.com/industry/auto/auto-news/india-says-volkswagen-misrepresented-rivals-import-practices-in-1-2-billion-tax-fight/articleshow/136262012.cms",
+        "snippet": "Volkswagen faces a $1.2 billion tax demand from India regarding import practices of car parts. The Indian government alleges Volkswagen misrepresented its rivals' importation strategies to evade tariffs. The tax authority maintains that Volkswagen's..."
+      },
+      {
+        "section": "sector",
+        "title": "Shatabdi train gets a Made-in-UP innovation: Greater Noida company develops detachable brake discs that can help railway maintenance staff save 30-40 mins while replacing worn-out parts without lifting coaches",
+        "source": "ET Industry",
+        "score": 4,
+        "time_ist": "29 Nov 10:31 AM",
+        "ts": "2026-11-29T05:01:19+00:00",
+        "link": "https://economictimes.indiatimes.com/industry/transportation/railways/shatabdi-train-gets-a-made-in-up-innovation-which-saves-30-40-minutes-greater-noida-company-develops-detachable-brake-discs-that-can-help-maintenance-staff-replace-worn-out-parts-without-lifting-coaches-secures-railway-approval/slideshow/136259985.cms",
+        "snippet": "A Greater Noida company has developed a split brake disc for LHB coaches, the type Shatabdi trains run on. It has two detachable parts, so staff can replace it without lifting the coach. The company says this saves 30 to 40 minutes. RDSO gave manufacturing..."
+      },
+      {
+        "section": "sector",
+        "title": "KEC International bags new orders worth Rs 1,407 cr",
+        "source": "ET Industry",
+        "score": 4,
+        "time_ist": "28 Nov 07:01 PM",
+        "ts": "2026-11-28T13:31:32+00:00",
+        "link": "https://economictimes.indiatimes.com/industry/transportation/railways/kec-international-bags-new-orders-worth-rs-1407-cr/articleshow/136248236.cms",
+        "snippet": "KEC International announced securing new orders valued at Rs 1,407 crore in different business segments. The transmission and distribution segment includes projects in Africa and India, reinforcing the company's market presence. Additionally, orders for..."
+      },
+      {
+        "section": "sector",
+        "title": "Public Sector Banks' aggregate net profit soars to record Rs 1.09 lakh cr",
+        "source": "ET Industry",
+        "score": 4,
+        "time_ist": "28 Nov 05:25 PM",
+        "ts": "2026-11-28T11:55:46+00:00",
+        "link": "https://economictimes.indiatimes.com/industry/banking/finance/banking/public-sector-banks-aggregate-net-profit-soars-to-record-rs-1-09-lakh-cr/articleshow/136245915.cms",
+        "snippet": "Public sector banks achieved a 17 per cent growth in profitability during the first half of the financial year. Their aggregate net profit reached over Rs 1 lakh crore by September 30, 2026. Business across public sector banks exceeded Rs 300 lakh crore,..."
+      },
+      {
+        "section": "sector",
+        "title": "Delhi HC restrains Old Monk makers from bottling 'iQ' gin packaging similar to 'Greater Than' gin",
+        "source": "ET Industry",
+        "score": 3,
+        "time_ist": "28 Nov 03:37 PM",
+        "ts": "2026-11-28T10:07:36+00:00",
+        "link": "https://economictimes.indiatimes.com/industry/cons-products/liquor/delhi-hc-restrains-old-monk-makers-from-bottling-iq-gin-packaging-similar-to-greater-than-gin/articleshow/136243836.cms",
+        "snippet": "Delhi High Court issued an interim order against Mohan Meakin Limited regarding its 'iQ' gin packaging. The court found the packaging of 'iQ' gin confusingly similar to 'Greater Than' gin. It allowed Mohan Meakin Limited to continue using the mark 'IQ' for..."
+      },
+      {
+        "section": "sector",
+        "title": "Capital market industry hopes for relief in capital gains taxation in Budget 2027-28: Axis Capital MD",
+        "source": "ET Markets",
+        "score": 3,
+        "time_ist": "27 Nov 06:56 PM",
+        "ts": "2026-11-27T13:26:12+00:00",
+        "link": "https://economictimes.indiatimes.com/markets/stocks/news/capital-market-industry-hopes-for-relief-in-capital-gains-taxation-in-budget-2027-28-axis-capital-md/articleshow/136224186.cms",
+        "snippet": "The capital market industry is hoping for some relief in capital gains taxation, including a possible reduction in short-term capital gains tax, in the upcoming Union Budget 2027-28, said Lakha Nair, Managing Director and Head of Corporate Finance, Axis..."
+      }
+    ],
+    "global": [
+      {
+        "section": "global",
+        "title": "India markets regulator considering platform for trading pre-IPO shares",
+        "source": "Reuters",
+        "score": 7,
+        "time_ist": "28 Nov 08:52 PM",
+        "ts": "2026-11-28T15:22:08+00:00",
+        "link": "https://news.google.com/rss/articles/CBMivAFBVV95cUxOZFlEaUhickZwaDlUMWVJTjI0X3JBdTRhNmwyUTl5LWZOcUN0ZFo3VnZQYl9KRUFEcWRQTjVqSG1KMllFdGRwLUFCM095QVg4MjVHU2QzX3A3cWFaZC1jOWJ1aGFNS2Jrb3BFUGVTWENMT1BPajJGMm1YNG5kNnRIUXdaNzVqRjZaeWJrRzI1dTM0WjJFVkV2SHRwUUI2MXRWeU5lQkNHZG1wWHBQN2JtTzF5MXRER3pGdm9PZg?oc=5",
+        "snippet": "India markets regulator considering platform for trading pre-IPO shares Reuters"
+      },
+      {
+        "section": "global",
+        "title": "Armani heirs consider buying small slice of fashion house in stake sale",
+        "source": "Business Standard",
+        "score": 6,
+        "time_ist": "29 Nov 08:52 AM",
+        "ts": "2026-11-29T03:22:19+00:00",
+        "link": "https://news.google.com/rss/articles/CBMi0gFBVV95cUxNMUVNelowdDg2emJ3OUFXMmo1S0p4aUNYaDFVSHVzM1UwVlN6UE1xY1pIb3JxWlBMY1pzMUVLRmM5VkRGRTh4eGZmTjVRM1ZrUHI2SFRIaUlWUUFyOG5LZ2RuclRrRjZPaC1Ec1lMUy1jc1J4NVhTMWhQZGJlOG4zZWM4SGFzbzl4SG5VN2M5LUpRQktzUkVrZ0s1dDVnSHJFY21tdTkyRHIwTTZ2VkRRdWR2aVR1UnV4Q3NYSWZRYnpPZS1QbElmM19xTjNSeUg0YXfSAdcBQVVfeXFMTTBhWndtazRoNEZRSVRnbzlzSFRITGxhSF9KZ0NlaWNFYWxpUThYdG5rS0E2X1M4SUtrUGZxNV8wYm9oMUJIV2FHZ0dsU3VYc1BBR1pHNFN3S3VFdXVuamt2SmZNQVVLY1JFN3BReUpDcEd5Y2VHX0pjX3AtdXlOU3hvYjZtaVNMRVB4dWh4SUdiVV9GQV9BMnpZSzVaQjA4b18zaVNqNmI0TmloZWxmcTl3eWJNV0NJMjR1LTNER2l0aUFlTV9OblZNeU9SU1hadkVCOXhEa2s?oc=5",
+        "snippet": "Armani heirs consider buying small slice of fashion house in stake sale Business Standard"
+      },
+      {
+        "section": "global",
+        "title": "Markets Next Week: Sensex, Nifty snap four-week winning run; crude oil, RBI policy, GDP data in focus",
+        "source": "Business Today",
+        "score": 6,
+        "time_ist": "29 Nov 06:42 AM",
+        "ts": "2026-11-29T01:12:25+00:00",
+        "link": "https://news.google.com/rss/articles/CBMi9wFBVV95cUxQbnhXek9IYzRfWkVUTDhmVzNqY2pJdW1RbXZ5eTNwakdZOXV3WFdDSGRZN3BCLURwTGw1UFpnaDZ3Zm1RU2dWMm5SeC1TU0RrSnJBeFRWUFM0bTJYa2Y0RnJ3V1JyM1NKSWpsbHM3QXlJLVc0U3NTMFhmSWNhN0hBcE5sVEpDRU5CVDhwYlk3cmZrVVNqekU4QkFFOHA2Z3RBWlpMYVROY0F3djc3LXczWHhKMTh6b0VmNG9jMURoVjl0Vjh1YVZ0RkVNdjRRa0hPc0NTZjE3UU5PVm1pWkhnZ05veEViMTdyVFprMVZKRnlvdHBFV2pF0gH8AUFVX3lxTFB5MkZTS2pqbUlmdk1tOVVSSmVUQXo4TEdhRVl3N0pYYW5KcEtUYVV4SzF4NDVtRDl5VXhRRkVJamhYVGw4TzhWdC02WW1ub0V5aVA2ZzR1U0hrWWk3cklBOXkwU3ZnRXYzeGVKMGY0NlRjQnpLRnQ4X2U1OUNyekYxUkZWY2dldzNHd3RPWWZRRWF6SFJMVy1FZVdrSUNHQWJvb3hsRnZQVmFNS21BTnJjVHZvLUloeW9KVjJVdjJhdkZWLUJBeXlESncyZ1VJbXBOaklucThtNGJxZXphNFRQaUgtaE1jcmFZNFFVZFA5dkFwR3lCWmlTamRpTQ?oc=5",
+        "snippet": "Markets Next Week: Sensex, Nifty snap four-week winning run; crude oil, RBI policy, GDP data in focus Business Today"
+      },
+      {
+        "section": "global",
+        "title": "Gold pares gains as Fed hike risks linger, eyes first weekly rise in three weeks",
+        "source": "ET Markets",
+        "score": 5,
+        "time_ist": "28 Nov 09:22 AM",
+        "ts": "2026-11-28T03:52:36+00:00",
+        "link": "https://economictimes.indiatimes.com/markets/commodities/news/gold-pares-gains-as-fed-hike-risks-linger-eyes-first-weekly-rise-in-three-weeks/articleshow/136237788.cms",
+        "snippet": "Gold prices saw a notable uptick as investors seized the opportunity for bargain purchases, despite a robust US dollar and escalating yields causing some hesitance. After reaching a 15-month low recently, spot gold has recorded a potential weekly increase of..."
+      },
+      {
+        "section": "global",
+        "title": "IT, bank heavyweights drag markets down 1% amid rising crude oil prices",
+        "source": "Business Standard",
+        "score": 5,
+        "time_ist": "28 Nov 12:00 AM",
+        "ts": "2026-11-27T18:30:19+00:00",
+        "link": "https://www.business-standard.com/markets/news/it-bank-heavyweights-drag-markets-down-1-amid-rising-crude-oil-prices-126112701207_1.html",
+        "snippet": "Rising crude oil prices, rupee weakness and global uncertainties trigger a sharp sell-off in large-cap stocks, while mid- and small-caps remain resilient"
+      },
+      {
+        "section": "global",
+        "title": "Sensex, Nifty open higher tracking Asian gains and easing crude prices; realty leads sectoral rally",
+        "source": "DD News",
+        "score": 4,
+        "time_ist": "29 Nov 09:18 AM",
+        "ts": "2026-11-29T03:48:04+00:00",
+        "link": "https://news.google.com/rss/articles/CBMiwAFBVV95cUxNUU14UEpEM19tcXdxakY3VFN6R1hhOGktMjhnWU1Pc1hhU05KNmV3VENTTFNCZmhZYWgxYUh0Y01ZUTVsODEzam5QREpKOVNVendLdVIyZFFIWGZtZ1Y5eFNNOGZpWk5KV3IwVlUyY182M2czYVN0cDBPZ05kdURxSWMtbTlNbnRFNThJT0FwNElwSzRwMG5EZFVNNE4zd2xoelkxTkNNR0Jjd0s0ckltWTI2Y2RvZkNQVTJrUVRwaUs?oc=5",
+        "snippet": "Sensex, Nifty open higher tracking Asian gains and easing crude prices; realty leads sectoral rally DD News"
+      },
+      {
+        "section": "global",
+        "title": "Google interested in renting more computing capacity from SpaceX: Elon Musk",
+        "source": "Business Standard",
+        "score": 4,
+        "time_ist": "29 Nov 09:06 AM",
+        "ts": "2026-11-29T03:36:21+00:00",
+        "link": "https://news.google.com/rss/articles/CBMi2wFBVV95cUxOa2NGSlJHVURfemd0QzJONnlPNERISGxQZ25xaTlmbXZqX2txUnpiY3c0aElKVkVEVk93U3I0ZFlZZ1E0SHB4M3RxX2dYVXUzV3dWSU1KZm9xbjREek5OTVhlajlLS3dYNmRDbGxVaVhfaWtsTFctYl9uMFl0QkZ4WDNUT0g1M2ttU0NFcXRlY21ZdEVzYWVUMmhMcVhUMVFXQjZQbXF4RGc3aUhxTWxvMnJmNE1ydkJNcHo0cUxrOXhlZk9McjZlME53X1F3aWhHRnk1Q2g3N3Bkb3fSAdsBQVVfeXFMTmtjRkpSR1VEX3pndEMyTjZ5TzRESEhsUGducWk5Zm12al9rcVJ6YmN3NGhJSlZFRFZPd1NyNGRZWWdRNEhweDN0cV9nWFV1M1d3VklNSmZvcW40RHpOTk1YZWo5S0t3WDZkQ2xsVWlYX2lrbExXLWJfbjBZdEJGeFgzVE9INTNrbVNDRXF0ZWNtWXRFc2FlVDJoTHFYVDFRV0I2UG1xeERnN2lIcU1sbzJyZjRNcnZCTXB6NHFMazl4ZWZPTHI2ZTBOd19Rd2loR0Z5NUNoNzdwZG93?oc=5",
+        "snippet": "Google interested in renting more computing capacity from SpaceX: Elon Musk Business Standard"
+      },
+      {
+        "section": "global",
+        "title": "Gold, silver and platinum prices rise as demand for precious metals strengthens; key levels to watch",
+        "source": "Mint Markets",
+        "score": 4,
+        "time_ist": "28 Nov 08:27 PM",
+        "ts": "2026-11-28T14:57:37+00:00",
+        "link": "https://www.livemint.com/market/commodities/gold-silver-and-platinum-prices-rise-as-demand-for-precious-metals-strengthens-key-levels-to-watch-11795876887313.html",
+        "snippet": "The broader outlook for precious metals will depend on changes in investor sentiment, movements in the US dollar and Treasury yields, and developments in global financial markets"
+      },
+      {
+        "section": "global",
+        "title": "Africa’s richest man takes $47 billion refinery gamble to the stock market",
+        "source": "The Financial Express",
+        "score": 4,
+        "time_ist": "28 Nov 05:53 PM",
+        "ts": "2026-11-28T12:23:57+00:00",
+        "link": "https://news.google.com/rss/articles/CBMixwFBVV95cUxOMXdQR3pGaU5OcUhQaEZzbmVVZ05fbDJkME9aU2RCZ0I2MXVqODBSMDRsVmlJZnlucnVJVllnV1pycXowVzRfbW9HeldyVEJUSlE5QW5YX2lXV3Etd2cxSUcwODRFaXhrM0lucWI3Rm54ekRFbjdGR08xMFlIOXRDS2dWOTJSRmhiRVU4SDlOUmFBanlOMnhuTDJZSkhLbHpQQWlzZUFfYzc1cDROYWhOT2tOaEtFbGRSV3RtZmNRWnR2enREenJJ0gHOAUFVX3lxTE1PXzJ0ZGkyWHRXZERIb3NrbTVHTC1lTS13SUFKeFdlZUo2RU5NaXFfb2g4RTk0SnR3c056bUQ4RkxMeHJDUFdYTG1CMkExMnNzajBVSWtJc3VxbkpNNlhNZVBFWUJ3TzZBMmduYzZXRVlmLTh6Vk5ud05ieTNLMGM5RVRFUTlWVG40Z2c2VGpiUmRiQ1JzVHZjWDJXSWhZUC1Za21nVlZMVGQ1bmhLRG9YemVGcjRNdU0ta0RGVnl5YllKSmhrMlR1T0ViekN3?oc=5",
+        "snippet": "Africa’s richest man takes $47 billion refinery gamble to the stock market The Financial Express"
+      },
+      {
+        "section": "global",
+        "title": "Gold jewellery in UAE: Who buys it and what holds shoppers back? Key findings from World Gold Council",
+        "source": "Mint Markets",
+        "score": 4,
+        "time_ist": "28 Nov 05:04 PM",
+        "ts": "2026-11-28T11:34:15+00:00",
+        "link": "https://www.livemint.com/market/commodities/gold-jewellery-in-uae-who-buys-it-and-what-holds-shoppers-back-key-findings-from-world-gold-council-11795862397741.html",
+        "snippet": "The World Gold Council’s findings highlight that gold jewellery remains desirable in the UAE market, yet everyday concerns about price, authenticity, and usability continue to shape purchase decisions for domestic buyers and tourists alike."
+      }
+    ],
+    "geopolitics": [
+      {
+        "section": "geopolitics",
+        "title": "Iran rial hits record low near 3 million per dollar as inflation, sanctions bite",
+        "source": "Reuters",
+        "score": 6,
+        "time_ist": "29 Nov 01:04 AM",
+        "ts": "2026-11-28T19:34:42+00:00",
+        "link": "https://news.google.com/rss/articles/CBMiuwFBVV95cUxOVlV3UUQ5MlRjNWZ3b0VrRGVEa05LYXA4NEtwUjMyMTZlZlVLdWZtZWpkdUViLWNvem9QZU5kN2JuNnhwWHhCNmVuRU1xcllPV2FqZGlhbVRwVHItZ1BsMkNZR25FMXFnVXFrR1hVS0hVLUw4c3lleFp1NlM4RU5lTHRoUldFVE4zbllNbmtadFhuOEJ0ZmwxR09ob3pmY0VOWWF0MTYzdTNFUDB0Ml9HSXhDUllEd0g2c0hr?oc=5",
+        "snippet": "Iran rial hits record low near 3 million per dollar as inflation, sanctions bite Reuters"
+      },
+      {
+        "section": "geopolitics",
+        "title": "India's Russian oil imports slide as Middle East supplies recover, refiners diversify crude sourcing",
+        "source": "ET Industry",
+        "score": 5,
+        "time_ist": "29 Nov 10:25 AM",
+        "ts": "2026-11-29T04:55:31+00:00",
+        "link": "https://economictimes.indiatimes.com/industry/energy/oil-gas/indias-russian-oil-imports-slide-as-middle-east-supplies-recover-refiners-diversify-crude-sourcing/articleshow/136259788.cms",
+        "snippet": "India's imports of Russian crude oil decreased significantly from July to November as prices and geopolitical risks changed. Traditional suppliers like Saudi Arabia and Iraq have increased their market share amid better availability. While some refiners, such..."
+      },
+      {
+        "section": "geopolitics",
+        "title": "2026 Taiwan elections results: Who has won as China sends warplanes; here's the latest",
+        "source": "The Economic Times",
+        "score": 5,
+        "time_ist": "28 Nov 07:30 PM",
+        "ts": "2026-11-28T14:00:37+00:00",
+        "link": "https://news.google.com/rss/articles/CBMi3wFBVV95cUxQRXAtbHViQU5VWjh3b2FhWEJvV1VmcEFJaWJLNXNIUmFTdEFNdVF3NE1teXlmblZRSy0xWGFIZlZuQzJjQldzdmFaSFFRam5GZkxGMTZrbGw0WFV0eC1BMUpKOWtnemNTbFQzWklaeFZFMEZmWUFQU1lFSlJjQ09fUnJfc0xqbzA3OW1xZVdUOHNXSkUzTi1FV2dSRWhYN0wxUU5HSU1uM1dfbGVGNkdmYkdIeW5sVm14dmNJSEdIODQ1dkRTVENZRzFpbjIwTm9SSnBMV2YzSE5MbW1MbDA40gHkAUFVX3lxTFAtT1lTbGhvdFFucF9xZEtET0xOSHI3N1dmelNMOU11SG9yMHJrV3RFRTZVSE05ZExNV0NnR1hyc2ZlNm1CTThVZlVseWYzUmx4NlVXdnVDeDFLYnpvU0xkNUdQZXN0SENET2otU183OXJVR3BkQVYzdDlSN0M5QmdVeTZZdmpUbjRJczE2bmxSbU5RS0s5TE5ocmdPUUl2TjdmRlFwbkc4OW1CWXMxZnlOWUI5UjJTR2tjVG9keHhJeVZvWW9xN0IybXM3ZGJCOEV6R25kYzdXZVdGel82OXBBdURRaw?oc=5",
+        "snippet": "2026 Taiwan elections results: Who has won as China sends warplanes; here's the latest The Economic Times"
+      },
+      {
+        "section": "geopolitics",
+        "title": "Iran's alleged use of Starlink against US forces sparks security concerns",
+        "source": "Business Standard",
+        "score": 4,
+        "time_ist": "29 Nov 12:28 PM",
+        "ts": "2026-11-29T06:58:48+00:00",
+        "link": "https://news.google.com/rss/articles/CBMi2gFBVV95cUxNbktITHNNTTd3T3J4bF91WUxhY0JwYTh1bkhrSGllVUtUeHdqRmV4dk1uNDFlQ2pkNC1ubjhOaU9uelNiUDVKQkhNU21KMFVHU19OaC15aTFKemE1dURzaDhaODdjeHlMWFBhSTBCWjNuNFZkMXNqczZmTGhWRW1jSGRHYkgycEJaVkI0dkJWNE5kc3d0LVNsMkZTd1BDLXhMaFVyZl9CMDAwbjJaa1VWM0JtUDlEdy1jV2ZQR0Jib24tQTUxMDQ1bFc4WTl0VlQ0SldIRGRsYldlQdIB2gFBVV95cUxNbktITHNNTTd3T3J4bF91WUxhY0JwYTh1bkhrSGllVUtUeHdqRmV4dk1uNDFlQ2pkNC1ubjhOaU9uelNiUDVKQkhNU21KMFVHU19OaC15aTFKemE1dURzaDhaODdjeHlMWFBhSTBCWjNuNFZkMXNqczZmTGhWRW1jSGRHYkgycEJaVkI0dkJWNE5kc3d0LVNsMkZTd1BDLXhMaFVyZl9CMDAwbjJaa1VWM0JtUDlEdy1jV2ZQR0Jib24tQTUxMDQ1bFc4WTl0VlQ0SldIRGRsYldlQQ?oc=5",
+        "snippet": "Iran's alleged use of Starlink against US forces sparks security concerns Business Standard"
+      },
+      {
+        "section": "geopolitics",
+        "title": "China-Taiwan 'reunification' cannot be stopped after election, Beijing warns",
+        "source": "ET World",
+        "score": 4,
+        "time_ist": "29 Nov 07:44 AM",
+        "ts": "2026-11-29T02:14:39+00:00",
+        "link": "https://economictimes.indiatimes.com/news/international/world-news/china-taiwan-reunification-cannot-be-stopped-after-election-beijing-warns/articleshow/136258372.cms",
+        "snippet": "China has reiterated that Taiwan's reunification with the mainland is inevitable, responding to Taiwan's local election results in which the ruling Democratic Progressive Party (DPP) expanded its control of city and county governments but lost the Taipei..."
+      },
+      {
+        "section": "geopolitics",
+        "title": "Taiwan's ruling party wins six local seats; analyst says opposition KMT chair's pro-China stance may have hurt party: Report",
+        "source": "ET World",
+        "score": 4,
+        "time_ist": "29 Nov 06:58 AM",
+        "ts": "2026-11-29T01:28:44+00:00",
+        "link": "https://economictimes.indiatimes.com/news/international/world-news/taiwans-ruling-party-wins-six-local-seats-analyst-says-opposition-kmt-chairs-pro-china-stance-may-have-hurt-party-report/articleshow/136258152.cms",
+        "snippet": "Taiwan's ruling Democratic Progressive Party (DPP) won 10 of the 22 city and county leadership positions in Saturday's local elections, gaining six additional seats, while the opposition Kuomintang (KMT) secured 11 and retained Taipei. The results saw the DPP..."
+      },
+      {
+        "section": "geopolitics",
+        "title": "From war premium to demand concerns: What is driving the sharp fall in crude oil prices?",
+        "source": "ET Markets",
+        "score": 4,
+        "time_ist": "28 Nov 10:35 AM",
+        "ts": "2026-11-28T05:05:56+00:00",
+        "link": "https://economictimes.indiatimes.com/markets/commodities/news/from-war-premium-to-demand-concerns-what-is-driving-the-sharp-fall-in-crude-oil-prices/articleshow/136238953.cms",
+        "snippet": "Crude oil prices have fallen sharply from their September highs as geopolitical risk premiums fade and concerns over oversupply and slowing demand take centre stage. Rising production from non-OPEC countries, resilient Middle Eastern exports and weaker..."
+      },
+      {
+        "section": "geopolitics",
+        "title": "OPEC+ set to keep oil production targets steady: Report",
+        "source": "ET Markets",
+        "score": 4,
+        "time_ist": "28 Nov 12:16 AM",
+        "ts": "2026-11-27T18:46:42+00:00",
+        "link": "https://economictimes.indiatimes.com/markets/commodities/opec-set-to-keep-oil-production-targets-steady-report/articleshow/136232084.cms",
+        "snippet": "OPEC+ is expected to maintain its production targets for Q1 2027, despite complexities arising from conflicting member production estimates and the ongoing Iran conflict. As the group reassesses its capacity data, some members voice their concerns over the..."
+      }
+    ],
+    "regulatory": [
+      {
+        "section": "regulatory",
+        "title": "Thirty First Meeting of the Standing Advisory Committee (SAC) to Review the Flow of Credit to the MSME Sector in Kolkata on November 27, 2026",
+        "source": "RBI",
+        "score": 6,
+        "time_ist": "27 Nov 06:25 PM",
+        "ts": "2026-11-27T18:25:00+05:30",
+        "link": "https://www.rbi.org.in/scripts/BS_PressReleaseDisplay.aspx?prid=64059",
+        "snippet": "The 31st meeting of the Standing Advisory Committee (SAC) to review the flow of credit to micro, small and medium enterprises (MSMEs) was held in Kolkata on November 27, 2026. Shri Swaminathan J, Deputy Governor, Reserve Bank of India (RBI), chaired the..."
+      },
+      {
+        "section": "regulatory",
+        "title": "Government Stock - Full Auction Results",
+        "source": "RBI",
+        "score": 6,
+        "time_ist": "27 Nov 03:35 PM",
+        "ts": "2026-11-27T15:35:00+05:30",
+        "link": "https://www.rbi.org.in/scripts/BS_PressReleaseDisplay.aspx?prid=64056",
+        "snippet": "(Amount in ₹ Crore) Auction Results 6.20% GS 2029 6.57% GS 2033 7.63% GS 2056 7.50% GOI SGrB 2056 I. Notified Amount 9,000 12,000 9,000 3,000 II. Competitive Bids Received (i) Number 85 160 192 65 (ii) Amount 13,785.200 22,948.200 23,095.000 8,723.000 III...."
+      },
+      {
+        "section": "regulatory",
+        "title": "RBI Issues Amendment Directions on ‘Suspected Money Mule Accounts to Prevent Cyber-enabled Financial Frauds’",
+        "source": "RBI",
+        "score": 5,
+        "time_ist": "27 Nov 08:45 PM",
+        "ts": "2026-11-27T20:45:00+05:30",
+        "link": "https://www.rbi.org.in/scripts/BS_PressReleaseDisplay.aspx?prid=64062",
+        "snippet": "The Reserve Bank had issued the draft Reserve Bank of India (Know Your Customer) Amendment Directions, 2026 on September 11, 2026, for seeking feedback from stakeholders. The draft Amendment Directions proposed a Standard Operating Procedure (SOP) laying down..."
+      },
+      {
+        "section": "regulatory",
+        "title": "RBI to conduct Overnight Variable Rate Repo (VRR) auction under LAF on November 30, 2026",
+        "source": "RBI",
+        "score": 5,
+        "time_ist": "27 Nov 07:45 PM",
+        "ts": "2026-11-27T19:45:00+05:30",
+        "link": "https://www.rbi.org.in/scripts/BS_PressReleaseDisplay.aspx?prid=64061",
+        "snippet": "On a review of current and evolving liquidity conditions in the near term, it has been decided to conduct a Variable Rate Repo (VRR) auction on Monday, November 30, 2026, as under: Sl. No. Notified Amount (₹ crore) Tenor (day) Window Timing Date of Reversal 1..."
+      },
+      {
+        "section": "regulatory",
+        "title": "Result of the 3-day Variable Rate Repo (VRR) auction held on November 27, 2026",
+        "source": "RBI",
+        "score": 5,
+        "time_ist": "27 Nov 10:25 AM",
+        "ts": "2026-11-27T10:25:00+05:30",
+        "link": "https://www.rbi.org.in/scripts/BS_PressReleaseDisplay.aspx?prid=64054",
+        "snippet": "Tenor 3-day Notified Amount (in ₹ crore) 75,000 Total amount of bids received (in ₹ crore) 1,35,656 Amount allotted (in ₹ crore) 75,006 Cut off Rate (%) 5.60 Weighted Average Rate (%) 5.66 Partial Allotment Percentage of bids received at cut off rate (%) 0.42..."
+      },
+      {
+        "section": "regulatory",
+        "title": "Auction of State Government Securities",
+        "source": "RBI",
+        "score": 4,
+        "time_ist": "27 Nov 07:00 PM",
+        "ts": "2026-11-27T19:00:00+05:30",
+        "link": "https://www.rbi.org.in/scripts/BS_PressReleaseDisplay.aspx?prid=64060",
+        "snippet": "The following State Governments have offered to sell stock by way of auction, for an aggregate amount of ₹21,200 Crore (Face Value). Sr No State/UT Amount to be raised (₹ Crore) Additional Borrowing (Greenshoe) Option (₹ Crore) Tenor (Year) Type of Auction 1...."
+      }
+    ],
+    "own": []
+  }
+}

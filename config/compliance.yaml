@@ -1,0 +1,66 @@
+# SEBI (Research Analysts) Regulations 2014 (as amended Dec 2024), Guidelines for
+# RAs (8 Jan 2025), MITC (17 Feb 2025), Investor Charter, Advertisement Code
+# (5 Apr 2023, clarified 24 Oct 2024). Everything in the email's
+# "Important disclosures" block comes from this file.
+# Fields marked [FILL] must be completed before go-live; the gate blocks
+# sending while any [FILL] remains.
+
+entity:
+  name: "Stockizen Research"
+  registration_type: "Partnership firm"
+  sebi_registration_no: "INH000017675"
+  bse_enlistment_no: "BSE/RA/25072024/6309"   # as shown on stockizenresearch.com; BSE is the RAASB
+  registered_office: "504, 5th Floor, REGALIA, Plot No. 56C, Domestic Tariff Area (DTA), GIFT City, Gandhinagar - 382355, Gujarat"
+  phone: "+91 87991 67391"
+  email: "stockizen2601@gmail.com"
+  website: "https://www.stockizenresearch.com"
+  principal_officer: "CA Vivek Khatri"
+  compliance_officer: { name: "CA Nikunj Vagadiya", email: "stockizen2601@gmail.com", phone: "+91 87991 67391" }
+  grievance_officer:  { name: "CA Nikunj Vagadiya", email: "grievance.stockizenresearch@gmail.com", phone: "+91 87991 67391" }
+
+links:
+  disclaimer: "https://www.stockizenresearch.com/disclaimer"
+  mitc: "https://www.stockizenresearch.com/termsandconditions"        # Terms & Conditions (MITC-SEBI)
+  investor_charter: "https://www.stockizenresearch.com/investor-charter"
+  complaints_data: "https://www.stockizenresearch.com/investor-charter"   # [ADD] monthly complaints table is required; not on the site yet
+  grievance: "https://www.stockizenresearch.com/grievanceredressal"
+  privacy_policy: "https://www.stockizenresearch.com/privacyPolicy"
+  refund_policy: "https://www.stockizenresearch.com/refundpolicy"
+  code_of_conduct: "https://www.stockizenresearch.com/codeofconduct"
+  scores: "https://scores.sebi.gov.in"
+  odr: "https://smartodr.in"
+  sebi_ra_list: "https://www.sebi.gov.in/sebiweb/other/OtherAction.do?doRecognisedFpi=yes&intmId=14"
+
+# Regulation 19 conflict-of-interest disclosures. Keep current: list NSE symbols
+# where Stockizen Research, its partners/employees, associates or their
+# relatives have a financial interest. The email automatically discloses it
+# next to any named company that appears here. Update by the first working day
+# of every month (1% test is as of the preceding month end); the gate blocks
+# sending if this date is more than 35 days old.
+conflicts:
+  last_reviewed: "2026-12-03"     # re-confirm holdings and update this by the 1st working day of each month
+  financial_interest: []               # e.g. ["TECHM", "WELCORP"]
+  one_percent_or_more: []              # actual/beneficial ownership >= 1% at last month end
+  compensation_last_12m: []            # received compensation / benefits from the company
+  officer_director_employee: []        # served as officer, director or employee
+  managed_public_offer_12m: []         # managed or co-managed a public offer
+  market_making: []                    # engaged in market making
+  other_material_conflict: ""          # free text, "" if none
+
+# Regulation 19(vii) / RA Guidelines Jan 2025: disclose the extent of AI use.
+# Keep this TRUE to how the issue is actually produced.
+ai_use: >-
+  This newsletter is prepared using AI tools (Claude by Anthropic). Code collects
+  market data from third-party feeds; AI collects and summarises public news,
+  drafts the commentary and runs automated compliance checks.
+  Issues are generated and sent automatically, without manual review, after
+  passing the automated compliance checks. Responsibility for the
+  content rests solely with Stockizen Research.
+
+# No services/promotional block in the email (removed Dec 2026), so no BSE
+# advertisement approval is needed for it. Blog links point to our own site.
+
+# If Stockizen is registered as a part-time RA (other services under the same
+# entity), SEBI requires a prominent note that those services are outside SEBI's
+# purview. Leave "" if not applicable.
+part_time_ra_note: ""

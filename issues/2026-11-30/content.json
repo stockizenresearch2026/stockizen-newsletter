@@ -1,0 +1,216 @@
+{
+ "subject": "Nifty game plan: 25,694 pivot, 25,479 floor",
+ "preheader": "Positive cues, hedged FIIs, MSCI changes at the close. Levels, scenarios and stocks in focus for Monday.",
+ "market_view": {
+  "headline": "Cues lean positive, but FIIs are hedged. Above 25,694 the bulls stay in charge; below 25,479 the caution flag goes up.",
+  "summary": "Nifty stays above its 20-DMA (24,870) and 50-DMA (23,660), so the structure is intact. Overnight cues lean positive; the drags are a weaker rupee and a PCR that slid to 0.69.",
+  "watch": [
+   "Nifty pivot 25,694; support 25,479 (S1), resistance 25,822 (R1)",
+   "Options for the 1 Dec expiry: call wall 26,000, put base 25,000",
+   "Unusual volumes likely in MSCI names and in Tech Mahindra (ex-bonus)"
+  ]
+ },
+ "index_view": {
+  "NIFTY": "Uptrend intact: Friday's dip still left Nifty above its 20-DMA. Today's zone runs from S1 25,479 to R1 25,822.",
+  "BANKNIFTY": "Fell less than Nifty and stays well above its 20-DMA; an average daily range of 1,229 pts means both S1 and R1 can come into play."
+ },
+ "sector_take": "",
+ "global_take": "",
+ "news": {
+  "stock": [],
+  "sector": [],
+  "global": [],
+  "geopolitics": [],
+  "regulatory": [
+   {
+    "headline": "RBI tightens KYC rules to tackle money mule accounts",
+    "why_it_matters": "Banks take on stricter monitoring duties: more compliance work, less fraud risk.",
+    "source": "RBI",
+    "link": "https://www.rbi.org.in/scripts/BS_PressReleaseDisplay.aspx?prid=64062"
+   },
+   {
+    "headline": "RBI runs an overnight variable rate repo auction today",
+    "why_it_matters": "Short-term liquidity support helps keep money-market rates steady ahead of the policy meeting.",
+    "source": "RBI",
+    "link": "https://www.rbi.org.in/scripts/BS_PressReleaseDisplay.aspx?prid=64061"
+   }
+  ]
+ },
+ "articles": [],
+ "poll": {
+  "question": "What do you check first before the market opens?",
+  "options": [
+   "GIFT Nifty",
+   "FII/DII flows",
+   "Global markets",
+   "Nothing, I just wait"
+  ]
+ },
+ "intro": [
+  "Good morning.",
+  "Imagine a cricket match where the overseas players keep scoring, but the scoreboard still slips because the home batsmen keep walking back. That's the Indian market right now."
+ ],
+ "signoff_ask": "Is 25,479 the level you're watching today, or a different one? Hit reply and tell me.",
+ "five_things": [
+  {
+   "title": "Foreign buying streak on the line",
+   "text": "FPIs put a record ₹1.54 lakh crore into Indian equities in November (NSDL data, includes IPOs).",
+   "why": "This money powered the rally; a slowdown is the main risk.",
+   "link": "https://economictimes.indiatimes.com/markets/stocks/news/fpis-make-record-rs-1-54-lakh-cr-investment-in-indian-equities-in-nov/articleshow/136261495.cms",
+   "watch": "Monday's provisional FII number at about 7 pm: a 14th straight buy day keeps the support intact."
+  },
+  {
+   "title": "Cheaper oil, firmer Wall Street",
+   "text": "Wall Street closed Friday higher and crude eased, both helpful for India's open.",
+   "why": "Cheaper oil eases India's import bill and helps the open.",
+   "link": "",
+   "watch": "Whether the overnight strength carries into Nifty's first hour."
+  },
+  {
+   "title": "MSCI changes take effect today",
+   "text": "Index changes affecting Adani Green, Coforge, Groww, NTPC and LIC take effect at today's close.",
+   "why": "Passive funds rebalance at the close: expect heavy volumes and sharp swings.",
+   "link": "https://www.livemint.com/market/stock-market-news/msci-rejig-alert-adani-green-coforge-groww-ntpc-lic-among-stocks-to-see-action-on-monday-november-30-check-list-11795928001522.html",
+   "watch": "Heavy volumes in MSCI names in the last 30 minutes as passive funds rebalance."
+  },
+  {
+   "title": "US tariff overhang returns",
+   "text": "Reports flagged a proposed 25% US tariff on Indian goods, which could fall toward about 17% if a trade deal is finalised.",
+   "why": "Textile, chemical and capital-goods exporters carry the headline risk.",
+   "link": "",
+   "watch": "Any official word on the US tariff: export-heavy sectors will react first."
+  },
+  {
+   "title": "SEBI plans a home for pre-IPO shares",
+   "text": "SEBI is considering a regulated platform for trading shares of companies before they list.",
+   "why": "It could bring the informal unlisted-share market under SEBI oversight.",
+   "link": "https://www.livemint.com/market/stock-market-news/sebi-planning-a-new-exchange-for-pre-ipo-shares-consultation-paper-to-be-released-soon-says-chairman-tuhin-kanta-11795865814182.html",
+   "watch": "Unlisted-share platforms and recently listed IPO stocks for sentiment."
+  }
+ ],
+ "term": {
+  "term": "Put-call ratio (PCR)",
+  "explain": "Open interest in put options divided by open interest in call options. Above 1 means more puts are open, often read as traders hedging or expecting support; a sharp fall, like Friday's slide to 0.69, means calls are being added faster. Read it with price, never alone."
+ },
+ "reading": [
+  {
+   "title": "India's Russian oil imports slide as Middle East supplies recover",
+   "why": "How Indian refiners are reshuffling where their crude comes from.",
+   "link": "https://economictimes.indiatimes.com/industry/energy/oil-gas/indias-russian-oil-imports-slide-as-middle-east-supplies-recover-refiners-diversify-crude-sourcing/articleshow/136259788.cms"
+  },
+  {
+   "title": "Iran rial hits a record low as inflation and sanctions bite",
+   "why": "A view into the economic pressure building inside a key oil producer.",
+   "link": "https://news.google.com/rss/articles/CBMiuwFBVV95cUxOVlV3UUQ5MlRjNWZ3b0VrRGVEa05LYXA4NEtwUjMyMTZlZlVLdWZtZWpkdUViLWNvem9QZU5kN2JuNnhwWHhCNmVuRU1xcllPV2FqZGlhbVRwVHItZ1BsMkNZR25FMXFnVXFrR1hVS0hVLUw4c3lleFp1NlM4RU5lTHRoUldFVE4zbllNbmtadFhuOEJ0ZmwxR09ob3pmY0VOWWF0MTYzdTNFUDB0Ml9HSXhDUllEd0g2c0hr?oc=5"
+  }
+ ],
+ "chain": {
+  "title": "Crude cools",
+  "steps": [
+   "Brent crude eases sharply",
+   "India's oil import bill gets lighter",
+   "Oil importers need fewer dollars, which can cushion the rupee",
+   "Input costs ease for fuel-heavy businesses"
+  ],
+  "helps": [
+   "Oil marketing companies",
+   "Paints and chemicals",
+   "Airlines",
+   "Tyres and auto ancillaries"
+  ],
+  "hurts": [
+   "Upstream oil producers",
+   "Oil-linked services"
+  ]
+ },
+ "tldr": [
+  "Index bias: Positive (+6). Nifty's uptrend is intact after Friday's 1.07% dip.",
+  "Flows verdict: Cautious. FIIs bought in cash but stay 22.1% long in index futures.",
+  "Key zone: support 25,479, resistance 25,822; options put base 25,000.",
+  "Today: MSCI changes kick in, Tech Mahindra trades ex-bonus."
+ ],
+ "number": {
+  "figure": "13",
+  "label": "Straight sessions of FII net buying",
+  "context": "Foreign investors kept buying even as Nifty fell 1.07% on Friday, while domestic institutions sold ₹556.42 crore."
+ },
+ "article": {
+  "title": "FIIs vs DIIs: who's right?",
+  "kicker": "Foreign funds bought for 13 straight sessions. Domestic funds sold. The index fell anyway.",
+  "sections": [
+   {
+    "h": "What happened",
+    "p": "Foreign institutional investors (FIIs) bought ₹1,634.33 crore of Indian shares on Friday, their 13th straight day of net buying. Domestic institutions (DIIs), mostly mutual funds and insurers, sold ₹556.42 crore. Yet Nifty fell 1.07%, with IT and auto stocks leading the drop."
+   },
+   {
+    "h": "Why it matters",
+    "p": "When two big buyers pull in opposite directions, the index often stalls. FIIs tend to buy the largest, most liquid stocks, so their money props up the headline index. DIIs selling after a strong month usually means profit-taking or cash for redemptions, not a crash call. The tug-of-war explains why the index can wobble even when one side keeps buying."
+   },
+   {
+    "h": "What to watch",
+    "p": "Watch tomorrow's provisional FII/DII data. If foreign buying slows while domestic selling continues, the 25,479 support zone is the first test. If FIIs keep buying, Friday's dip may simply be a pause."
+   }
+  ],
+  "takeaway": "Flows explain the mood; price confirms it. Track both, not one.",
+  "link": "",
+  "brief": {
+   "happened": "FIIs bought for a 13th straight session while DIIs sold ₹556.42 crore, and Nifty still fell 1.07%.",
+   "matters": "When the two biggest buyers pull in opposite directions, the index tends to stall even if one side keeps buying.",
+   "watch": "If foreign buying slows while domestic selling continues, 25,479 is the first test."
+  }
+ },
+ "flows_take": "FIIs bought ₹1,634.33 crore in the cash market but hold only 22.1% of their index-futures positions on the long side and added shorts on Friday. Buying shares while shorting index futures is a classic hedge: it shows interest in Indian stocks but caution about the index in the near term.",
+ "bottom": {
+  "market": "Base case: a firm open; let Nifty prove it can hold the 25,694 pivot before trusting any rally, and respect 25,479 if it breaks.",
+  "flows": "Cash buying can cushion dips, but the futures hedge means rallies near 25,822 may meet selling.",
+  "stocks": "Order-win names may see early volume; let the first 15 minutes settle before reading the move."
+ },
+ "flows_short": "FIIs bought ₹1,634.33 crore in cash, a 13th straight session, but are only 22.1% long in index futures and added shorts. Classic hedge.",
+ "feature": "article",
+ "quiz": {
+  "question": "FIIs held only about 22% of their index-futures positions as longs on Friday. What does that usually signal?",
+  "options": [
+   "Heavy buying of Nifty",
+   "Hedging or a bearish tilt",
+   "Nothing, it is a cash-market number",
+   "An IPO is coming"
+  ],
+  "answer_index": 1,
+  "explain": "When foreign investors hold far more short index futures than long, they are usually hedging their stock holdings or leaning bearish on the index. It is one signal among many and says nothing about any single stock."
+ },
+ "flows_today": "FIIs bought in cash for a 13th session but hold only 22.1% of their index futures as longs. For today: dips may find buyers, while rallies into 25,822 to 26,000 can face hedge selling.",
+ "risks": [
+  {
+   "title": "US tariff headlines",
+   "text": "Any official word on the tariff hits export-heavy sectors first: IT, pharma, textiles."
+  }
+ ],
+ "note": "Thirteen straight sessions of FII buying in cash, yet only 22% of their index futures are long. Money that buys and hedges at the same time is renting the rally, not owning it. Respect the hedge until it unwinds.",
+ "top_news": [
+  {
+   "headline": "Record FPI buying in November",
+   "text": "Foreign investors put ₹1.54 lakh crore into Indian equities in November (NSDL data, includes IPOs). The streak is the market's main support.",
+   "link": "https://economictimes.indiatimes.com/markets/stocks/news/fpis-make-record-rs-1-54-lakh-cr-investment-in-indian-equities-in-nov/articleshow/136261495.cms"
+  },
+  {
+   "headline": "MSCI changes take effect today",
+   "text": "Adani Green, Coforge, Groww, NTPC and LIC are among names that may see heavy volumes at the close as passive funds rebalance.",
+   "link": "https://www.livemint.com/market/stock-market-news/msci-rejig-alert-adani-green-coforge-groww-ntpc-lic-among-stocks-to-see-action-on-monday-november-30-check-list-11795928001522.html"
+  },
+  {
+   "headline": "SEBI eyes a platform for pre-IPO shares",
+   "text": "SEBI is considering a regulated platform for trading pre-IPO shares; a consultation paper is due soon.",
+   "link": "https://news.google.com/rss/articles/CBMivAFBVV95cUxOZFlEaUhickZwaDlUMWVJTjI0X3JBdTRhNmwyUTl5LWZOcUN0ZFo3VnZQYl9KRUFEcWRQTjVqSG1KMllFdGRwLUFCM095QVg4MjVHU2QzX3A3cWFaZC1jOWJ1aGFNS2Jrb3BFUGVTWENMT1BPajJGMm1YNG5kNnRIUXdaNzVqRjZaeWJrRzI1dTM0WjJFVkV2SHRwUUI2MXRWeU5lQkNHZG1wWHBQN2JtTzF5MXRER3pGdm9PZg?oc=5"
+  },
+  {
+   "headline": "SEBI examining Tata Steel-APL Apollo deal",
+   "text": "The regulator is looking into the deal, sources say. Both stocks may stay in focus.",
+   "link": "https://economictimes.indiatimes.com/industry/indl-goods/svs/steel/india-markets-regulator-examining-tata-steel-apl-apollo-deal-sources-say/articleshow/136218356.cms"
+  },
+  {
+   "headline": "Big week ahead: RBI policy and GDP data",
+   "text": "The RBI's monetary policy decision and India's GDP data are due this week, alongside crude oil moves.",
+   "link": "https://news.google.com/rss/articles/CBMi9wFBVV95cUxQbnhXek9IYzRfWkVUTDhmVzNqY2pJdW1RbXZ5eTNwakdZOXV3WFdDSGRZN3BCLURwTGw1UFpnaDZ3Zm1RU2dWMm5SeC1TU0RrSnJBeFRWUFM0bTJYa2Y0RnJ3V1JyM1NKSWpsbHM3QXlJLVc0U3NTMFhmSWNhN0hBcE5sVEpDRU5CVDhwYlk3cmZrVVNqekU4QkFFOHA2Z3RBWlpMYVROY0F3djc3LXczWHhKMTh6b0VmNG9jMURoVjl0Vjh1YVZ0RkVNdjRRa0hPc0NTZjE3UU5PVm1pWkhnZ05veEViMTdyVFprMVZKRnlvdHBFV2pF0gH8AUFVX3lxTFB5MkZTS2pqbUlmdk1tOVVSSmVUQXo4TEdhRVl3N0pYYW5KcEtUYVV4SzF4NDVtRDl5VXhRRkVJamhYVGw4TzhWdC02WW1ub0V5aVA2ZzR1U0hrWWk3cklBOXkwU3ZnRXYzeGVKMGY0NlRjQnpLRnQ4X2U1OUNyekYxUkZWY2dldzNHd3RPWWZRRWF6SFJMVy1FZVdrSUNHQWJvb3hsRnZQVmFNS21BTnJjVHZvLUloeW9KVjJVdjJhdkZWLUJBeXlESncyZ1VJbXBOaklucThtNGJxZXphNFRQaUgtaE1jcmFZNFFVZFA5dkFwR3lCWmlTamRpTQ?oc=5"
+  }
+ ]
+}

@@ -1,0 +1,524 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light only">
+<title>{{ c.subject }} · full analysis</title>
+<style>
+  body { margin:0; padding:0; background:#ffffff; }
+  body, table, td, div, p, span, a { font-family:Inter,Helvetica,Arial,sans-serif; font-variant-numeric:tabular-nums; }
+  a { color:#1a5cff; }
+  @media (max-width: 620px) {
+    .wrap { width:100% !important; }
+    .px { padding-left:14px !important; padding-right:14px !important; }
+    .card { padding:18px 16px !important; }
+    .h1 { font-size:24px !important; }
+  }
+</style>
+</head>
+{#- ===================== tokens ===================== -#}
+{%- set F = "" -%}
+{%- set INK = "#111111" -%}{%- set BODY = "#222222" -%}{%- set MUTED = "#6b6b6b" -%}{%- set LINE = "#e6e6e6" -%}
+{%- set UPC = "#0a8a4a" -%}{%- set DNC = "#d1342f" -%}{%- set LINK = "#1a5cff" -%}
+{%- set P = "font-size:15px;line-height:1.65;color:" ~ BODY ~ ";margin:0 0 16px;" -%}
+{%- set MARKS = {"up": ("↑", "#0a8a4a"), "flat": ("↔", "#6a2c8f"), "unclear": ("?", "#c85a17"), "down": ("↓", "#d1342f")} -%}
+{#- ===================== macros ===================== -#}
+{%- macro chg(v, suffix="%") -%}
+  {%- if v is none -%}<span style="color:{{ MUTED }};">n/a</span>
+  {%- else -%}<span style="color:{{ UPC if v >= 0 else DNC }};font-weight:600;white-space:nowrap;">{{ '▲' if v >= 0 else '▼' }} {{ '%+.2f'|format(v) }}{{ suffix }}</span>{%- endif -%}
+{%- endmacro -%}
+{%- macro card(title) -%}
+<tr><td class="px" style="padding:20px 24px 0 24px;">
+  <table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="border:1px solid #1a1a1a;border-radius:10px;">
+  <tr><td class="card" style="padding:24px 22px;{{ F }}">
+    <div class="h1" style="font-size:26px;font-weight:700;color:{{ INK }};line-height:1.25;margin:0 0 16px;">{{ title }}</div>
+    {{ caller() }}
+  </td></tr></table>
+</td></tr>
+{%- endmacro -%}
+{%- macro sub(text) -%}<div style="font-size:17px;font-weight:700;color:{{ INK }};margin:22px 0 8px;">{{ text }}</div>{%- endmacro -%}
+{%- macro stock_block(syms) -%}
+  {%- set have = syms|select("in", d.stocks)|list -%}
+  {%- if have -%}
+  <div style="margin:6px 0 2px;line-height:2.1;">
+  {%- for sym in have -%}{%- set q = d.stocks[sym] -%}
+    <span style="display:inline-block;white-space:nowrap;background:#f6f6f4;border-radius:14px;padding:1px 10px;margin:0 4px 2px 0;font-size:12px;{{ F }}"><b style="color:{{ INK }};">{{ sym }}</b> ₹{{ q.last|inr }} {{ chg(q.change_pct) }}</span>
+  {%- endfor -%}
+  </div>
+  {%- endif -%}
+{%- endmacro -%}
+{%- macro news_item(n, show_stocks=true, last=false) -%}
+  <div style="padding:14px 0;{{ '' if last else 'border-bottom:1px solid ' ~ LINE ~ ';' }}{{ F }}">
+    {% if show_stocks and n.symbols %}{{ stock_block(n.symbols) }}{% endif %}
+    <a href="{{ n.link }}" style="font-size:16px;font-weight:700;color:{{ INK }};text-decoration:none;line-height:1.4;">{{ n.headline }}</a>
+    <div style="font-size:15px;line-height:1.6;color:{{ BODY }};margin-top:5px;">{{ n.why_it_matters }}</div>
+  </div>
+{%- endmacro -%}
+{%- macro ks_group(title, items, arrow, color, bg) -%}
+  {%- if items -%}
+  {{ sub(title) }}
+  <table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="border:1px solid {{ LINE }};border-radius:8px;{{ F }}">
+  {% for it in items %}
+    <tr><td style="padding:9px 12px;background:{{ bg }};{{ '' if loop.first else 'border-top:1px solid ' ~ LINE ~ ';' }}">
+      <table role="presentation" width="100%" cellpadding="0" cellspacing="0"><tr>
+        <td style="font-size:14px;font-weight:700;color:{{ INK }};line-height:1.35;{{ F }}"><span style="color:{{ color }};">{{ arrow }}</span> {% if it.link %}<a href="{{ it.link }}" style="color:{{ INK }};text-decoration:none;">{{ it.name }}</a>{% else %}{{ it.name }}{% endif %}</td>
+        <td align="right" style="font-size:12px;color:{{ MUTED }};{{ F }}">{% for sym in it.symbols if sym in d.stocks %}{% set q = d.stocks[sym] %}<span style="white-space:nowrap;">{{ sym }} ₹{{ q.last|inr }} {{ chg(q.change_pct) }}</span>{% if not loop.last %}<br>{% endif %}{% endfor %}</td>
+      </tr></table>
+    </td></tr>
+    <tr><td style="padding:9px 12px 11px;">
+      <div style="font-size:14px;line-height:1.55;color:{{ BODY }};">{{ it.text }}</div>
+      {% if it.status %}<div style="font-size:13px;line-height:1.45;color:{{ MUTED }};font-style:italic;margin-top:4px;">➤ {{ it.status }}</div>{% endif %}
+    </td></tr>
+  {% endfor %}
+  </table>
+  {%- endif -%}
+{%- endmacro -%}
+{%- macro row(label, val, first=false) -%}
+<tr><td style="padding:9px 0;{{ '' if first else 'border-top:1px solid ' ~ LINE ~ ';' }}color:{{ MUTED }};font-size:14px;">{{ label }}</td>
+<td align="right" style="padding:9px 0;{{ '' if first else 'border-top:1px solid ' ~ LINE ~ ';' }}color:{{ INK }};font-size:14px;font-weight:600;white-space:nowrap;">{{ val|safe }}</td></tr>
+{%- endmacro -%}
+<body style="margin:0;padding:0;background:#ffffff;">
+<div style="display:none;max-height:0;overflow:hidden;opacity:0;">{{ c.preheader }}&#8199;&#65279;&#847;&#8199;&#65279;&#847;&#8199;&#65279;&#847;&#8199;&#65279;&#847;</div>
+<table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="background:#ffffff;">
+<tr><td align="center" style="padding:16px 0 32px;">
+<table role="presentation" class="wrap" width="620" cellpadding="0" cellspacing="0" style="width:620px;max-width:620px;font-family:Inter,Helvetica,Arial,sans-serif;">
+
+<!-- DATE LINE -->
+<tr><td align="center" class="px" style="padding:8px 24px 18px;{{ F }}font-size:14px;color:{{ BODY }};">
+  {{ d.date_long }} &nbsp;|&nbsp; {{ read_min }}-min read &nbsp;|&nbsp; <a href="{{ read_online }}" style="color:{{ LINK }};text-decoration:none;">Read online</a>
+</td></tr>
+
+<!-- MASTHEAD -->
+<tr><td class="px" style="padding:0 24px;">
+  <table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="background:#111111;border-radius:10px;">
+  <tr><td style="padding:26px 22px 20px;{{ F }}">
+    <table role="presentation" cellpadding="0" cellspacing="0"><tr>
+      <td style="background:#FFD400;padding:4px 12px;{{ F }}font-size:30px;font-weight:800;color:#111111;letter-spacing:-.3px;white-space:nowrap;">{{ s.brand }}</td>
+      <td style="padding-left:6px;{{ F }}font-size:30px;font-weight:800;color:#FFD400;white-space:nowrap;">━━➜</td>
+    </tr></table>
+    <div style="margin-top:14px;font-size:13px;color:#bdbdbd;">{{ s.byline }} · {{ d.edition_label }}</div>
+    <div style="margin-top:4px;font-size:11px;color:#8c8c8c;">{{ comp.entity.name }} · SEBI Registered Research Analyst {{ comp.entity.sebi_registration_no }} · AI-assisted (see disclosures)</div>
+  </td></tr></table>
+</td></tr>
+
+<!-- POLL -->
+{% if c.poll and c.poll.options %}
+<tr><td class="px" style="padding:30px 24px 0;{{ F }}">
+  <div style="font-size:18px;font-weight:700;color:{{ INK }};line-height:1.4;margin-bottom:14px;">{{ c.poll.question }}</div>
+  {% for o in c.poll.options %}
+  <table role="presentation" width="62%" cellpadding="0" cellspacing="0" style="min-width:250px;margin-bottom:8px;"><tr>
+    <td style="border:1px solid #cfcfcf;border-radius:6px;padding:11px 12px;{{ F }}font-size:14px;">
+      <a href="{{ poll_link(loop.index) }}" style="color:{{ LINK }};text-decoration:none;display:block;">{{ o }}</a>
+    </td></tr></table>
+  {% endfor %}
+</td></tr>
+{% endif %}
+
+<!-- INTRO STORY -->
+{% if c.intro %}
+<tr><td class="px" style="padding:24px 24px 0;{{ F }}">
+  {% for para in c.intro %}<p style="{{ P }}">{{ para }}</p>{% endfor %}
+</td></tr>
+{% endif %}
+
+<!-- TL;DR -->
+{% if c.tldr %}
+<tr><td class="px" style="padding:4px 24px 0;">
+  <table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="background:#111111;border-radius:10px;"><tr><td style="padding:16px 18px;{{ F }}">
+    <div style="font-size:12px;font-weight:800;color:#FFD400;letter-spacing:1px;">⚡ THE 60-SECOND VERSION</div>
+    {% for t in c.tldr %}<div style="font-size:15px;line-height:1.5;color:#ffffff;padding-top:8px;">➤ {{ t }}</div>{% endfor %}
+  </td></tr></table>
+</td></tr>
+{% endif %}
+
+<!-- NUMBER OF THE DAY -->
+{% if c.number %}
+<tr><td class="px" style="padding:18px 24px 0;">
+  <table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="border:1.5px solid #111111;border-radius:10px;"><tr>
+    <td width="38%" align="center" style="padding:16px 8px;background:#FFD400;border-radius:9px 0 0 9px;{{ F }}">
+      <div style="font-size:11px;font-weight:800;color:#111111;letter-spacing:.8px;">NUMBER OF THE DAY</div>
+      <div style="font-size:34px;font-weight:800;color:#111111;line-height:1.1;margin-top:4px;">{{ c.number.figure }}</div>
+    </td>
+    <td style="padding:14px 16px;{{ F }}">
+      <div style="font-size:15px;font-weight:700;color:{{ INK }};line-height:1.35;">{{ c.number.label }}</div>
+      <div style="font-size:14px;line-height:1.5;color:{{ BODY }};margin-top:4px;">{{ c.number.context }}</div>
+    </td>
+  </tr></table>
+</td></tr>
+{% endif %}
+
+<!-- MARKETS AT A GLANCE -->
+<tr><td class="px" style="padding:22px 24px 0;{{ F }}">
+  <div style="font-size:12px;font-weight:700;color:{{ MUTED }};letter-spacing:.8px;margin-bottom:8px;">MARKETS AT A GLANCE · {{ d.snapshot.label|upper }}</div>
+  <table data-scan="1" role="presentation" width="100%" cellpadding="0" cellspacing="0" style="border-top:2px solid #111111;border-bottom:2px solid #111111;{{ F }}">
+    <tr><td style="padding:6px 0;font-size:10px;font-weight:700;color:{{ MUTED }};letter-spacing:.6px;">MARKET</td>
+        <td align="center" style="padding:6px 0;font-size:10px;font-weight:700;color:{{ MUTED }};letter-spacing:.6px;">5 DAYS</td>
+        <td align="right" style="padding:6px 0;font-size:10px;font-weight:700;color:{{ MUTED }};letter-spacing:.6px;">LAST</td>
+        <td align="right" style="padding:6px 0;font-size:10px;font-weight:700;color:{{ MUTED }};letter-spacing:.6px;">CHANGE</td></tr>
+  {% for q in d.glance %}
+    <tr>
+      <td style="padding:8px 0;border-top:1px solid {{ LINE }};font-size:14px;font-weight:600;color:{{ INK }};">{{ q.name }}</td>
+      <td align="center" style="padding:8px 4px;border-top:1px solid {{ LINE }};font-size:14px;letter-spacing:-1px;color:{{ UPC if q.change_pct >= 0 else DNC }};font-family:Menlo,Consolas,monospace;">{{ q.spark }}</td>
+      <td align="right" style="padding:8px 6px;border-top:1px solid {{ LINE }};font-size:14px;color:{{ INK }};white-space:nowrap;">{{ q.prefix }}{{ q.last|smart }}</td>
+      <td align="right" style="padding:8px 0;border-top:1px solid {{ LINE }};white-space:nowrap;">
+        <span style="display:inline-block;min-width:62px;text-align:center;border-radius:5px;padding:2px 6px;font-size:13px;font-weight:700;background:{{ q.tint }};color:{{ q.ink }};">{{ '%+.2f'|format(q.change_pct) }}%</span></td>
+    </tr>
+  {% endfor %}
+  </table>
+  <div style="font-size:11px;color:{{ MUTED }};margin-top:5px;">Darker colour = bigger move. 5-day line runs left (oldest) to right (latest).</div>
+</td></tr>
+
+<!-- TODAY'S MARKET VIEW -->
+<tr><td><a name="view" id="view"></a></td></tr>
+{% call card("🧭 Today's market view") %}
+  <span style="display:inline-block;background:{{ d.bias_color }};color:#ffffff;font-size:12px;font-weight:700;padding:4px 10px;border-radius:20px;letter-spacing:.4px;">{{ d.market_view.bias|upper }} · SCORE {{ '%+d'|format(d.market_view.score) }}</span>
+  <div style="font-size:19px;font-weight:700;color:{{ INK }};line-height:1.35;margin:14px 0 8px;">{{ c.market_view.headline }}</div>
+  <p style="{{ P }}">{{ c.market_view.summary }}</p>
+  {% if c.market_view.watch %}
+  {{ sub("What to watch today") }}
+  {% for w in c.market_view.watch %}<div style="font-size:15px;line-height:1.6;color:{{ BODY }};padding:3px 0;">➤ {{ w }}</div>{% endfor %}
+  {% endif %}
+  {{ sub("How the score is built") }}
+  <table data-scan="1" role="presentation" width="100%" cellpadding="0" cellspacing="0" style="border:1px solid {{ LINE }};border-radius:8px;{{ F }}">
+  {% for dr in d.market_view.drivers %}
+    <tr><td width="44" align="center" style="padding:7px 0;{{ '' if loop.first else 'border-top:1px solid ' ~ LINE ~ ';' }}">
+          <span style="display:inline-block;min-width:26px;background:{{ '#e5f4e4' if dr.points > 0 else '#fbebeb' }};color:{{ UPC if dr.points > 0 else DNC }};font-size:12px;font-weight:700;border-radius:10px;padding:1px 6px;">{{ '%+d'|format(dr.points) }}</span></td>
+        <td style="padding:7px 10px 7px 0;{{ '' if loop.first else 'border-top:1px solid ' ~ LINE ~ ';' }}font-size:13px;color:{{ BODY }};">{{ dr.text }}</td></tr>
+  {% endfor %}
+  </table>
+  <div style="text-align:center;font-size:20px;color:{{ MUTED }};line-height:1;padding:6px 0;">↓</div>
+  <table role="presentation" align="center" cellpadding="0" cellspacing="0" style="margin:0 auto;"><tr>
+    <td style="border:1.5px solid #111111;border-radius:8px;padding:8px 14px;{{ F }}font-size:14px;color:{{ INK }};font-weight:700;white-space:nowrap;">Total score {{ '%+d'|format(d.market_view.score) }}</td>
+    <td style="padding:0 8px;font-size:18px;color:{{ MUTED }};">→</td>
+    <td style="background:{{ d.bias_color }};border-radius:8px;padding:9px 14px;{{ F }}font-size:14px;color:#ffffff;font-weight:700;white-space:nowrap;">{{ d.market_view.bias|upper }}</td>
+  </tr></table>
+  <div style="text-align:center;font-size:11px;color:{{ MUTED }};margin-top:6px;">+4 or more Positive · +1 to +3 Mildly positive · 0 Neutral · -1 to -3 Cautious · -4 or less Negative</div>
+{% endcall %}
+
+<!-- FIVE THINGS -->
+<tr><td><a name="five" id="five"></a></td></tr>
+{% if c.five_things %}
+{% call card("🔢 " ~ (c.five_things|length) ~ " things to know before 9:15") %}
+  {% for t in c.five_things %}
+  <div style="padding:14px 0;{{ '' if loop.last else 'border-bottom:1px solid ' ~ LINE ~ ';' }}">
+    <div style="font-size:16px;font-weight:700;color:{{ INK }};line-height:1.4;">{{ loop.index }}. {% if t.link %}<a href="{{ t.link }}" style="color:{{ INK }};text-decoration:none;">{{ t.title }}</a>{% else %}{{ t.title }}{% endif %}</div>
+    <div style="font-size:15px;line-height:1.6;color:{{ BODY }};margin-top:5px;">{{ t.text }}</div>
+    {% if t.why %}<div style="font-size:15px;line-height:1.6;color:{{ BODY }};margin-top:5px;"><b style="color:{{ INK }};">Why it matters:</b> {{ t.why }}</div>{% endif %}
+  </div>
+  {% endfor %}
+{% endcall %}
+{% endif %}
+
+<!-- TODAY'S ARTICLE -->
+<tr><td><a name="article" id="article"></a></td></tr>
+{% if c.article and c.article.sections %}
+{% call card("📝 " ~ c.article.title) %}
+  {% if c.article.kicker %}<div style="font-size:15px;line-height:1.55;color:{{ MUTED }};margin-top:-6px;margin-bottom:6px;">{{ c.article.kicker }}</div>{% endif %}
+  <div style="font-size:12px;color:{{ MUTED }};margin-bottom:8px;">{{ d.article_min }}-min read · Stockizen Explains</div>
+  {% for sec in c.article.sections %}
+  <div style="font-size:16px;font-weight:700;color:{{ INK }};margin:16px 0 4px;">{{ sec.h }}</div>
+  <p style="{{ P }}margin-bottom:0;">{{ sec.p }}</p>
+  {% endfor %}
+  {% if c.article.takeaway %}
+  <div style="margin-top:16px;border-left:4px solid #FFD400;padding:8px 12px;background:#fffbea;font-size:15px;line-height:1.55;color:{{ INK }};"><b>The takeaway:</b> {{ c.article.takeaway }}</div>
+  {% endif %}
+  {% if c.article.link %}<div style="margin-top:14px;"><a href="{{ c.article.link }}" style="color:{{ LINK }};font-weight:700;text-decoration:none;font-size:15px;">Read the full article →</a></div>{% endif %}
+{% endcall %}
+{% endif %}
+
+<!-- CHAIN REACTION (flowchart) -->
+{% if c.chain and c.chain.steps %}
+{% call card("🔗 Chain reaction: " ~ c.chain.title) %}
+  {% for st in c.chain.steps %}
+  <table role="presentation" width="100%" cellpadding="0" cellspacing="0"><tr>
+    <td align="center" style="border:1.5px solid #111111;border-radius:8px;padding:11px 14px;{{ F }}font-size:15px;line-height:1.45;color:{{ INK }};{{ 'background:#fff8d6;font-weight:700;' if loop.first else '' }}">{{ st }}</td>
+  </tr></table>
+  <div style="text-align:center;font-size:22px;line-height:1;color:{{ MUTED }};padding:5px 0;">↓</div>
+  {% endfor %}
+  <table role="presentation" width="100%" cellpadding="0" cellspacing="0"><tr>
+    <td width="50%" valign="top" style="padding-right:5px;">
+      <div style="background:#e5f4e4;border-radius:8px;padding:11px 12px;{{ F }}">
+        <div style="font-size:12px;font-weight:700;color:{{ UPC }};letter-spacing:.5px;">WHO IT HELPS</div>
+        {% for x in c.chain.helps %}<div style="font-size:14px;line-height:1.5;color:{{ INK }};padding-top:4px;">↑ {{ x }}</div>{% endfor %}
+      </div></td>
+    <td width="50%" valign="top" style="padding-left:5px;">
+      <div style="background:#fbebeb;border-radius:8px;padding:11px 12px;{{ F }}">
+        <div style="font-size:12px;font-weight:700;color:{{ DNC }};letter-spacing:.5px;">WHO IT HURTS</div>
+        {% for x in c.chain.hurts %}<div style="font-size:14px;line-height:1.5;color:{{ INK }};padding-top:4px;">↓ {{ x }}</div>{% endfor %}
+      </div></td>
+  </tr></table>
+  <div style="font-size:12px;color:{{ MUTED }};margin-top:10px;">How one move ripples through the market. Sector-level education, not a view on any stock.</div>
+{% endcall %}
+{% endif %}
+
+<!-- INDEX CHARTS + LEVELS MAP -->
+<tr><td><a name="levels" id="levels"></a></td></tr>
+{% call card("📊 Nifty and Bank Nifty") %}
+{% for key, t in d.index_view.items() %}
+  {% if not loop.first %}<div style="height:22px;border-top:1px solid {{ LINE }};margin-top:22px;"></div>{% endif %}
+  <div style="font-size:17px;color:{{ INK }};"><b>{{ t.name }}</b> &nbsp;<b>{{ t.close|inr }}</b> &nbsp;<span style="font-size:14px;">{{ chg(t.change_pct) }}</span></div>
+  <div style="font-size:13px;color:{{ MUTED }};margin-top:2px;">{{ t.structure }} · RSI {{ t.rsi14 }} · 20/50 DMA {{ t.dma20|inr0 }} / {{ t.dma50|inr0 }}</div>
+  {% set pos = ((t.close - t.low_52w) / (t.high_52w - t.low_52w) * 100)|round(0)|int %}
+  <table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="margin-top:10px;{{ F }}"><tr>
+    <td style="font-size:11px;color:{{ MUTED }};white-space:nowrap;padding-right:8px;">52W low<br><b style="color:{{ INK }};font-size:12px;">{{ t.low_52w|inr0 }}</b></td>
+    <td width="100%" style="vertical-align:middle;">
+      <table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="border-radius:4px;"><tr>
+        <td width="{{ [pos, 1]|max }}%" style="height:8px;background:#d9d9d4;border-radius:4px 0 0 4px;font-size:0;line-height:0;">&nbsp;</td>
+        <td width="10" style="height:14px;background:#111111;border-radius:3px;font-size:0;line-height:0;">&nbsp;</td>
+        <td style="height:8px;background:#efefeb;border-radius:0 4px 4px 0;font-size:0;line-height:0;">&nbsp;</td>
+      </tr></table>
+      <div style="font-size:11px;color:{{ MUTED }};text-align:center;margin-top:3px;">Today at {{ pos }}% of its 52-week range · {{ '%+.1f'|format(t.from_52w_high_pct) }}% from the high</div>
+    </td>
+    <td align="right" style="font-size:11px;color:{{ MUTED }};white-space:nowrap;padding-left:8px;">52W high<br><b style="color:{{ INK }};font-size:12px;">{{ t.high_52w|inr0 }}</b></td>
+  </tr></table>
+  <img src="{{ img(t.chart) }}" width="560" alt="{{ t.name }} daily chart with 20 and 50 DMA" style="display:block;width:100%;max-width:560px;height:auto;border:1px solid {{ LINE }};border-radius:8px;margin-top:10px;">
+  {% if c.index_view[key] %}<p style="{{ P }}margin:12px 0 0;">{{ c.index_view[key] }}</p>{% endif %}
+  {{ sub("Levels map · " ~ t.name) }}
+  <table data-scan="1" role="presentation" width="100%" cellpadding="0" cellspacing="0" style="border:1px solid {{ LINE }};border-radius:8px;{{ F }}">
+    <tr><td style="padding:7px 10px;font-size:11px;font-weight:700;color:{{ MUTED }};letter-spacing:.5px;">LEVEL</td><td align="right" style="padding:7px 10px;font-size:11px;font-weight:700;color:{{ MUTED }};">VALUE</td><td align="right" style="padding:7px 10px;font-size:11px;font-weight:700;color:{{ MUTED }};">FROM CLOSE</td></tr>
+  {% for r in d.levels[key] %}{% set col = UPC if r.kind == 'sup' else (DNC if r.kind == 'res' else INK) %}
+    <tr style="{{ 'background:#111111;' if r.kind == 'close' else '' }}">
+      <td style="padding:7px 10px;border-top:1px solid {{ LINE }};font-size:13px;{{ 'color:#FFD400;font-weight:700;' if r.kind == 'close' else 'color:' ~ col ~ ';font-weight:600;' }}">{{ '▶ ' if r.kind == 'close' }}{{ r.label }}</td>
+      <td align="right" style="padding:7px 10px;border-top:1px solid {{ LINE }};font-size:14px;font-weight:700;{{ 'color:#ffffff;' if r.kind == 'close' else 'color:' ~ INK ~ ';' }}white-space:nowrap;">{{ r.level|inr0 if r.kind != 'close' else r.level|inr }}</td>
+      <td align="right" style="padding:7px 10px;border-top:1px solid {{ LINE }};font-size:13px;{{ 'color:#ffffff;' if r.kind == 'close' else 'color:' ~ MUTED ~ ';' }}white-space:nowrap;">{{ '-' if r.kind == 'close' else '%+.2f'|format(r.dist) ~ '%' }}</td>
+    </tr>
+  {% endfor %}
+  </table>
+{% endfor %}
+  <div style="font-size:12px;color:{{ MUTED }};margin-top:10px;">Pivots from the last session's high, low and close. Options walls from the nearest weekly expiry. Reference zones for education, not trade levels.</div>
+{% endcall %}
+
+<!-- FII/DII FLOWS + F&O POSITIONING -->
+<tr><td><a name="flows" id="flows"></a></td></tr>
+{% set fno = d.fno %}{% set fl = d.ks.flows %}
+{% if (fno and fno.verdict) or fl %}
+{% call card("💸 FII / DII flows and F&O positioning") %}
+  {% if fno.verdict %}{% set v = fno.verdict %}
+  <table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="border:1.5px solid #111111;border-radius:10px;"><tr><td style="padding:14px 16px;{{ F }}">
+    <div style="font-size:11px;font-weight:800;color:{{ MUTED }};letter-spacing:.8px;">FLOWS VERDICT</div>
+    <div style="margin-top:6px;"><span style="display:inline-block;background:{{ v.color }};color:#ffffff;font-size:13px;font-weight:800;padding:5px 12px;border-radius:20px;letter-spacing:.4px;">{{ v.label|upper }} · {{ '%+d'|format(v.score) }}</span></div>
+    <div style="font-size:16px;font-weight:700;color:{{ INK }};line-height:1.4;margin-top:8px;">{{ v.headline }}</div>
+    {% if c.flows_take %}<div style="font-size:15px;line-height:1.55;color:{{ BODY }};margin-top:6px;">{{ c.flows_take }}</div>{% endif %}
+    <table data-scan="1" role="presentation" width="100%" cellpadding="0" cellspacing="0" style="margin-top:10px;{{ F }}">
+    {% for sg in v.signals %}
+      <tr><td width="40" style="padding:5px 0;"><span style="display:inline-block;min-width:24px;text-align:center;background:{{ '#e5f4e4' if sg.points > 0 else ('#fbebeb' if sg.points < 0 else '#efefeb') }};color:{{ UPC if sg.points > 0 else (DNC if sg.points < 0 else MUTED) }};font-size:12px;font-weight:700;border-radius:10px;padding:1px 6px;">{{ '%+d'|format(sg.points) }}</span></td>
+          <td style="padding:5px 0;font-size:13px;color:{{ BODY }};">{{ sg.text }}</td></tr>
+    {% endfor %}
+    </table>
+    <div style="font-size:11px;color:{{ MUTED }};margin-top:6px;">+3 or more Bullish · +1 to +2 Mildly bullish · 0 Mixed · -1 to -3 Cautious · -4 or less Bearish. Rules-based reading of flows, for education.</div>
+  </td></tr></table>
+  {% endif %}
+
+  {% if fl %}
+  {{ sub("Cash market · provisional · " ~ d.ks.session) }}
+  {% set fmax = [fl.fii_net_cr|abs, fl.dii_net_cr|abs]|max %}
+  <table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="{{ F }}">
+  {% for label, v in [("FII net", fl.fii_net_cr), ("DII net", fl.dii_net_cr)] %}
+    <tr><td style="padding:7px 0;width:70px;font-size:14px;color:{{ INK }};font-weight:600;">{{ label }}</td>
+        <td style="padding:7px 8px;"><div style="height:14px;border-radius:4px;background:{{ UPC if v >= 0 else DNC }};width:{{ [(v|abs) / fmax * 100, 4]|max|round(0) }}%;"></div></td>
+        <td align="right" style="padding:7px 0;width:110px;font-size:14px;font-weight:700;color:{{ UPC if v >= 0 else DNC }};white-space:nowrap;">{{ '+' if v >= 0 else '-' }}₹{{ v|abs|inr_in(2) }} cr</td></tr>
+  {% endfor %}
+  </table>
+  <div style="font-size:13px;color:{{ MUTED }};margin-top:4px;line-height:1.5;">
+    {% if fl.mtd_fii_net_cr is defined %}Month to date: FII {{ '+' if fl.mtd_fii_net_cr >= 0 else '-' }}₹{{ fl.mtd_fii_net_cr|abs|inr_in }} cr · DII {{ '+' if fl.mtd_dii_net_cr >= 0 else '-' }}₹{{ fl.mtd_dii_net_cr|abs|inr_in }} cr. {% endif %}{{ fl.fii_note }}{% if fl.dii_note %}; {{ fl.dii_note }}{% endif %}.
+  </div>
+  {% endif %}
+
+  {% if fno and not fno.unavailable %}
+  {{ sub("Index futures: who is long? · " ~ fno.as_of_label) }}
+  <table data-scan="1" role="presentation" width="100%" cellpadding="0" cellspacing="0" style="border:1px solid {{ LINE }};border-radius:8px;{{ F }}">
+    <tr><td style="padding:7px 10px;font-size:10px;font-weight:700;color:{{ MUTED }};letter-spacing:.5px;">WHO</td>
+        <td style="padding:7px 4px;font-size:10px;font-weight:700;color:{{ MUTED }};letter-spacing:.5px;">LONG vs SHORT</td>
+        <td align="right" style="padding:7px 10px;font-size:10px;font-weight:700;color:{{ MUTED }};letter-spacing:.5px;">NET · DAY CHG</td></tr>
+  {% for who in ["FII", "DII", "Pro", "Client"] %}{% set pp = fno.participants[who] %}
+    <tr style="{{ 'background:#fffbea;' if who == 'FII' }}">
+      <td style="padding:9px 10px;border-top:1px solid {{ LINE }};font-size:14px;font-weight:{{ 800 if who == 'FII' else 600 }};color:{{ INK }};white-space:nowrap;">{{ who }}</td>
+      <td style="padding:9px 4px;border-top:1px solid {{ LINE }};width:46%;">
+        <table role="presentation" width="100%" cellpadding="0" cellspacing="0"><tr>
+          <td width="{{ [pp.idx_fut_long_pct|round(0)|int, 1]|max }}%" style="height:12px;background:{{ UPC }};border-radius:3px 0 0 3px;font-size:0;line-height:0;">&nbsp;</td>
+          <td style="height:12px;background:{{ DNC }};border-radius:0 3px 3px 0;font-size:0;line-height:0;">&nbsp;</td>
+        </tr></table>
+        <div style="font-size:11px;color:{{ MUTED }};margin-top:2px;">{{ pp.idx_fut_long_pct }}% long</div>
+      </td>
+      <td align="right" style="padding:9px 10px;border-top:1px solid {{ LINE }};font-size:13px;white-space:nowrap;">
+        <b style="color:{{ UPC if pp.idx_fut_net >= 0 else DNC }};">{{ '%+d'|format(pp.idx_fut_net)|replace('+','+')|commafy }}</b><br>
+        <span style="font-size:11px;color:{{ UPC if pp.idx_fut_net_chg >= 0 else DNC }};">{{ '%+d'|format(pp.idx_fut_net_chg)|commafy }}</span></td>
+    </tr>
+  {% endfor %}
+  </table>
+  <div style="font-size:11px;color:{{ MUTED }};margin-top:5px;">Contracts. Green = long, red = short. Clients and FIIs usually sit on opposite sides; watch who is adding.</div>
+
+  {% set f = fno.participants.FII %}
+  {{ sub("FII options and stock futures") }}
+  <table data-scan="1" role="presentation" width="100%" cellpadding="0" cellspacing="0" style="{{ F }}">
+    {{ row("Index calls (long minus short)", ('%+d'|format(f.idx_call_net)|commafy) ~ (" · net short calls" if f.idx_call_net < 0 else " · net long calls"), true) }}
+    {{ row("Index puts (long minus short)", ('%+d'|format(f.idx_put_net)|commafy) ~ (" · net long puts" if f.idx_put_net > 0 else " · net short puts")) }}
+    {{ row("Stock futures long %", f.stk_fut_long_pct ~ "%") }}
+  </table>
+
+  {{ sub("FII index futures long %, last " ~ (fno.fii_history|length) ~ " sessions") }}
+  {% set hmax = fno.fii_history|map(attribute='idx_fut_long_pct')|max %}
+  <table data-scan="1" role="presentation" width="100%" cellpadding="0" cellspacing="0" style="{{ F }}"><tr>
+  {% for h in fno.fii_history %}
+    <td align="center" valign="bottom" style="padding:0 3px;">
+      <div style="font-size:11px;font-weight:700;color:{{ INK }};">{{ h.idx_fut_long_pct|round(0)|int }}%</div>
+      <div style="height:{{ [(h.idx_fut_long_pct / (hmax or 1) * 48)|round(0)|int, 4]|max }}px;background:{{ '#111111' if loop.last else '#c9c9c4' }};border-radius:3px 3px 0 0;margin-top:3px;"></div>
+      <div style="font-size:10px;color:{{ MUTED }};margin-top:3px;white-space:nowrap;">{{ h.date }}</div>
+    </td>
+  {% endfor %}
+  </tr></table>
+  {% endif %}
+
+  {% if d.ks.options %}{% set op = d.ks.options %}
+  {{ sub("Options · " ~ op.expiry ~ " expiry") }}
+  <table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="{{ F }}">
+    {{ row("Call wall (resistance)", op.call_wall|inr0 ~ ((" (also " ~ op.other_call_strikes|map('inr0')|join(', ') ~ ")") if op.other_call_strikes else ""), true) }}
+    {{ row("Put base (support)", op.put_base|inr0) }}
+  </table>
+  {% if op.pcr_note %}<p style="{{ P }}margin-top:10px;">{{ op.pcr_note }}.</p>{% endif %}
+  {% endif %}
+  {% if d.ks.breadth %}<p style="{{ P }}margin-bottom:0;"><b style="color:{{ INK }};">Breadth:</b> {{ d.ks.breadth }}</p>{% endif %}
+{% endcall %}
+{% endif %}
+
+<!-- KEY STOCKS TO WATCH -->
+<tr><td><a name="stocks" id="stocks"></a></td></tr>
+{% if d.ks.positive_triggers or d.ks.negative_triggers %}
+{% call card("🎯 Key stocks to watch") %}
+  <p style="{{ P }}color:{{ MUTED }};font-size:13px;margin-bottom:8px;">What is moving the tape and why. A watchlist for information, not a buy, sell or hold recommendation on any name. Prices: last close, NSE.</p>
+  <div style="font-size:12px;line-height:1.55;color:{{ BODY }};background:#f6f6f4;border-radius:6px;padding:8px 10px;margin-bottom:14px;">
+    <b>Conflict of interest:</b>
+    {% if d.conflict_hits %}{% for h in d.conflict_hits %}{{ h }} {% endfor %}
+    {% else %}As per our declaration dated {{ comp.conflicts.last_reviewed }}, Stockizen Research, its partners, employees and their associates/relatives have no financial interest in, and no other material conflict with, the companies named in this issue.{% endif %}
+    Details in Important disclosures below.
+  </div>
+  {{ ks_group("🟢 Positive triggers", d.ks.positive_triggers, "↑", UPC, "#e5f4e4") }}
+  {{ ks_group("🔴 Negative triggers", d.ks.negative_triggers, "↓", DNC, "#fbebeb") }}
+{% endcall %}
+{% endif %}
+
+<!-- GLOBAL -->
+<tr><td><a name="global" id="global"></a></td></tr>
+{% call card("🌍 Global markets") %}
+  {% if c.global_take %}<p style="{{ P }}">{{ c.global_take }}</p>{% endif %}
+  <table data-scan="1" role="presentation" width="100%" cellpadding="0" cellspacing="0" style="font-size:14px;{{ F }}">
+  {% for group, rows in d.global.items() %}
+    <tr><td colspan="3" style="padding:14px 0 6px;font-size:11px;font-weight:700;color:{{ MUTED }};letter-spacing:.8px;border-bottom:1px solid {{ LINE }};">{{ group|upper }}</td></tr>
+    {% for q in rows %}{% if q.last is not none %}
+    <tr>
+      <td style="padding:7px 0;color:{{ INK }};">{{ q.name }}</td>
+      <td align="right" style="padding:7px 8px;color:{{ INK }};font-weight:600;white-space:nowrap;">{{ q.unit if q.unit in ['$','₹'] }}{{ q.last|inr }}{{ '%' if q.unit == '%' }}</td>
+      <td align="right" style="padding:7px 0;width:90px;">{% if q.unit == '%' %}{{ chg(q.change * 100, " bps") }}{% else %}{{ chg(q.change_pct) }}{% endif %}</td>
+    </tr>
+    {% endif %}{% endfor %}
+  {% endfor %}
+  </table>
+{% endcall %}
+
+<!-- REGULATOR WATCH -->
+{% if c.news.regulatory %}
+{% call card("🏛️ RBI and SEBI watch") %}
+  {% for n in c.news.regulatory %}{{ news_item(n, false, loop.last) }}{% endfor %}
+{% endcall %}
+{% endif %}
+
+<!-- THIS WEEK -->
+{% if d.ks.calendar %}
+{% call card("🗓️ On the calendar") %}
+  <table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="{{ F }}">
+  {% for e in d.ks.calendar %}
+    <tr><td style="padding:9px 12px 9px 0;{{ '' if loop.first else 'border-top:1px solid ' ~ LINE ~ ';' }}font-size:13px;font-weight:700;color:{{ INK }};white-space:nowrap;vertical-align:top;width:90px;">{{ e.day }}</td>
+        <td style="padding:9px 0;{{ '' if loop.first else 'border-top:1px solid ' ~ LINE ~ ';' }}font-size:15px;line-height:1.5;color:{{ BODY }};">{{ e.event }}</td></tr>
+  {% endfor %}
+  </table>
+{% endcall %}
+{% endif %}
+
+<!-- TERM OF THE DAY -->
+{% if c.term %}
+<tr><td class="px" style="padding:20px 24px 0;">
+  <table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="background:#fff8d6;border-radius:10px;"><tr><td style="padding:18px 20px;{{ F }}">
+    <div style="font-size:12px;font-weight:700;color:#8a6d00;letter-spacing:.8px;">📘 MARKET TERM OF THE DAY</div>
+    <div style="font-size:19px;font-weight:700;color:{{ INK }};margin:6px 0 6px;">{{ c.term.term }}</div>
+    <div style="font-size:15px;line-height:1.6;color:{{ BODY }};">{{ c.term.explain }}</div>
+  </td></tr></table>
+</td></tr>
+{% endif %}
+
+<!-- WORTH YOUR TIME -->
+{% if c.reading or c.articles %}
+{% call card("📖 Worth your time") %}
+  {% for a in c.articles %}<div style="padding:8px 0;font-size:15px;line-height:1.55;color:{{ BODY }};">➤ <a href="{{ a.link }}" style="color:{{ LINK }};font-weight:600;text-decoration:none;">{{ a.title }}</a> {{ a.hook }} <span style="color:{{ MUTED }};">(Stockizen)</span></div>{% endfor %}
+  {% for r in c.reading %}<div style="padding:8px 0;font-size:15px;line-height:1.55;color:{{ BODY }};">➤ <a href="{{ r.link }}" style="color:{{ LINK }};font-weight:600;text-decoration:none;">{{ r.title }}</a><br><span style="color:{{ MUTED }};font-size:14px;">{{ r.why }}</span></div>{% endfor %}
+{% endcall %}
+{% endif %}
+
+<!-- PRESENTED BY (fixed, BSE-approved advertisement) -->
+<tr><td class="px" style="padding:22px 24px 0;">
+  <table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="border:2px dashed #39c26b;border-radius:10px;">
+  <tr><td style="padding:20px 20px 14px;{{ F }}">{{ footer_block|safe }}
+    <div style="font-size:11px;line-height:1.55;color:{{ MUTED }};margin-top:14px;padding-top:10px;border-top:1px solid {{ LINE }};">
+      Advertisement · BSE approval ref: {{ comp.promo.approval_ref }} · {{ comp.entity.name }}, SEBI Registered Research Analyst, Reg. No. {{ comp.entity.sebi_registration_no }}, BSE Enlistment No. {{ comp.entity.bse_enlistment_no }}.
+      Registration granted by SEBI, enlistment with BSE (RAASB) and certification from NISM in no way guarantee performance of the intermediary or provide any assurance of returns to investors.
+      Investment in securities market is subject to market risks. Read all the related documents carefully before investing.
+    </div>
+  </td></tr></table>
+</td></tr>
+
+<!-- SIGN-OFF -->
+<tr><td class="px" style="padding:26px 24px 0;{{ F }}">
+  {% if c.signoff_ask %}<p style="{{ P }}font-weight:700;color:{{ INK }};">{{ c.signoff_ask }}</p>{% endif %}
+  <p style="{{ P }}">Until tomorrow,<br>{{ s.signoff_name }} 🤝</p>
+  <p style="{{ P }}font-size:14px;color:{{ MUTED }};margin-bottom:0;">Know someone who checks the market before chai? Forward this email. Was it forwarded to you? <a href="{{ s.subscribe_url }}" style="color:{{ LINK }};">Subscribe here</a>.</p>
+</td></tr>
+
+<!-- FOOTER: IMPORTANT DISCLOSURES -->
+<tr><td><a name="disclosures" id="disclosures"></a></td></tr>
+<tr><td class="px" style="padding:30px 24px 0;{{ F }}">
+  <div style="text-align:center;font-size:14px;">
+    {% for so in s.socials %}<a href="{{ so.url }}" style="color:{{ INK }};text-decoration:none;font-weight:600;">{{ so.name }}</a>{{ " &nbsp;·&nbsp; "|safe if not loop.last }}{% endfor %}
+  </div>
+  <div style="font-size:13px;font-weight:700;color:{{ INK }};margin:24px 0 8px;letter-spacing:.3px;">IMPORTANT DISCLOSURES</div>
+  {% set e = comp.entity %}{% set L = comp.links %}{% set cf = comp.conflicts %}
+  {% set rows = [
+    ("About this email", "General market commentary and education for subscribers, prepared by a SEBI Registered Research Analyst. It is not a research report or a recommendation to buy, sell or hold any security, and it is not personalised to your financial situation. Companies are named for information only. Do your own research or consult a SEBI-registered intermediary before investing."),
+    ("Registration", e.name ~ " · SEBI Registered Research Analyst · Reg. No. " ~ e.sebi_registration_no ~ " · Type: " ~ e.registration_type ~ " · Registered on: " ~ e.registration_date ~ " · BSE (RAASB) Enlistment No. " ~ e.bse_enlistment_no ~ " · Registered office: " ~ e.registered_office ~ " · Contact: " ~ e.phone ~ ", " ~ e.email ~ " · Principal Officer: " ~ e.principal_officer ~ " · Compliance Officer: " ~ e.compliance_officer.name ~ " (" ~ e.compliance_officer.email ~ ", " ~ e.compliance_officer.phone ~ ")"),
+    ("Standard caution", "Registration granted by SEBI, enlistment with BSE (RAASB) and certification from NISM in no way guarantee performance of the intermediary or provide any assurance of returns to investors. Investment in securities market is subject to market risks. Read all the related documents carefully before investing."),
+    ("Conflicts of interest", (d.conflict_hits|join(" ")) if d.conflict_hits else ("As per our declaration dated " ~ cf.last_reviewed ~ ": Stockizen Research, its partners, employees, associates and their relatives (a) have no financial interest in the companies named in this issue; (b) do not hold 1% or more of any of them as of the last month end; (c) have not received compensation or other benefits from them or any third party in connection with this email in the past 12 months; (d) have not served as their officer, director or employee; (e) have not managed or co-managed their public offer in the past 12 months; (f) are not engaged in market making in them; and (g) have no other material conflict of interest." ~ ((" " ~ cf.other_material_conflict) if cf.other_material_conflict else ""))),
+    ("Use of AI", comp.ai_use),
+    ("Data and sources", d.source_note ~ " Index and stock levels are computed by code from that data. News is summarised from third-party publishers and linked to the original; we do not control third-party sites. Errors are possible; check the source before acting."),
+    ("No assured returns", "Stockizen Research does not guarantee or assure returns, does not manage client funds or securities, never asks for your trading or demat login, OTP or passwords, and accepts fees only through banking channels in the name of the registered entity. Past performance, wherever shown by anyone, does not indicate future results. Verify any research analyst on SEBI's list of registered intermediaries."),
+    ("Grievances", "Write to our Grievance Officer " ~ e.grievance_officer.name ~ " at " ~ e.grievance_officer.email ~ " (" ~ e.grievance_officer.phone ~ "); we aim to resolve within 21 days. If unresolved, lodge a complaint on SEBI SCORES (" ~ L.scores ~ "), and thereafter use the SMART ODR portal (" ~ L.odr ~ ")."),
+  ] %}
+  <table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="border-top:1px solid {{ LINE }};{{ F }}">
+  {% for label, text in rows %}
+    <tr><td valign="top" style="padding:8px 10px 8px 0;border-bottom:1px solid {{ LINE }};width:108px;font-size:11px;font-weight:700;color:#6b6b6b;">{{ label }}</td>
+        <td valign="top" style="padding:8px 0;border-bottom:1px solid {{ LINE }};font-size:11px;line-height:1.6;color:#6b6b6b;">{{ text }}</td></tr>
+  {% endfor %}
+  {% if comp.part_time_ra_note %}
+    <tr><td valign="top" style="padding:8px 10px 8px 0;border-bottom:1px solid {{ LINE }};font-size:11px;font-weight:700;color:#6b6b6b;">Other services</td>
+        <td valign="top" style="padding:8px 0;border-bottom:1px solid {{ LINE }};font-size:11px;line-height:1.6;color:#6b6b6b;">{{ comp.part_time_ra_note }}</td></tr>
+  {% endif %}
+  </table>
+  <div style="font-size:11px;line-height:1.8;color:#6b6b6b;margin-top:10px;text-align:center;">
+    <a href="{{ comp.links.disclaimer }}" style="color:#6b6b6b;">Disclaimer</a> ·
+    <a href="{{ comp.links.mitc }}" style="color:#6b6b6b;">MITC</a> ·
+    <a href="{{ comp.links.investor_charter }}" style="color:#6b6b6b;">Investor Charter</a> ·
+    <a href="{{ comp.links.complaints_data }}" style="color:#6b6b6b;">Complaints data</a> ·
+    <a href="{{ comp.links.scores }}" style="color:#6b6b6b;">SEBI SCORES</a> ·
+    <a href="{{ comp.links.odr }}" style="color:#6b6b6b;">SMART ODR</a> ·
+    <a href="{{ comp.links.privacy_policy }}" style="color:#6b6b6b;">Privacy</a>
+  </div>
+  <div style="font-size:11px;line-height:1.7;color:#9a9a9a;margin-top:12px;text-align:center;">
+    You are receiving this because you subscribed at stockizenresearch.com and agreed to receive it.
+    <a href="{{ unsubscribe_url }}" style="color:#9a9a9a;">Unsubscribe or update preferences</a><br>
+    © {{ d.year }} {{ comp.entity.name }} · {{ comp.entity.registered_office }}
+  </div>
+</td></tr>
+
+</table>
+</td></tr>
+</table>
+</body>
+</html>

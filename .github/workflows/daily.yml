@@ -1,0 +1,149 @@
+name: Stockizen Daily
+
+on:
+  schedule:
+    - cron: "0 1 * * 1-5"        # 01:00 UTC = 06:30 IST start; live refresh 07:40, send 08:00 IST
+  workflow_dispatch:
+    inputs:
+      send:
+        description: "Send to subscribers? (no = build and preview only)"
+        default: "no"
+
+permissions:
+  contents: write
+  id-token: write
+
+concurrency: daily-issue
+
+jobs:
+  issue:
+    runs-on: ubuntu-latest
+    timeout-minutes: 120
+    env:
+      TZ: Asia/Kolkata
+      PAGES_BASE: https://${{ github.repository_owner }}.github.io/${{ github.event.repository.name }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: { python-version: "3.12", cache: pip }
+      - run: pip install -r requirements.txt
+
+      - name: Date and trading-day check
+        run: |
+          echo "D=$(date +%F)" >> "$GITHUB_ENV"
+          python scripts/is_trading_day.py || echo "SKIP=1" >> "$GITHUB_ENV"
+
+      # 1. Numbers, charts and news (pure code, no AI)
+      - name: Market data + charts
+        if: env.SKIP != '1'
+        run: python scripts/fetch_market.py --date "$D"
+      - name: News
+        if: env.SKIP != '1'
+        run: python scripts/fetch_news.py --date "$D"
+      # Blog articles (Mon/Wed/Fri): paused. To switch on, add a step:
+      #   run: python scripts/fetch_articles.py --date "$D"   (continue-on-error: true)
+      - name: F&O participant positioning (NSE public archive)
+        if: env.SKIP != '1'
+        run: python scripts/fetch_fno.py --date "$D"
+
+      # 2a. Research desk: flows, options, drivers, Key Stocks to Watch (web search)
+      #     Same brief as the old "Market Snapshot - Daily" task, now feeding the email.
+      - name: Claude research desk - Key Stocks to Watch
+        if: env.SKIP != '1'
+        continue-on-error: true          # if it fails, the email simply skips these sections
+        timeout-minutes: 15
+        uses: anthropics/claude-code-action@v1
+        with:
+          claude_code_oauth_token: ${{ secrets.CLAUDE_CODE_OAUTH_TOKEN }}
+          prompt: |
+            Follow prompts/key_stocks.md exactly. Today's DATE is ${{ env.D }}.
+            Write issues/${{ env.D }}/key_stocks.json. Do not edit any other file.
+          claude_args: '--max-turns 40 --allowedTools "Read,Write,WebSearch,WebFetch"'
+
+      - name: FII/DII flows verdict
+        if: env.SKIP != '1'
+        run: python scripts/flows_verdict.py --date "$D"
+
+      # 2b. Claude writes content.json (uses your Claude Max plan)
+      - name: Claude writes the issue
+        id: writer
+        if: env.SKIP != '1'
+        continue-on-error: true
+        uses: anthropics/claude-code-action@v1
+        with:
+          claude_code_oauth_token: ${{ secrets.CLAUDE_CODE_OAUTH_TOKEN }}
+          prompt: |
+            Follow CLAUDE.md exactly. Today's DATE is ${{ env.D }}.
+            Read issues/${{ env.D }}/data.json, issues/${{ env.D }}/news.json,
+            issues/${{ env.D }}/fno.json and issues/${{ env.D }}/key_stocks.json
+            (if they exist), then write issues/${{ env.D }}/content.json. Do not edit any other file.
+          claude_args: '--max-turns 12 --allowedTools "Read,Write"'
+
+      # 3. Prices + 1-month charts for every stock/sector in the news, then the gate.
+      #    If Claude failed or the gate blocks, fall back to the plain
+      #    code-written version so subscribers still get numbers and headlines.
+      - name: Stock/sector data for the news + compliance gate
+        if: env.SKIP != '1'
+        run: |
+          [ -f "issues/$D/content.json" ] && python scripts/enrich_news.py --date "$D" || true
+          if ! python scripts/compliance.py --date "$D" && [ -f "issues/$D/key_stocks.json" ]; then
+            echo "Retrying without the research section in case it caused the block"
+            mv "issues/$D/key_stocks.json" "issues/$D/key_stocks.blocked.json"
+          fi
+          if ! python scripts/compliance.py --date "$D"; then
+            echo "Gate blocked Claude's draft (or no draft). Using fallback writer."
+            echo "FALLBACK=1" >> "$GITHUB_ENV"
+            python scripts/auto_content.py --date "$D"
+            python scripts/enrich_news.py --date "$D"
+            python scripts/compliance.py --date "$D"
+          fi
+
+      # 3b. LIVE PRE-MARKET REFRESH at 07:40 IST: US futures, live Asia, crude, rupee,
+      #     GIFT Nifty cross-check and the implied Nifty open. Done last so the
+      #     opening call uses prices from minutes before the 08:00 send.
+      - name: Wait for 07:40 IST
+        if: env.SKIP != '1' && github.event_name == 'schedule'
+        run: python scripts/wait_until.py 07:40
+      - name: Claude - GIFT Nifty check
+        if: env.SKIP != '1'
+        continue-on-error: true            # no quote = the model alone makes the call
+        timeout-minutes: 6
+        uses: anthropics/claude-code-action@v1
+        with:
+          claude_code_oauth_token: ${{ secrets.CLAUDE_CODE_OAUTH_TOKEN }}
+          prompt: |
+            Follow prompts/gift.md exactly. Today's DATE is ${{ env.D }}.
+            Write issues/${{ env.D }}/gift.json. Do not edit any other file.
+          claude_args: '--max-turns 10 --allowedTools "Write,WebSearch,WebFetch"'
+      - name: Live futures + implied open
+        if: env.SKIP != '1'
+        run: python scripts/fetch_premarket.py --date "$D" || echo "premarket refresh failed - email shows setup without opening call"
+
+      # 4. Build the email
+      - name: Render
+        if: env.SKIP != '1'
+        run: python scripts/render.py --date "$D" --image-base "$PAGES_BASE/issues/$D/"
+
+      # 5. Archive + publish chart images on GitHub Pages
+      - name: Commit issue
+        if: always() && env.SKIP != '1'
+        run: |
+          git config user.name "stockizen-bot"
+          git config user.email "bot@stockizenresearch.com"
+          git add issues && git commit -m "Issue $D" && git push || true
+
+      # 6. Send (Phase 8, enabled once Resend is set up)
+      - name: Send via Resend
+        if: env.SKIP != '1' && (github.event_name == 'schedule' || github.event.inputs.send == 'yes')
+        env:
+          RESEND_API_KEY: ${{ secrets.RESEND_API_KEY }}
+          RESEND_SEGMENT_ID: ${{ secrets.RESEND_SEGMENT_ID }}
+          ALERT_EMAIL: ${{ secrets.ALERT_EMAIL }}
+        run: |
+          if [ -f scripts/send.py ] && [ -n "$RESEND_API_KEY" ]; then
+            sleep 60   # give GitHub Pages a minute to publish the chart images
+            python scripts/wait_until.py 08:00
+            python scripts/send.py --date "$D"
+          else
+            echo "send.py / RESEND_API_KEY not set up yet - skipping send"
+          fi

@@ -1,0 +1,194 @@
+{
+  "session": "Fri 27 Nov 2026",
+  "flows": {
+    "fii_net_cr": 1634.33,
+    "dii_net_cr": -556.42,
+    "fii_note": "13th straight net-buy session (9-27 Nov), even as the index fell",
+    "dii_note": "first DII net-sell day after a 2-day buying streak",
+    "mtd_fii_net_cr": 129578.87,
+    "mtd_dii_net_cr": -55454.13,
+    "source": "NSE provisional data, via Stockizen research desk (Market Snapshot run, 29 Nov 2026)"
+  },
+  "options": {
+    "expiry": "1 Dec (weekly)",
+    "call_wall": 26000,
+    "other_call_strikes": [
+      26450,
+      25800
+    ],
+    "put_base": 25000,
+    "pcr_note": "PCR fell from 1.03 to 0.69 intraday, a caution flag for bulls",
+    "source": "Stockizen research desk (Market Snapshot run, 29 Nov 2026)"
+  },
+  "breadth": "Breadth turned negative into the close: only about 10 of 50 Nifty stocks advanced, after a positive start (NSE-wide about 2,050 advances vs 799 declines).",
+  "drivers": [
+    {
+      "title": "FII flows vs price",
+      "text": "Foreign investors bought for a 13th straight session even as Nifty fell on Friday. Either flows keep coming and support a bounce, or FIIs start trimming too: Monday's flow print will tell.",
+      "source": "Stockizen research desk (Market Snapshot run, 29 Nov 2026)",
+      "link": ""
+    },
+    {
+      "title": "US tariff overhang",
+      "text": "Reports flagged a proposed 25% US tariff on Indian goods, which could fall toward about 17% if a bilateral trade deal is finalised. Exporters in textiles, chemicals and capital goods carry the headline risk.",
+      "source": "Stockizen research desk (Market Snapshot run, 29 Nov 2026)",
+      "link": ""
+    },
+    {
+      "title": "Tata group governance",
+      "text": "The Bombay High Court heard a challenge to N Chandrasekaran's reappointment as Tata Sons chairman; the Tata Sons board meets on 30 Nov. A sentiment factor for TCS, Tata Steel, Tata Power and Titan.",
+      "source": "Stockizen research desk (Market Snapshot run, 29 Nov 2026)",
+      "link": ""
+    },
+    {
+      "title": "December IPO wave",
+      "text": "Six companies including Cult.fit and PRISM (formerly OYO) are cleared to launch IPOs in December, worth ₹10,000-12,000 crore combined. Fresh supply can pull liquidity from listed stocks into year-end.",
+      "source": "Stockizen research desk (Market Snapshot run, 29 Nov 2026)",
+      "link": ""
+    },
+    {
+      "title": "Tech Mahindra ex-bonus",
+      "text": "The 1:1 bonus takes effect on 30 Nov and the F&O lot size doubles from 600 to 1,200 shares. A mechanical change, so read the price move with that in mind.",
+      "source": "Stockizen research desk (Market Snapshot run, 29 Nov 2026)",
+      "link": ""
+    }
+  ],
+  "big_figure": {
+    "figure": "₹10,000-12,000 crore",
+    "text": "Combined size of six IPOs expected in December (Foodlink F&B, Jerai Fitness, Swara Baby Products, Nobel Hygiene, Cult.fit, PRISM). Individual sizes and dates not yet out.",
+    "source": "Stockizen research desk (Market Snapshot run, 29 Nov 2026)",
+    "link": ""
+  },
+  "themes": [
+    {
+      "title": "IT profit-booking",
+      "text": "Large IT names gave back Thursday's gains on tariff worries."
+    },
+    {
+      "title": "Orders beat the tape",
+      "text": "Defence, renewables and pipes held up while the index fell."
+    },
+    {
+      "title": "FII vs DII",
+      "text": "Foreign buying streak against steady domestic selling."
+    }
+  ],
+  "notes": [
+    "Market opens 9:15 AM IST. Check GIFT Nifty and Asian markets for the early tone after Friday's profit-booking.",
+    "Crude is the swing factor for the rupee, OMC margins and index mood this week. Use the live quote, not weekend reports.",
+    "Tech Mahindra is ex-bonus today and its F&O lot size doubles, so its quoted price will look about halved."
+  ],
+  "positive_triggers": [
+    {
+      "name": "Omnitech Engineering",
+      "symbols": [],
+      "text": "Development order from BrahMos Aerospace for airframe components and canister sub-assemblies; hit its upper circuit on Friday. Value not disclosed.",
+      "status": "Already reacted. Watch for the order value.",
+      "source": "Stockizen research desk (Market Snapshot run, 29 Nov 2026)",
+      "link": "",
+      "type": "Order"
+    },
+    {
+      "name": "Waaree Renewable Technologies",
+      "symbols": [
+        "WAAREERTL"
+      ],
+      "text": "Letter of Award for a 120 MWp solar project (module supply + EPC), to be completed in FY28.",
+      "status": "Watch for the LoA to become a signed contract.",
+      "source": "Stockizen research desk (Market Snapshot run, 29 Nov 2026)",
+      "link": "",
+      "type": "Order"
+    },
+    {
+      "name": "Welspun Corp",
+      "symbols": [
+        "WELCORP"
+      ],
+      "text": "About ₹2,264 crore of fresh export pipe orders since 29 Oct; global order book now about ₹50,000 crore.",
+      "status": "Execution runs FY27-FY29.",
+      "source": "Stockizen research desk (Market Snapshot run, 29 Nov 2026)",
+      "link": "",
+      "type": "Order"
+    },
+    {
+      "name": "Piramal Pharma",
+      "symbols": [
+        "PPLPHARMA"
+      ],
+      "text": "Raised FY27 revenue-growth guidance by 450 bps to 19.5% on CDMO traction.",
+      "status": "Watch the Q3 print for delivery.",
+      "source": "Stockizen research desk (Market Snapshot run, 29 Nov 2026)",
+      "link": "",
+      "type": "Regulatory"
+    }
+  ],
+  "negative_triggers": [
+    {
+      "name": "Zydus Lifesciences",
+      "symbols": [
+        "ZYDUSLIFE"
+      ],
+      "text": "USFDA Complete Response Letter for its saroglitazar NDA, tied to observations at the Moraiya plant.",
+      "status": "Watch the resubmission timeline.",
+      "source": "Stockizen research desk (Market Snapshot run, 29 Nov 2026)",
+      "link": "",
+      "type": "Regulatory"
+    },
+    {
+      "name": "Apar Industries",
+      "symbols": [
+        "APARINDS"
+      ],
+      "text": "Maharashtra GST department investigation visit at its office and a plant on 26 Nov.",
+      "status": "Watch for any quantified demand.",
+      "source": "Stockizen research desk (Market Snapshot run, 29 Nov 2026)",
+      "link": "",
+      "type": "Regulatory"
+    }
+  ],
+  "calendar": [
+    {
+      "day": "Mon 30 Nov",
+      "event": "MSCI index changes take effect; Tech Mahindra trades ex-bonus (1:1); Tata Sons board meets."
+    },
+    {
+      "day": "Tue 1 Dec",
+      "event": "Nifty weekly options expiry."
+    },
+    {
+      "day": "This week",
+      "event": "RBI monetary policy decision and India GDP data, per market previews; exact dates to be confirmed."
+    },
+    {
+      "day": "December",
+      "event": "Six IPOs worth ₹10,000-12,000 crore expected, dates not yet announced."
+    }
+  ],
+  "events": [
+    {
+      "name": "MSCI index changes",
+      "symbols": [
+        "ADANIGREEN",
+        "COFORGE",
+        "NTPC",
+        "LICI"
+      ],
+      "event": "MSCI rebalancing takes effect at today's close (Adani Green, Coforge, Groww, NTPC, LIC among names named)",
+      "link": "https://www.livemint.com/market/stock-market-news/msci-rejig-alert-adani-green-coforge-groww-ntpc-lic-among-stocks-to-see-action-on-monday-november-30-check-list-11795928001522.html"
+    },
+    {
+      "name": "Tech Mahindra",
+      "symbols": [
+        "TECHM"
+      ],
+      "event": "Trades ex-bonus (1:1) this week",
+      "link": "https://news.google.com/rss/articles/CBMi7wFBVV95cUxQTHVBRm9wdkRuMF9JQlNxR1VtUnotcHdBZ3lwcExXdXJzT25ES05NZjRnMUFPWnEwNk5nSXdKeHBSQ3hCMmJyU1VVcG1kVkFhenlZemdUYlJITzVDNzMtS3g0bnBQc2s2d0tXc05sVW1iNXFTcEt1OW1qMkJ6cVFWRGlreHprNmVqSHphbXhIeWZIS2hCaDJ6bEZJc3dTQl92ejA5b09nRVduUmtxd0d4VnRZdmwtZ2lUWXlBd29sajAteG1vbTB2UEhoXy0zbUhDckl5d3JyYW1rVTBrZ2toWXdzT20wRC1fcTlkX3hGSdIB9AFBVV95cUxNbVlOZ1dGNDYxdnFZam5NNnpuRXVhdnRDcElsUjJ0RVNkTmhvMXU4ZTRKU1g5cWJDNldaNEZXTVhkTk1XY0xQWkVVU3NEdjF1S2gtSHFXMTZEbDRDVHBtNWRKZmpiTXhQbDM5Ql9GbHhoNl9zbGJrR1VnSUtfYW1ET1hSaGhTcU5TZWRTQlM3eWZiS3lpZ2tVTF93Nm1Idm9ac2hvMU1lbmlVNVQ4T25vallmREVVYmhfWVQ5Qm9NQTZEeENXQVF4WjBqa2ppMjE0Qy0wWlFmeXJ5b2hpSHBJUXB1WWFyQUJCazNjRlVWTEhnTlZ2?oc=5"
+    },
+    {
+      "name": "GMR Airports (IGI stake)",
+      "symbols": [],
+      "event": "Blackstone sold a 1.55% stake in IGI for ₹280 crore to meet public shareholding norms",
+      "link": "https://economictimes.indiatimes.com/markets/stocks/news/blackstone-sells-1-55-stake-in-igi-for-rs-280-crore-to-meet-public-shareholding-norms/articleshow/136228297.cms"
+    }
+  ]
+}

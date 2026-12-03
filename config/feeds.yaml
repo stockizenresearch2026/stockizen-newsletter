@@ -1,0 +1,82 @@
+# RSS sources. `section` is the default bucket; keyword rules in fetch_news.py
+# can move an item to sector / global / geopolitics.
+feeds:
+  - { name: "ET Markets",        section: stock,      url: "https://economictimes.indiatimes.com/markets/rssfeeds/1977021501.cms" }
+  - { name: "ET Stocks",         section: stock,      url: "https://economictimes.indiatimes.com/markets/stocks/news/rssfeeds/2146842.cms" }
+  - { name: "ET Industry",       section: sector,     url: "https://economictimes.indiatimes.com/industry/rssfeeds/13352306.cms" }
+  - { name: "Business Standard", section: stock,      url: "https://www.business-standard.com/rss/markets-106.rss" }
+  - { name: "Mint Markets",      section: stock,      url: "https://www.livemint.com/rss/markets" }
+  - { name: "Google News",       section: stock,      url: "https://news.google.com/rss/search?q=sensex+nifty+stocks+when:1d&hl=en-IN&gl=IN&ceid=IN:en" }
+  - { name: "Google News",       section: sector,     url: "https://news.google.com/rss/search?q=nifty+sector+index+when:1d&hl=en-IN&gl=IN&ceid=IN:en" }
+  - { name: "Google News",       section: global,     url: "https://news.google.com/rss/search?q=global+markets+wall+street+when:1d&hl=en-IN&gl=IN&ceid=IN:en" }
+  - { name: "Google News",       section: global,     url: "https://news.google.com/rss/search?q=stocks+markets+reuters+when:1d&hl=en-IN&gl=IN&ceid=IN:en" }
+  - { name: "ET World",          section: geopolitics, url: "https://economictimes.indiatimes.com/news/international/world-news/rssfeeds/858478126.cms" }
+  - { name: "Google News",       section: geopolitics, url: "https://news.google.com/rss/search?q=geopolitics+OR+tariffs+OR+sanctions+OR+OPEC+when:1d&hl=en-IN&gl=IN&ceid=IN:en" }
+  - { name: "RBI",               section: regulatory, url: "https://www.rbi.org.in/pressreleases_rss.xml" }
+  - { name: "SEBI",              section: regulatory, url: "https://www.sebi.gov.in/sebirss.xml" }
+  # Stockizen's own articles (shown in "Today's article" / "Worth your time").
+  # [CHECK] set to your blog's RSS feed; leave commented out until it exists.
+  # - { name: "Stockizen",       section: own,        url: "https://stockizenresearch.com/feed" }
+
+# Items whose title matches any of these are dropped (other people's buy/sell
+# calls, predictions, routine regulator orders).
+exclude_title:
+  - "stocks? to buy"
+  - "buy or sell"
+  - "target price"
+  - "prediction"
+  - "says buy"
+  - "\\bbuy\\b.*\\breturns?\\b"
+  - "what should investors"
+  - "with upside"
+  - "top picks?"
+  - "multibagger"
+  - "should you buy"
+  - "trading (ideas|calls|picks)"
+  - "technical picks"
+  - "recovery certificate"
+  - "release order"
+  - "adjudication order"
+  - "settlement order"
+  - "in the matter of"
+  - "horoscope"
+  - "live updates"
+
+# Google News aggregates thousands of sites; keep only these publishers.
+trusted_publishers:
+  - Reuters
+  - Bloomberg
+  - CNBC
+  - CNBC TV18
+  - CNBCTV18
+  - Moneycontrol
+  - Moneycontrol.com
+  - The Economic Times
+  - Economic Times
+  - ET Now
+  - ETMarkets
+  - Mint
+  - Livemint
+  - Business Standard
+  - The Financial Express
+  - Financial Express
+  - BusinessLine
+  - The Hindu BusinessLine
+  - The Hindu
+  - NDTV Profit
+  - Business Today
+  - The Indian Express
+  - Hindustan Times
+  - Financial Times
+  - The Wall Street Journal
+  - WSJ
+  - AP News
+  - Associated Press
+  - AFP
+  - BBC
+  - Al Jazeera
+  - Nikkei Asia
+  - South China Morning Post
+  - Fortune India
+  - Zee Business
+  - DD News

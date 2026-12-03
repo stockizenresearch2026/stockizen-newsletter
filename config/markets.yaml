@@ -1,0 +1,59 @@
+# Symbols are Yahoo Finance tickers (free, ~15 min delayed for NSE).
+# Edit names/order here; the template follows this order.
+
+india_main:
+  - { name: "NIFTY 50",       symbol: "^NSEI" }
+  - { name: "BANK NIFTY",     symbol: "^NSEBANK" }
+  - { name: "SENSEX",         symbol: "^BSESN" }
+  - { name: "NIFTY MIDCAP 50", symbol: "^NSEMDCP50" }
+  - { name: "INDIA VIX",      symbol: "^INDIAVIX" }
+
+# Indices that get a chart + full technical block
+index_view:
+  - { key: "NIFTY",     name: "NIFTY 50",   symbol: "^NSEI" }
+  - { key: "BANKNIFTY", name: "BANK NIFTY", symbol: "^NSEBANK" }
+  - { key: "SENSEX",    name: "SENSEX",     symbol: "^BSESN" }
+
+# Sector names here are the tags Claude must use for sector news (+ "Other").
+sectors:
+  - { name: "Bank",         symbol: "^NSEBANK" }
+  - { name: "Fin Services", symbol: "NIFTY_FIN_SERVICE.NS" }
+  - { name: "IT",        symbol: "^CNXIT" }
+  - { name: "Auto",      symbol: "^CNXAUTO" }
+  - { name: "Pharma",    symbol: "^CNXPHARMA" }
+  - { name: "FMCG",      symbol: "^CNXFMCG" }
+  - { name: "Metal",     symbol: "^CNXMETAL" }
+  - { name: "Realty",    symbol: "^CNXREALTY" }
+  - { name: "Energy",    symbol: "^CNXENERGY" }
+  - { name: "PSU Bank",  symbol: "^CNXPSUBANK" }
+  - { name: "Infra",     symbol: "^CNXINFRA" }
+  - { name: "PSE",       symbol: "^CNXPSE" }
+  - { name: "Consumption", symbol: "^CNXCONSUM" }
+
+global:
+  "US":
+    - { name: "S&P 500",       symbol: "^GSPC" }
+    - { name: "Nasdaq",        symbol: "^IXIC" }
+    - { name: "Dow Jones",     symbol: "^DJI" }
+    - { name: "S&P 500 Fut",   symbol: "ES=F" }
+  "Europe":
+    - { name: "FTSE 100",      symbol: "^FTSE" }
+    - { name: "DAX",           symbol: "^GDAXI" }
+    - { name: "CAC 40",        symbol: "^FCHI" }
+  "Asia":
+    - { name: "Nikkei 225",    symbol: "^N225" }
+    - { name: "Hang Seng",     symbol: "^HSI" }
+    - { name: "Shanghai",      symbol: "000001.SS" }
+    - { name: "Kospi",         symbol: "^KS11" }
+  "Commodities":
+    - { name: "Brent Crude",   symbol: "BZ=F",  unit: "$" }
+    - { name: "WTI Crude",     symbol: "CL=F",  unit: "$" }
+    - { name: "Gold",          symbol: "GC=F",  unit: "$" }
+    - { name: "Silver",        symbol: "SI=F",  unit: "$" }
+    - { name: "Copper",        symbol: "HG=F",  unit: "$" }
+  "Currency & Bonds":
+    - { name: "USD/INR",       symbol: "USDINR=X", unit: "₹" }
+    - { name: "Dollar Index",  symbol: "DX-Y.NYB" }
+    - { name: "US 10Y Yield",  symbol: "^TNX", unit: "%" }
+  "Crypto":
+    - { name: "Bitcoin",       symbol: "BTC-USD", unit: "$" }

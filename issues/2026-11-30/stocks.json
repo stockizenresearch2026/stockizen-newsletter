@@ -1,0 +1,65 @@
+{
+  "stocks": {
+    "ADANIGREEN": {
+      "last": 1327.6,
+      "change_pct": -1.57,
+      "month_change_pct": 6.2,
+      "as_of": "2026-11-27"
+    },
+    "APARINDS": {
+      "last": 14160.0,
+      "change_pct": -0.28,
+      "month_change_pct": -4.3,
+      "as_of": "2026-11-27"
+    },
+    "COFORGE": {
+      "last": 2071.0,
+      "change_pct": 3.55,
+      "month_change_pct": 3.9,
+      "as_of": "2026-11-27"
+    },
+    "LICI": {
+      "last": 405.4,
+      "change_pct": -1.12,
+      "month_change_pct": 6.4,
+      "as_of": "2026-11-27"
+    },
+    "NTPC": {
+      "last": 319.75,
+      "change_pct": -0.16,
+      "month_change_pct": 6.6,
+      "as_of": "2026-11-27"
+    },
+    "PPLPHARMA": {
+      "last": 231.0,
+      "change_pct": -1.95,
+      "month_change_pct": 18.4,
+      "as_of": "2026-11-27"
+    },
+    "TECHM": {
+      "last": 906.95,
+      "change_pct": -2.2,
+      "month_change_pct": 1.1,
+      "as_of": "2026-11-27"
+    },
+    "WAAREERTL": {
+      "last": 825.7,
+      "change_pct": 20.0,
+      "month_change_pct": 26.0,
+      "as_of": "2026-11-27"
+    },
+    "WELCORP": {
+      "last": 2301.9,
+      "change_pct": 3.09,
+      "month_change_pct": -1.7,
+      "as_of": "2026-11-27"
+    },
+    "ZYDUSLIFE": {
+      "last": 1156.9,
+      "change_pct": -3.12,
+      "month_change_pct": -0.3,
+      "as_of": "2026-11-27"
+    }
+  },
+  "sectors": {}
+}

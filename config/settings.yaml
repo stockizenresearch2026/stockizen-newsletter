@@ -1,0 +1,11 @@
+# Newsletter-wide settings used by render.py
+brand: "The 8 AM Ledger"
+byline: "By Stockizen Research"
+signoff_name: "Team Stockizen Research"
+socials:
+  - { name: "X",         url: "https://x.com/Stocki_zen" }
+  - { name: "Instagram", url: "https://instagram.com/stockizen_research" }
+  - { name: "Telegram",  url: "https://telegram.me/Stockizenofficial" }
+  - { name: "YouTube",   url: "https://youtube.com/@StockizenResearch" }
+  - { name: "WhatsApp",  url: "http://wa.me/+918799167391" }
+postal_address: "Stockizen Research, 504, 5th Floor, REGALIA, Plot No. 56C, Domestic Tariff Area (DTA), GIFT City, Gandhinagar - 382355, Gujarat"

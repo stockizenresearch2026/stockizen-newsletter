@@ -1,0 +1,32 @@
+{
+  "hard": [],
+  "soft": [
+    "key_stocks.themes[2]: 'buying' in \"Foreign buying streak against steady domestic selling.\"",
+    "key_stocks.themes[2]: 'selling' in \"Foreign buying streak against steady domestic selling.\"",
+    "five_things[0]: 'buying' in \"Foreign buying streak on the line FPIs put a record ₹1.54 lakh crore into Indian equities in November (NSDL data, includ\"",
+    "number: 'buying' in \"13 Straight sessions of FII net buying Foreign investors kept buying even as Nifty fell 1.07% on Friday, while domestic \"",
+    "number: 'buying' in \"13 Straight sessions of FII net buying Foreign investors kept buying even as Nifty fell 1.07% on Friday, while domestic \"",
+    "article: 'buying' in \"FIIs vs DIIs: who's right? Foreign funds bought for 13 straight sessions. Domestic funds sold. The index fell anyway. Fl\"",
+    "article: 'buy' in \"FIIs vs DIIs: who's right? Foreign funds bought for 13 straight sessions. Domestic funds sold. The index fell anyway. Fl\"",
+    "article: 'selling' in \"FIIs vs DIIs: who's right? Foreign funds bought for 13 straight sessions. Domestic funds sold. The index fell anyway. Fl\"",
+    "article: 'buying' in \"FIIs vs DIIs: who's right? Foreign funds bought for 13 straight sessions. Domestic funds sold. The index fell anyway. Fl\"",
+    "article: 'buying' in \"FIIs vs DIIs: who's right? Foreign funds bought for 13 straight sessions. Domestic funds sold. The index fell anyway. Fl\"",
+    "article: 'selling' in \"FIIs vs DIIs: who's right? Foreign funds bought for 13 straight sessions. Domestic funds sold. The index fell anyway. Fl\"",
+    "article: 'buying' in \"FIIs vs DIIs: who's right? Foreign funds bought for 13 straight sessions. Domestic funds sold. The index fell anyway. Fl\"",
+    "flows_today: 'hold' in \"FIIs bought in cash for a 13th session but hold only 22.1% of their index futures as longs. For today: dips may find buy\"",
+    "flows_today: 'selling' in \"FIIs bought in cash for a 13th session but hold only 22.1% of their index futures as longs. For today: dips may find buy\"",
+    "note: 'buying' in \"Thirteen straight sessions of FII buying in cash, yet only 22% of their index futures are long. Money that buys and hedg\"",
+    "top_news[0]: 'buying' in \"Record FPI buying in November Foreign investors put ₹1.54 lakh crore into Indian equities in November (NSDL data, includ\"",
+    "five_things[0].watch: 'buy' in \"Monday's provisional FII number at about 7 pm: a 14th straight buy day keeps the support intact.\"",
+    "quiz: 'buying' in \"FIIs held only about 22% of their index-futures positions as longs on Friday. What does that usually signal? Heavy buyin\"",
+    "quiz: 'hold' in \"FIIs held only about 22% of their index-futures positions as longs on Friday. What does that usually signal? Heavy buyin\"",
+    "flows_take: 'hold' in \"FIIs bought ₹1,634.33 crore in the cash market but hold only 22.1% of their index-futures positions on the long side and\"",
+    "flows_take: 'Buying' in \"FIIs bought ₹1,634.33 crore in the cash market but hold only 22.1% of their index-futures positions on the long side and\"",
+    "bottom.market: 'hold' in \"Base case: a firm open; let Nifty prove it can hold the 25,694 pivot before trusting any rally, and respect 25,479 if it\"",
+    "bottom.flows: 'buying' in \"Cash buying can cushion dips, but the futures hedge means rallies near 25,822 may meet selling.\"",
+    "bottom.flows: 'selling' in \"Cash buying can cushion dips, but the futures hedge means rallies near 25,822 may meet selling.\"",
+    "article.brief.matters: 'buying' in \"When the two biggest buyers pull in opposite directions, the index tends to stall even if one side keeps buying.\"",
+    "article.brief.watch: 'buying' in \"If foreign buying slows while domestic selling continues, 25,479 is the first test.\"",
+    "article.brief.watch: 'selling' in \"If foreign buying slows while domestic selling continues, 25,479 is the first test.\""
+  ]
+}

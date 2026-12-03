@@ -1,0 +1,494 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>{{ c.subject }} · Stockizen Daily</title>
+<meta name="description" content="{{ c.preheader }}">
+<meta property="og:title" content="{{ c.subject }} · Stockizen Daily">
+<meta property="og:description" content="{{ c.preheader }}">
+<style>
+:root{--bg:#ffffff;--card:#ffffff;--ink:#111111;--body:#262626;--muted:#6b6b6b;--line:#e6e6e6;--soft:#f6f6f4;
+--up:#0a8a4a;--dn:#d1342f;--upbg:#e5f4e4;--dnbg:#fbebeb;--yel:#FFD400;--yelbg:#fff8d6;--link:#1a5cff;--shadow:0 1px 2px rgba(0,0,0,.04),0 6px 24px rgba(0,0,0,.05)}
+html.dark{--bg:#0f1012;--card:#17191c;--ink:#f2f2f2;--body:#d6d6d6;--muted:#9a9a9a;--line:#2a2d31;--soft:#1e2124;
+--upbg:#123222;--dnbg:#3a1716;--yelbg:#2d2808;--link:#7aa7ff;--shadow:none}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--body);font:16px/1.6 Inter,-apple-system,Segoe UI,Helvetica,Arial,sans-serif;font-variant-numeric:tabular-nums;-webkit-font-smoothing:antialiased}
+a{color:var(--link)}
+.wrap{max-width:780px;margin:0 auto;padding:0 18px 60px}
+#progress{position:fixed;top:0;left:0;height:3px;background:var(--yel);width:0;z-index:50;transition:width .1s}
+header.top{background:#111;color:#fff;border-radius:0 0 16px 16px;padding:20px 20px 18px;margin:0 -18px}
+.brandrow{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap}
+.brand{display:inline-flex;align-items:center;gap:6px;font-weight:800;font-size:26px}
+.brand b{background:var(--yel);color:#111;padding:2px 10px}
+.brand span{color:var(--yel)}
+.toolbar{display:flex;gap:8px}
+.btn{border:1px solid rgba(255,255,255,.25);background:transparent;color:#fff;border-radius:999px;padding:6px 12px;font:600 13px Inter,sans-serif;cursor:pointer}
+.meta{font-size:13px;color:#bdbdbd;margin-top:8px}
+.headline{font-size:20px;font-weight:700;margin-top:10px;line-height:1.35}
+nav.pills{position:sticky;top:0;z-index:40;background:var(--bg);display:flex;gap:6px;overflow-x:auto;padding:10px 0;margin:0 -18px;padding-left:18px;padding-right:18px;border-bottom:1px solid var(--line);scrollbar-width:none}
+nav.pills::-webkit-scrollbar{display:none}
+nav.pills a{flex:none;text-decoration:none;color:var(--ink);font-size:13px;font-weight:600;border:1px solid var(--line);border-radius:999px;padding:6px 12px;background:var(--card)}
+nav.pills a.on{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+section{margin-top:26px;scroll-margin-top:64px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:20px;box-shadow:var(--shadow)}
+h2{font-size:24px;line-height:1.25;margin:0 0 12px;color:var(--ink)}
+h3{font-size:17px;margin:20px 0 8px;color:var(--ink)}
+.muted{color:var(--muted)} .small{font-size:13px}
+.badge{display:inline-block;color:#fff;font-weight:800;border-radius:8px;padding:6px 12px;letter-spacing:.3px}
+.bottom{background:var(--yelbg);border-radius:8px;padding:10px 12px;margin-top:14px;color:var(--ink)}
+.hero{display:grid;grid-template-columns:1fr auto;gap:14px;align-items:center}
+.levels3{display:grid;grid-template-columns:1fr 1.1fr 1fr;margin-top:14px;border-radius:10px;overflow:hidden}
+.levels3 div{text-align:center;padding:12px 4px}
+.levels3 .lab{font-size:11px;font-weight:800;letter-spacing:.3px}
+.levels3 .val{font-size:28px;font-weight:800}
+.sup{background:var(--upbg);color:var(--up)} .res{background:var(--dnbg);color:var(--dn)} .cls{background:#111;color:#fff}
+.cls .lab{color:var(--yel)}
+.num-day{text-align:right}.num-day .n{font-size:40px;font-weight:800;color:var(--ink);line-height:1}
+.chips{display:flex;gap:6px;flex-wrap:wrap;margin:6px 0 12px}
+.chip{border:1px solid var(--line);background:var(--card);color:var(--ink);border-radius:999px;padding:6px 12px;font:600 13px Inter,sans-serif;cursor:pointer}
+.chip.on{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.chartbox{position:relative;width:100%;border:1px solid var(--line);border-radius:10px;background:var(--card);touch-action:pan-y}
+.chartbox svg{display:block;width:100%;height:auto}
+.tip{position:absolute;pointer-events:none;background:#111;color:#fff;font-size:12px;line-height:1.45;border-radius:6px;padding:6px 8px;white-space:nowrap;opacity:0;transition:opacity .1s}
+.toggles{display:flex;gap:14px;flex-wrap:wrap;font-size:13px;margin-top:8px}
+.toggles label{display:flex;gap:6px;align-items:center;cursor:pointer}
+table.t{width:100%;border-collapse:collapse;font-size:14px}
+table.t th{font-size:11px;letter-spacing:.5px;color:var(--muted);text-align:left;font-weight:700;padding:8px 6px;border-bottom:1px solid var(--line);cursor:default}
+table.t th.sort{cursor:pointer;user-select:none}
+table.t td{padding:9px 6px;border-bottom:1px solid var(--line)}
+td.r,th.r{text-align:right}
+.up{color:var(--up)} .dn{color:var(--dn)} .b{font-weight:700} .ink{color:var(--ink)}
+.bar{height:12px;border-radius:4px}
+.stack{display:flex;height:12px;border-radius:4px;overflow:hidden}
+.stack i{display:block;height:100%}
+.score-row{display:grid;grid-template-columns:44px 1fr;gap:10px;align-items:center;padding:6px 0;border-bottom:1px solid var(--line);font-size:14px}
+.pt{font-weight:800;text-align:center;border-radius:10px;padding:1px 0;font-size:12px}
+details{border:1px solid var(--line);border-radius:10px;padding:12px 14px;margin:8px 0;background:var(--card)}
+details summary{cursor:pointer;font-weight:700;color:var(--ink);list-style:none}
+details summary::-webkit-details-marker{display:none}
+details summary:after{content:"+";float:right;color:var(--muted);font-weight:800}
+details[open] summary:after{content:"–"}
+.why{margin-top:6px}
+.flowbox{border:1.5px solid var(--ink);border-radius:8px;padding:10px 12px;text-align:center;color:var(--ink);opacity:0;transform:translateY(8px);transition:all .4s}
+.flowbox.first{background:var(--yelbg);font-weight:700}
+.flowbox.show{opacity:1;transform:none}
+.arrow{text-align:center;color:var(--muted);font-size:20px;line-height:1.2}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:4px}
+.helps{background:var(--upbg);border-radius:8px;padding:10px 12px}.hurts{background:var(--dnbg);border-radius:8px;padding:10px 12px}
+.stock{border:1px solid var(--line);border-radius:10px;padding:12px 14px;margin:8px 0}
+.stock .h{display:flex;justify-content:space-between;gap:8px;flex-wrap:wrap;font-weight:800;color:var(--ink)}
+.tag{font-size:12px;font-weight:600;color:var(--muted)}
+.cal{display:grid;grid-template-columns:92px 1fr auto;gap:10px;align-items:center;padding:10px 0;border-bottom:1px solid var(--line)}
+.gcal{font-size:12px;font-weight:700;text-decoration:none;border:1px solid var(--line);border-radius:999px;padding:4px 10px;white-space:nowrap}
+.flip{perspective:900px;cursor:pointer}
+.flip .in{position:relative;transition:transform .5s;transform-style:preserve-3d;min-height:150px}
+.flip.on .in{transform:rotateY(180deg)}
+.flip .f,.flip .bk{position:absolute;inset:0;backface-visibility:hidden;border-radius:12px;padding:16px;display:flex;flex-direction:column;justify-content:center}
+.flip .f{background:var(--yelbg)} .flip .bk{background:var(--soft);transform:rotateY(180deg)}
+.q button{display:block;width:100%;text-align:left;margin:6px 0;border:1.5px solid var(--line);background:var(--card);color:var(--ink);border-radius:8px;padding:11px 12px;font:600 15px Inter,sans-serif;cursor:pointer}
+.q button.ok{border-color:var(--up);background:var(--upbg)} .q button.no{border-color:var(--dn);background:var(--dnbg)}
+.share{display:flex;gap:8px;flex-wrap:wrap}
+.share a,.share button{flex:1;min-width:110px;text-align:center;text-decoration:none;border:1px solid var(--line);border-radius:8px;padding:10px;font:700 14px Inter,sans-serif;color:var(--ink);background:var(--card);cursor:pointer}
+.rate a{font-size:26px;text-decoration:none;margin-right:10px}
+.disc{font-size:12px;color:var(--muted)}
+.disc details{font-size:12px}
+@media (max-width:560px){.levels3 .val{font-size:22px}.hero{grid-template-columns:1fr}.num-day{text-align:left}.cal{grid-template-columns:80px 1fr}.cal .gcal{grid-column:2}}
+</style>
+</head>
+<body>
+<div id="progress"></div>
+<div class="wrap">
+
+<header class="top">
+  <div class="brandrow">
+    <div class="brand"><b>{{ s.brand }}</b><span>━➜</span></div>
+    <div class="toolbar"><button class="btn" id="darkBtn" aria-label="Toggle dark mode">🌙 Dark</button><button class="btn" id="copyBtn">🔗 Copy link</button></div>
+  </div>
+  <div class="headline">{{ c.market_view.headline }}</div>
+  <div class="meta">{{ d.date_long }} · {{ read_min }}-min read · {{ s.byline }} · {{ comp.entity.name }}, SEBI RA {{ comp.entity.sebi_registration_no }}</div>
+</header>
+<div class="small muted" style="text-align:center;margin-top:8px">Educational commentary only. Not a recommendation. <a href="#disclosures">Disclosures</a></div>
+
+<nav class="pills" id="nav">
+  <a href="#overview">Overview</a><a href="#flows">Flows</a><a href="#charts">Charts</a><a href="#five">5 things</a>
+  {% if c.article and c.article.sections %}<a href="#article">Article</a>{% endif %}{% if c.chain and c.chain.steps %}<a href="#chain">Chain</a>{% endif %}
+  <a href="#stocks">Stocks</a><a href="#global">Global</a><a href="#calendar">Calendar</a><a href="#learn">Learn</a><a href="#disclosures">Disclosures</a>
+</nav>
+
+{% set nf = d.index_view.NIFTY %}{% set op = d.ks.options or {} %}
+<!-- OVERVIEW -->
+<section id="overview"><div class="card">
+  <div class="hero">
+    <div>
+      <div class="small b muted">TODAY'S INDEX BIAS</div>
+      <span class="badge" style="background:{{ d.bias_color }};font-size:22px;margin-top:6px">{{ d.market_view.bias|upper }} {{ '%+d'|format(d.market_view.score) }}</span>
+    </div>
+    {% if c.number %}<div class="num-day"><div class="small b muted">NUMBER OF THE DAY</div><div class="n">{{ c.number.figure }}</div><div class="small">{{ c.number.label }}</div></div>{% endif %}
+  </div>
+  <div class="small b muted" style="margin-top:16px">NIFTY 50 · {{ d.snapshot.label|upper }}</div>
+  <div class="levels3">
+    <div class="sup"><div class="lab">SUPPORT</div><div class="val">{{ nf.s1|inr0 }}</div></div>
+    <div class="cls"><div class="lab">LAST CLOSE</div><div class="val">{{ nf.close|inr0 }}</div><div class="small b" style="color:{{ '#7ee2a2' if nf.change_pct >= 0 else '#ff9c97' }}">{{ '▲' if nf.change_pct >= 0 else '▼' }} {{ '%+.2f'|format(nf.change_pct) }}%</div></div>
+    <div class="res"><div class="lab">RESISTANCE</div><div class="val">{{ nf.r1|inr0 }}</div></div>
+  </div>
+  {% if c.tldr %}<h3>The 60-second version</h3>{% for t in c.tldr %}<div>➤ {{ t }}</div>{% endfor %}{% endif %}
+  {% if c.bottom %}<div class="bottom"><b>Bottom line:</b> {{ c.bottom.market }}</div>{% endif %}
+  {% if c.intro %}<div style="margin-top:16px">{% for p in c.intro %}<p style="margin:0 0 10px">{{ p }}</p>{% endfor %}</div>{% endif %}
+  <h3>Markets at a glance</h3>
+  <table class="t"><tr><th>MARKET</th><th class="r">LAST</th><th class="r">CHANGE</th></tr>
+  {% for q in d.glance %}<tr><td class="b ink">{{ q.name }}</td><td class="r">{{ q.prefix }}{{ q.last|smart }}</td>
+    <td class="r"><span class="b" style="background:{{ q.tint }};color:{{ q.ink }};border-radius:5px;padding:2px 6px">{{ '▲' if q.change_pct >= 0 else '▼' }} {{ '%+.2f'|format(q.change_pct) }}%</span></td></tr>{% endfor %}
+  </table>
+  <h3>How today's bias is scored</h3>
+  {% for dr in d.market_view.drivers %}<div class="score-row"><span class="pt" style="background:{{ 'var(--upbg)' if dr.points > 0 else 'var(--dnbg)' }};color:{{ 'var(--up)' if dr.points > 0 else 'var(--dn)' }}">{{ '%+d'|format(dr.points) }}</span><span>{{ dr.text }}</span></div>{% endfor %}
+  <div class="small muted" style="margin-top:6px">Total {{ '%+d'|format(d.market_view.score) }} → {{ d.market_view.bias }}. +4 or more Positive · +1 to +3 Mildly positive · 0 Neutral · -1 to -3 Cautious · -4 or less Negative.</div>
+  {% if c.market_view.watch %}<h3>What to watch today</h3>{% for w in c.market_view.watch %}<div>➤ {{ w }}</div>{% endfor %}{% endif %}
+</div></section>
+
+<!-- FLOWS -->
+{% set fno = d.fno %}{% set fl = d.ks.flows %}
+{% if fno and fno.verdict %}{% set v = fno.verdict %}
+<section id="flows"><div class="card">
+  <h2>💸 FII / DII flows and F&amp;O positioning</h2>
+  <span class="badge" style="background:{{ v.color }}">{{ v.label|upper }} {{ '%+d'|format(v.score) }}</span>
+  <div class="b ink" style="margin-top:8px;font-size:17px">{{ v.headline }}</div>
+  {% if c.flows_take %}<p>{{ c.flows_take }}</p>{% endif %}
+  <details><summary>See how the verdict is scored ({{ v.signals|length }} signals)</summary>
+    {% for sg in v.signals %}<div class="score-row"><span class="pt" style="background:{{ 'var(--upbg)' if sg.points > 0 else 'var(--dnbg)' }};color:{{ 'var(--up)' if sg.points > 0 else 'var(--dn)' }}">{{ '%+d'|format(sg.points) }}</span><span>{{ sg.text }}</span></div>{% endfor %}
+    <div class="small muted" style="margin-top:6px">+3 or more Bullish · +1 to +2 Mildly bullish · 0 Mixed · -1 to -3 Cautious · -4 or less Bearish. Rules-based, for education.</div>
+  </details>
+  {% if fl %}
+  <h3>Cash market · provisional · {{ d.ks.session }}</h3>
+  {% set fmax = [fl.fii_net_cr|abs, fl.dii_net_cr|abs]|max %}
+  {% for label, val in [("FII", fl.fii_net_cr), ("DII", fl.dii_net_cr)] %}
+  <div style="display:grid;grid-template-columns:44px 1fr 120px;gap:8px;align-items:center;margin:6px 0">
+    <b class="ink">{{ label }}</b><div class="bar grow" data-w="{{ [(val|abs) / fmax * 100, 4]|max|round(0) }}" style="width:0;background:{{ 'var(--up)' if val >= 0 else 'var(--dn)' }};transition:width .8s"></div>
+    <b class="{{ 'up' if val >= 0 else 'dn' }}" style="text-align:right">{{ '+' if val >= 0 else '-' }}₹{{ val|abs|inr_in(2) }} cr</b></div>
+  {% endfor %}
+  <div class="small muted">{% if fl.mtd_fii_net_cr is defined %}Month to date: FII {{ '+' if fl.mtd_fii_net_cr >= 0 else '-' }}₹{{ fl.mtd_fii_net_cr|abs|inr_in }} cr · DII {{ '+' if fl.mtd_dii_net_cr >= 0 else '-' }}₹{{ fl.mtd_dii_net_cr|abs|inr_in }} cr. {% endif %}{{ fl.fii_note }}</div>
+  {% endif %}
+  {% if not fno.unavailable %}
+  <h3>Who is positioned where? · {{ fno.as_of_label }}</h3>
+  <div class="chips" id="posChips"><button class="chip on" data-k="fut">Index futures</button><button class="chip" data-k="opt">Index options</button><button class="chip" data-k="stk">Stock futures</button></div>
+  <div id="posTable"></div>
+  <h3>FII index-futures long %, last {{ fno.fii_history|length }} sessions</h3>
+  <div class="chartbox" id="fiiChart"></div>
+  <div class="small muted" style="margin-top:6px">Hover or tap a point. Below 30% usually signals heavy hedging by foreign investors.</div>
+  {% endif %}
+  {% if op.call_wall %}<h3>Options · {{ op.expiry }} expiry</h3>
+  <div>Call wall <b class="dn">{{ op.call_wall|inr0 }}</b>{% if op.other_call_strikes %} (also {{ op.other_call_strikes|map('inr0')|join(', ') }}){% endif %} · Put base <b class="up">{{ op.put_base|inr0 }}</b>. {{ op.pcr_note }}.</div>{% endif %}
+  {% if d.ks.breadth %}<p class="small"><b>Breadth:</b> {{ d.ks.breadth }}</p>{% endif %}
+  {% if c.bottom %}<div class="bottom"><b>Bottom line:</b> {{ c.bottom.flows }}</div>{% endif %}
+</div></section>
+{% endif %}
+
+<!-- CHARTS -->
+<section id="charts"><div class="card">
+  <h2>📊 Nifty and Bank Nifty</h2>
+  <div class="chips" id="idxChips">{% for key, t in d.index_view.items() %}<button class="chip{{ ' on' if loop.first }}" data-k="{{ key }}">{{ t.name }}</button>{% endfor %}</div>
+  <div id="idxHead" class="b ink" style="font-size:18px"></div>
+  <div id="idxSub" class="small muted"></div>
+  <div id="rangeBar" style="margin:12px 0"></div>
+  <div class="chartbox" id="idxChart"></div>
+  <div class="toggles"><label><input type="checkbox" id="tD20" checked> 20 DMA</label><label><input type="checkbox" id="tD50" checked> 50 DMA</label><label><input type="checkbox" id="tLv" checked> Key levels</label></div>
+  <p id="idxNote" style="margin-top:12px"></p>
+  <h3>Levels map</h3>
+  <div id="levelsTable"></div>
+  <div class="small muted">Pivots from the last session's high, low and close; options walls from the nearest weekly expiry. Reference zones for education, not trade levels.</div>
+</div></section>
+
+<!-- FIVE THINGS -->
+{% if c.five_things %}
+<section id="five"><div class="card">
+  <h2>🔢 {{ c.five_things|length }} things to know before 9:15</h2>
+  {% for t in c.five_things %}
+  <details {{ 'open' if loop.first }}><summary>{{ loop.index }}. {{ t.title }}</summary>
+    <div style="margin-top:8px">{{ t.text }}</div>
+    <div class="why"><b class="ink">Why it matters:</b> {{ t.why }}</div>
+    {% if t.link %}<div class="small" style="margin-top:6px"><a href="{{ t.link }}" target="_blank" rel="noopener">Read the source →</a></div>{% endif %}
+  </details>
+  {% endfor %}
+  <div class="small muted">Tap a headline to expand.</div>
+</div></section>
+{% endif %}
+
+<!-- ARTICLE -->
+{% if c.article and c.article.sections %}
+<section id="article"><div class="card">
+  <div class="small b muted">STOCKIZEN EXPLAINS · {{ d.article_min }}-MIN READ</div>
+  <h2 style="margin-top:6px">📝 {{ c.article.title }}</h2>
+  {% if c.article.kicker %}<p class="muted" style="font-size:17px">{{ c.article.kicker }}</p>{% endif %}
+  {% for sec in c.article.sections %}<h3>{{ sec.h }}</h3><p>{{ sec.p }}</p>{% endfor %}
+  {% if c.article.takeaway %}<div class="bottom"><b>The takeaway:</b> {{ c.article.takeaway }}</div>{% endif %}
+  {% if c.article.link %}<p><a href="{{ c.article.link }}">Read the full article on stockizenresearch.com →</a></p>{% endif %}
+</div></section>
+{% endif %}
+
+<!-- CHAIN -->
+{% if c.chain and c.chain.steps %}
+<section id="chain"><div class="card">
+  <h2>🔗 Chain reaction: {{ c.chain.title }}</h2>
+  {% for st in c.chain.steps %}<div class="flowbox{{ ' first' if loop.first }}">{{ st }}</div><div class="arrow">↓</div>{% endfor %}
+  <div class="two"><div class="helps"><b class="up">WHO IT HELPS</b>{% for x in c.chain.helps %}<div>↑ {{ x }}</div>{% endfor %}</div>
+  <div class="hurts"><b class="dn">WHO IT HURTS</b>{% for x in c.chain.hurts %}<div>↓ {{ x }}</div>{% endfor %}</div></div>
+  <div class="small muted" style="margin-top:8px">Sector-level education, not a view on any stock.</div>
+</div></section>
+{% endif %}
+
+<!-- STOCKS -->
+{% if d.ks.positive_triggers or d.ks.negative_triggers %}
+<section id="stocks"><div class="card">
+  <h2>🎯 Key stocks to watch</h2>
+  <div class="small muted">What is moving the tape and why. A watchlist for information, not a buy, sell or hold recommendation.</div>
+  <div class="small" style="background:var(--soft);border-radius:8px;padding:8px 10px;margin-top:8px"><b>Conflict of interest:</b>
+    {% if d.conflict_hits %}{{ d.conflict_hits|join(' ') }}{% else %}None declared for the companies named (declaration {{ comp.conflicts.last_reviewed }}).{% endif %}</div>
+  <div class="chips" id="stockChips" style="margin-top:12px"><button class="chip on" data-k="all">All</button><button class="chip" data-k="up">↑ Positive</button><button class="chip" data-k="down">↓ Negative</button></div>
+  {% for grp, items in [("up", d.ks.positive_triggers or []), ("down", d.ks.negative_triggers or [])] %}{% for it in items %}
+  <div class="stock" data-k="{{ grp }}">
+    <div class="h"><span><span class="{{ 'up' if grp == 'up' else 'dn' }}">{{ '↑' if grp == 'up' else '↓' }}</span> {% if it.link %}<a href="{{ it.link }}" style="color:inherit;text-decoration:none">{{ it.name }}</a>{% else %}{{ it.name }}{% endif %}</span>
+      <span class="tag">{% for sym in it.symbols if sym in d.stocks %}{% set q = d.stocks[sym] %}{{ sym }} ₹{{ q.last|inr }} <span class="{{ 'up' if q.change_pct >= 0 else 'dn' }}">{{ '%+.2f'|format(q.change_pct) }}%</span>{{ ' · ' if not loop.last }}{% endfor %}</span></div>
+    <div style="margin-top:4px">{{ it.text }}</div>
+    {% if it.status %}<div class="small muted" style="margin-top:4px;font-style:italic">➤ {{ it.status }}</div>{% endif %}
+  </div>
+  {% endfor %}{% endfor %}
+  {% if c.bottom %}<div class="bottom"><b>Bottom line:</b> {{ c.bottom.stocks }}</div>{% endif %}
+</div></section>
+{% endif %}
+
+<!-- GLOBAL -->
+<section id="global"><div class="card">
+  <h2>🌍 Global markets</h2>
+  {% if c.global_take %}<p>{{ c.global_take }}</p>{% endif %}
+  <div class="chips" id="regChips"><button class="chip on" data-k="all">All</button>{% for g in d.global.keys() %}<button class="chip" data-k="{{ g }}">{{ g }}</button>{% endfor %}</div>
+  <table class="t" id="globTable"><thead><tr><th>MARKET</th><th class="r">LAST</th><th class="r sort" id="sortChg">CHANGE ⇅</th></tr></thead><tbody>
+  {% for group, rows in d.global.items() %}{% for q in rows %}{% if q.last is not none %}
+  <tr data-g="{{ group }}" data-c="{{ q.change_pct if q.change_pct is not none else 0 }}"><td><span class="b ink">{{ q.name }}</span> <span class="small muted">{{ group }}</span></td>
+    <td class="r">{{ q.unit if q.unit in ['$','₹'] }}{{ q.last|smart }}{{ '%' if q.unit == '%' }}</td>
+    <td class="r b {{ 'up' if (q.change_pct or 0) >= 0 else 'dn' }}">{% if q.unit == '%' %}{{ '%+.0f'|format(q.change * 100) }} bps{% else %}{{ '▲' if q.change_pct >= 0 else '▼' }} {{ '%+.2f'|format(q.change_pct) }}%{% endif %}</td></tr>
+  {% endif %}{% endfor %}{% endfor %}
+  </tbody></table>
+  <div class="small muted" style="margin-top:6px">Tap a region to filter, or the CHANGE header to sort.</div>
+</div></section>
+
+<!-- RBI / SEBI -->
+{% if c.news.regulatory %}
+<section id="reg"><div class="card"><h2>🏛️ RBI and SEBI watch</h2>
+  {% for n in c.news.regulatory %}<details><summary>{{ n.headline }}</summary><div style="margin-top:6px">{{ n.why_it_matters }}</div><div class="small" style="margin-top:4px"><a href="{{ n.link }}" target="_blank" rel="noopener">Source →</a></div></details>{% endfor %}
+</div></section>
+{% endif %}
+
+<!-- CALENDAR -->
+{% if d.ks.calendar %}
+<section id="calendar"><div class="card"><h2>🗓️ On the calendar</h2>
+  {% for e in d.calendar_links %}<div class="cal"><b class="ink">{{ e.day }}</b><span>{{ e.event }}</span>{% if e.gcal %}<a class="gcal" href="{{ e.gcal }}" target="_blank" rel="noopener">+ Add to calendar</a>{% else %}<span></span>{% endif %}</div>{% endfor %}
+</div></section>
+{% endif %}
+
+<!-- LEARN: term flip card + quiz -->
+<section id="learn"><div class="card"><h2>📘 Learn in 30 seconds</h2>
+  {% if c.term %}
+  <div class="flip" id="flip"><div class="in">
+    <div class="f"><div class="small b muted">TERM OF THE DAY · TAP TO FLIP</div><div style="font-size:24px;font-weight:800;color:var(--ink);margin-top:6px">{{ c.term.term }}</div></div>
+    <div class="bk"><div style="font-size:15px">{{ c.term.explain }}</div></div>
+  </div></div>
+  {% endif %}
+  {% if c.quiz %}
+  <h3 id="quiz">Quick quiz</h3>
+  <div class="q" id="quizBox"><div class="b ink" style="margin-bottom:6px">{{ c.quiz.question }}</div>
+    {% for o in c.quiz.options %}<button data-i="{{ loop.index0 }}">{{ o }}</button>{% endfor %}
+    <div id="quizOut" class="bottom" style="display:none"></div></div>
+  {% endif %}
+</div></section>
+
+<!-- ENGAGE -->
+<section id="engage"><div class="card">
+  {% if c.poll and c.poll.options %}<h3 style="margin-top:0">{{ c.poll.question }}</h3>
+  <div class="share">{% for o in c.poll.options %}<a href="{{ poll_link(loop.index) }}">{{ o }}</a>{% endfor %}</div>{% endif %}
+  <h3>How useful was today's issue?</h3>
+  <div class="rate">{% for e, r in [("🤩", 3), ("🙂", 2), ("😐", 1)] %}<a href="{{ rate_link(r) }}" title="Rate {{ r }}">{{ e }}</a>{% endfor %}</div>
+  <h3>Share it</h3>
+  <div class="share"><a href="{{ share.whatsapp }}" target="_blank" rel="noopener">WhatsApp</a><a href="{{ share.x }}" target="_blank" rel="noopener">X</a><a href="{{ share.telegram }}" target="_blank" rel="noopener">Telegram</a><a href="{{ share.linkedin }}" target="_blank" rel="noopener">LinkedIn</a></div>
+  {% if c.signoff_ask %}<p class="b ink" style="margin-top:16px">{{ c.signoff_ask }}</p>{% endif %}
+  <p>Until tomorrow,<br>{{ s.signoff_name }} 🤝 · <a href="{{ s.subscribe_url }}">Subscribe free</a></p>
+</div></section>
+
+<!-- PRESENTED BY -->
+<section><div class="card" style="border:2px dashed #39c26b;background:#fff;color:#262626">{{ footer_block|safe }}
+  <div class="small muted" style="margin-top:10px;border-top:1px solid var(--line);padding-top:8px">Advertisement · BSE approval ref: {{ comp.promo.approval_ref }}. Registration granted by SEBI, enlistment with BSE (RAASB) and certification from NISM in no way guarantee performance of the intermediary or provide any assurance of returns to investors.</div>
+</div></section>
+
+<!-- DISCLOSURES (expandable) -->
+{% set e = comp.entity %}{% set L = comp.links %}{% set cf = comp.conflicts %}
+<section id="disclosures" class="disc">
+  <h3 style="color:var(--ink)">Important disclosures</h3>
+  <p>{{ e.name }} · SEBI Registered Research Analyst · Reg. No. {{ e.sebi_registration_no }} · BSE (RAASB) Enlistment No. {{ e.bse_enlistment_no }}. General market commentary and education, not a research recommendation or personalised advice. Registration granted by SEBI, enlistment with BSE (RAASB) and certification from NISM in no way guarantee performance of the intermediary or provide any assurance of returns to investors. Investment in securities market is subject to market risks. Read all the related documents carefully before investing.</p>
+  <details><summary>Registration details</summary><p>Type: {{ e.registration_type }} · Registered on: {{ e.registration_date }} · Registered office: {{ e.registered_office }} · Contact: {{ e.phone }}, {{ e.email }} · Principal Officer: {{ e.principal_officer }} · Compliance Officer: {{ e.compliance_officer.name }} ({{ e.compliance_officer.email }}, {{ e.compliance_officer.phone }})</p></details>
+  <details><summary>Conflicts of interest (Regulation 19)</summary><p>{% if d.conflict_hits %}{{ d.conflict_hits|join(' ') }}{% else %}As per our declaration dated {{ cf.last_reviewed }}: Stockizen Research, its partners, employees, associates and their relatives (a) have no financial interest in the companies named in this issue; (b) do not hold 1% or more of any of them as of the last month end; (c) have not received compensation or other benefits from them or any third party in connection with this issue in the past 12 months; (d) have not served as their officer, director or employee; (e) have not managed or co-managed their public offer in the past 12 months; (f) are not engaged in market making in them; and (g) have no other material conflict of interest.{% endif %}</p></details>
+  <details><summary>Use of AI</summary><p>{{ comp.ai_use }}</p></details>
+  <details><summary>Data and sources</summary><p>{{ d.source_note }} F&amp;O positioning: {{ (d.fno.source if d.fno and not d.fno.unavailable else 'NSE') }}. News is summarised from third-party publishers and linked; errors are possible, check the source before acting.</p></details>
+  <details><summary>No assured returns · investor safety</summary><p>Stockizen Research does not guarantee or assure returns, does not manage client funds or securities, never asks for trading or demat logins, OTPs or passwords, and accepts fees only through banking channels in the registered entity's name. Verify any research analyst on SEBI's list of registered intermediaries.</p></details>
+  <details><summary>Grievances</summary><p>Write to our Grievance Officer {{ e.grievance_officer.name }} at {{ e.grievance_officer.email }} ({{ e.grievance_officer.phone }}); we aim to resolve within 21 days. If unresolved, use SEBI SCORES ({{ L.scores }}) and then SMART ODR ({{ L.odr }}).</p></details>
+  {% if comp.part_time_ra_note %}<details><summary>Other services</summary><p>{{ comp.part_time_ra_note }}</p></details>{% endif %}
+  <p style="text-align:center"><a href="{{ L.disclaimer }}">Disclaimer</a> · <a href="{{ L.mitc }}">MITC</a> · <a href="{{ L.investor_charter }}">Investor Charter</a> · <a href="{{ L.complaints_data }}">Complaints data</a> · <a href="{{ L.privacy_policy }}">Privacy</a></p>
+  <p style="text-align:center">© {{ d.year }} {{ e.name }} · {{ e.registered_office }}</p>
+</section>
+</div>
+
+<script id="pageData" type="application/json">{{ page_json|safe }}</script>
+<script>
+(function(){
+var D = JSON.parse(document.getElementById('pageData').textContent);
+var $ = function(s, r){ return (r || document).querySelector(s); };
+var $$ = function(s, r){ return Array.prototype.slice.call((r || document).querySelectorAll(s)); };
+var fmt = function(v, dp){ return v == null ? 'n/a' : Number(v).toLocaleString('en-IN', {minimumFractionDigits: dp || 0, maximumFractionDigits: dp || 0}); };
+var css = function(name){ return getComputedStyle(document.documentElement).getPropertyValue(name).trim(); };
+
+/* progress bar + active pill */
+window.addEventListener('scroll', function(){
+  var h = document.documentElement; var p = h.scrollTop / (h.scrollHeight - h.clientHeight) * 100;
+  $('#progress').style.width = p + '%';
+}, {passive: true});
+if ('IntersectionObserver' in window){
+  var io = new IntersectionObserver(function(es){ es.forEach(function(e){ if (e.isIntersecting){
+    $$('#nav a').forEach(function(a){ a.classList.toggle('on', a.getAttribute('href') === '#' + e.target.id); });
+  }}); }, {rootMargin: '-40% 0px -55% 0px'});
+  $$('section[id]').forEach(function(s){ io.observe(s); });
+}
+
+/* dark mode (preference kept in this browser when allowed) */
+function setDark(on){ document.documentElement.classList.toggle('dark', on); try { localStorage.setItem('szDark', on ? '1' : '0'); } catch(e){} draw(); drawFii(); }
+try { if (localStorage.getItem('szDark') === '1') document.documentElement.classList.add('dark'); } catch(e){}
+$('#darkBtn').onclick = function(){ setDark(!document.documentElement.classList.contains('dark')); };
+$('#copyBtn').onclick = function(){
+  var b = this; var done = function(){ b.textContent = '✓ Copied'; setTimeout(function(){ b.textContent = '🔗 Copy link'; }, 1500); };
+  try { navigator.clipboard.writeText(location.href.split('#')[0]).then(done, done); } catch(e){ done(); }
+};
+
+/* chips helper */
+function chips(sel, cb){ $$(sel + ' .chip').forEach(function(c){ c.onclick = function(){
+  $$(sel + ' .chip').forEach(function(x){ x.classList.remove('on'); }); c.classList.add('on'); cb(c.dataset.k); }; }); }
+
+/* grow bars */
+setTimeout(function(){ $$('.grow').forEach(function(b){ b.style.width = b.dataset.w + '%'; }); }, 200);
+
+/* ---------- candlestick chart (SVG, no library) ---------- */
+var cur = Object.keys(D.idx)[0];
+function svgEl(tag, attrs){ var e = document.createElementNS('http://www.w3.org/2000/svg', tag); for (var k in attrs) e.setAttribute(k, attrs[k]); return e; }
+function draw(){
+  var I = D.idx[cur]; if (!I) return;
+  var box = $('#idxChart'); box.innerHTML = '';
+  var W = Math.max(320, box.clientWidth || 800), mob = W < 600, H = mob ? 320 : 380, padL = 6, padR = mob ? 112 : 128, padT = 16, padB = 28;
+  var rows = mob ? I.ohlc.slice(-40) : I.ohlc, n = rows.length;
+  var showL = $('#tLv').checked, s20 = $('#tD20').checked, s50 = $('#tD50').checked;
+  var lo = Math.min.apply(null, rows.map(function(r){ return r.l; })), hi = Math.max.apply(null, rows.map(function(r){ return r.h; }));
+  if (showL){ I.levels.forEach(function(L){ lo = Math.min(lo, L.v); hi = Math.max(hi, L.v); }); }
+  var pad = (hi - lo) * 0.06; lo -= pad; hi += pad;
+  var x = function(i){ return padL + (i + 0.5) * (W - padL - padR) / n; };
+  var y = function(v){ return padT + (hi - v) / (hi - lo) * (H - padT - padB); };
+  var svg = svgEl('svg', {viewBox: '0 0 ' + W + ' ' + H, role: 'img', 'aria-label': I.name + ' daily chart'});
+  var grid = css('--line'), muted = css('--muted'), up = css('--up'), dn = css('--dn'), ink = css('--ink');
+  for (var g = 0; g <= 4; g++){ var gv = lo + (hi - lo) * g / 4;
+    svg.appendChild(svgEl('line', {x1: padL, x2: W - padR, y1: y(gv), y2: y(gv), stroke: grid}));
+    if (g > 0 && g < 4){ var tl = svgEl('text', {x: padL + 4, y: y(gv) - 4, 'font-size': 11, fill: muted}); tl.textContent = fmt(gv); svg.appendChild(tl); } }
+  var cw = Math.max(2, (W - padL - padR) / n * 0.62);
+  rows.forEach(function(r, i){ var col = r.c >= r.o ? up : dn;
+    svg.appendChild(svgEl('line', {x1: x(i), x2: x(i), y1: y(r.h), y2: y(r.l), stroke: col, 'stroke-width': 1.2}));
+    svg.appendChild(svgEl('rect', {x: x(i) - cw / 2, y: y(Math.max(r.o, r.c)), width: cw, height: Math.max(1, Math.abs(y(r.o) - y(r.c))), fill: col})); });
+  function line(key, col){ var pts = rows.map(function(r, i){ return r[key] == null ? null : x(i) + ',' + y(r[key]); }).filter(Boolean).join(' ');
+    svg.appendChild(svgEl('polyline', {points: pts, fill: 'none', stroke: col, 'stroke-width': 2.2})); }
+  if (s20) line('d20', '#2f6fdf'); if (s50) line('d50', '#e0b400');
+  /* right-gutter tags: last close + key levels, nudged apart so they never overlap */
+  var tags = [{n: 'Close', v: I.close, k: 'close'}].concat(showL ? I.levels : []);
+  tags.sort(function(a, b){ return b.v - a.v; });
+  var lastY = -99; tags.forEach(function(L){ L.ty = Math.max(y(L.v), lastY + 17); lastY = L.ty; });
+  var over = lastY - (H - padB); if (over > 0) tags.forEach(function(L){ L.ty -= over; });
+  tags.forEach(function(L){ var col = L.k === 'sup' ? up : (L.k === 'res' ? dn : (L.k === 'close' ? ink : muted));
+    if (L.k !== 'close') svg.appendChild(svgEl('line', {x1: x(n - 16), x2: W - padR, y1: y(L.v), y2: y(L.v), stroke: col, 'stroke-dasharray': '5 4', 'stroke-width': 1.3}));
+    svg.appendChild(svgEl('line', {x1: W - padR, x2: W - padR + 6, y1: y(L.v), y2: L.ty, stroke: col}));
+    var bg = svgEl('rect', {x: W - padR + 6, y: L.ty - 8, width: padR - 8, height: 16, rx: 3, fill: L.k === 'close' ? '#111' : col}); svg.appendChild(bg);
+    var t = svgEl('text', {x: W - padR + 10, y: L.ty + 4, 'font-size': 11, fill: L.k === 'close' ? '#FFD400' : '#fff', 'font-weight': 700}); t.textContent = L.n + ' ' + fmt(L.v); svg.appendChild(t); });
+  rows.forEach(function(r, i){ if (i % Math.ceil(n / (mob ? 3 : 5)) === 0){ var t = svgEl('text', {x: x(i), y: H - 8, 'font-size': 11, fill: muted, 'text-anchor': i === 0 ? 'start' : 'middle'}); t.textContent = r.t; svg.appendChild(t); } });
+  var cross = svgEl('line', {y1: padT, y2: H - padB, stroke: ink, 'stroke-width': 1, opacity: 0}); svg.appendChild(cross);
+  box.appendChild(svg);
+  var tip = document.createElement('div'); tip.className = 'tip'; box.appendChild(tip);
+  function move(ev){ var rect = svg.getBoundingClientRect(); var cx = ((ev.touches ? ev.touches[0].clientX : ev.clientX) - rect.left) / rect.width * W;
+    var i = Math.max(0, Math.min(n - 1, Math.round((cx - padL) / ((W - padL - padR) / n) - 0.5))); var r = rows[i];
+    cross.setAttribute('x1', x(i)); cross.setAttribute('x2', x(i)); cross.setAttribute('opacity', .35);
+    var chg = i > 0 ? (r.c / rows[i - 1].c - 1) * 100 : 0;
+    tip.innerHTML = '<b>' + r.t + '</b> · ' + (chg >= 0 ? '▲ +' : '▼ ') + chg.toFixed(2) + '%<br>O ' + fmt(r.o, 2) + ' H ' + fmt(r.h, 2) + '<br>L ' + fmt(r.l, 2) + ' C ' + fmt(r.c, 2) + (r.d20 ? '<br>20 DMA ' + fmt(r.d20) : '');
+    tip.style.opacity = 1; var px = x(i) / W * rect.width; tip.style.left = (px > rect.width / 2 ? px - tip.offsetWidth - 10 : px + 10) + 'px'; tip.style.top = '10px'; }
+  function out(){ tip.style.opacity = 0; cross.setAttribute('opacity', 0); }
+  svg.addEventListener('mousemove', move); svg.addEventListener('touchmove', move, {passive: true}); svg.addEventListener('mouseleave', out); svg.addEventListener('touchend', out);
+
+  $('#idxHead').innerHTML = I.name + ' ' + fmt(I.close, 2) + ' <span class="' + (I.chg >= 0 ? 'up' : 'dn') + '">' + (I.chg >= 0 ? '▲ +' : '▼ ') + I.chg.toFixed(2) + '%</span>';
+  $('#idxSub').textContent = I.sub;
+  var pos = Math.round((I.close - I.lo52) / (I.hi52 - I.lo52) * 100);
+  $('#rangeBar').innerHTML = '<div class="small muted" style="display:flex;justify-content:space-between;gap:8px"><span>52W low <b class="ink">' + fmt(I.lo52) + '</b></span><span>52W high <b class="ink">' + fmt(I.hi52) + '</b></span></div>' +
+    '<div style="position:relative;height:10px;background:var(--soft);border-radius:5px;margin-top:4px"><div style="width:' + pos + '%;height:100%;background:var(--line);border-radius:5px"></div><div style="position:absolute;top:-3px;left:calc(' + pos + '% - 6px);width:12px;height:16px;background:var(--ink);border-radius:3px"></div></div><div class="small muted" style="text-align:center;margin-top:4px">Now at ' + pos + '% of its 52-week range</div>';
+  $('#idxNote').textContent = I.note || '';
+  $('#levelsTable').innerHTML = '<table class="t"><tr><th>LEVEL</th><th class="r">VALUE</th><th class="r">FROM CLOSE</th></tr>' + I.levels_all.map(function(L){
+    var cl = L.k === 'close'; var col = L.k === 'sup' ? 'up' : (L.k === 'res' ? 'dn' : 'ink');
+    return '<tr' + (cl ? ' style="background:#111;color:#fff"' : '') + '><td class="b ' + (cl ? '' : col) + '"' + (cl ? ' style="color:#FFD400"' : '') + '>' + (cl ? '▶ ' : '') + L.n + '</td><td class="r b">' + fmt(L.v, cl ? 2 : 0) + '</td><td class="r ' + (cl ? '' : 'muted') + '">' + (cl ? '-' : (L.d >= 0 ? '+' : '') + L.d.toFixed(2) + '%') + '</td></tr>'; }).join('') + '</table>';
+}
+chips('#idxChips', function(k){ cur = k; draw(); });
+['#tD20', '#tD50', '#tLv'].forEach(function(s){ $(s).onchange = draw; });
+
+/* ---------- FII long % history (line chart) ---------- */
+function drawFii(){
+  var el = $('#fiiChart'); if (!el || !D.fii) return; el.innerHTML = '';
+  var W = Math.max(320, el.clientWidth || 800), H = 220, pl = 34, pr = 20, pt = 20, pb = 30, h = D.fii, n = h.length;
+  var vals = h.map(function(r){ return r.p; }); var lo = Math.max(0, Math.min.apply(null, vals) - 5), hi = Math.min(100, Math.max.apply(null, vals) + 5);
+  var x = function(i){ return pl + i * (W - pl - pr) / Math.max(1, n - 1); }, y = function(v){ return pt + (hi - v) / (hi - lo) * (H - pt - pb); };
+  var svg = svgEl('svg', {viewBox: '0 0 ' + W + ' ' + H});
+  [lo, (lo + hi) / 2, hi].forEach(function(v){ svg.appendChild(svgEl('line', {x1: pl, x2: W - pr, y1: y(v), y2: y(v), stroke: css('--line')}));
+    var t = svgEl('text', {x: 2, y: y(v) + 4, 'font-size': 11, fill: css('--muted')}); t.textContent = Math.round(v) + '%'; svg.appendChild(t); });
+  svg.appendChild(svgEl('polyline', {points: h.map(function(r, i){ return x(i) + ',' + y(r.p); }).join(' '), fill: 'none', stroke: css('--ink'), 'stroke-width': 2.5}));
+  var tip = document.createElement('div'); tip.className = 'tip';
+  h.forEach(function(r, i){ var c = svgEl('circle', {cx: x(i), cy: y(r.p), r: i === n - 1 ? 7 : 5, fill: i === n - 1 ? '#FFD400' : css('--card'), stroke: css('--ink'), 'stroke-width': 2, style: 'cursor:pointer'});
+    var show = function(){ tip.innerHTML = '<b>' + r.t + '</b><br>' + r.p + '% long<br>Net ' + fmt(r.net) + ' contracts'; tip.style.opacity = 1;
+      var rect = svg.getBoundingClientRect(); var px = x(i) / W * rect.width; tip.style.left = Math.min(px, rect.width - 140) + 'px'; tip.style.top = (y(r.p) / H * rect.height + 12) + 'px'; };
+    c.addEventListener('mouseenter', show); c.addEventListener('click', show); svg.appendChild(c);
+    var t = svgEl('text', {x: x(i), y: H - 8, 'font-size': 11, fill: css('--muted'), 'text-anchor': 'middle'}); t.textContent = r.t.replace(/ \w+$/, (W < 600 ? '' : '$&')); svg.appendChild(t); });
+  svg.addEventListener('mouseleave', function(){ tip.style.opacity = 0; });
+  el.appendChild(svg); el.appendChild(tip);
+}
+
+/* ---------- positioning table with toggle ---------- */
+function posTable(k){
+  var P = D.pos; if (!P) return; var who = ['FII', 'DII', 'Pro', 'Client'];
+  var head, row;
+  if (k === 'fut'){ head = '<tr><th>WHO</th><th>LONG vs SHORT</th><th class="r">NET · DAY CHG</th></tr>';
+    row = function(w){ var p = P[w]; return '<tr' + (w === 'FII' ? ' style="background:var(--yelbg)"' : '') + '><td class="b ink">' + w + '</td><td><div class="stack"><i style="width:' + p.lp + '%;background:var(--up)"></i><i style="flex:1;background:var(--dn)"></i></div><div class="small muted">' + p.lp + '% long</div></td><td class="r"><b class="' + (p.net >= 0 ? 'up' : 'dn') + '">' + (p.net >= 0 ? '+' : '') + fmt(p.net) + '</b><br><span class="small ' + (p.chg >= 0 ? 'up' : 'dn') + '">' + (p.chg >= 0 ? '+' : '') + fmt(p.chg) + '</span></td></tr>'; }; }
+  else if (k === 'opt'){ head = '<tr><th>WHO</th><th class="r">CALLS NET</th><th class="r">PUTS NET</th></tr>';
+    row = function(w){ var p = P[w]; return '<tr><td class="b ink">' + w + '</td><td class="r ' + (p.cn >= 0 ? 'up' : 'dn') + '">' + (p.cn >= 0 ? '+' : '') + fmt(p.cn) + '</td><td class="r ' + (p.pn >= 0 ? 'up' : 'dn') + '">' + (p.pn >= 0 ? '+' : '') + fmt(p.pn) + '</td></tr>'; }; }
+  else { head = '<tr><th>WHO</th><th>STOCK FUTURES LONG vs SHORT</th></tr>';
+    row = function(w){ var p = P[w]; return '<tr><td class="b ink">' + w + '</td><td><div class="stack"><i style="width:' + p.sp + '%;background:var(--up)"></i><i style="flex:1;background:var(--dn)"></i></div><div class="small muted">' + p.sp + '% long</div></td></tr>'; }; }
+  $('#posTable').innerHTML = '<table class="t">' + head + who.map(row).join('') + '</table>' +
+    '<div class="small muted" style="margin-top:6px">' + (k === 'opt' ? 'Long minus short contracts. Net long puts + net short calls = hedged / cautious stance.' : 'Contracts, NSE participant-wise open interest. Clients and FIIs often sit on opposite sides.') + '</div>';
+}
+if ($('#posChips')){ chips('#posChips', posTable); posTable('fut'); }
+
+/* stocks filter, global filter + sort */
+chips('#stockChips', function(k){ $$('.stock').forEach(function(s){ s.style.display = (k === 'all' || s.dataset.k === k) ? '' : 'none'; }); });
+chips('#regChips', function(k){ $$('#globTable tbody tr').forEach(function(r){ r.style.display = (k === 'all' || r.dataset.g === k) ? '' : 'none'; }); });
+var dir = 1; if ($('#sortChg')) $('#sortChg').onclick = function(){ var tb = $('#globTable tbody'); var rs = $$('tr', tb);
+  rs.sort(function(a, b){ return dir * (parseFloat(b.dataset.c) - parseFloat(a.dataset.c)); }); dir = -dir; rs.forEach(function(r){ tb.appendChild(r); }); };
+
+/* chain reaction reveal */
+var fb = $$('.flowbox'); if (fb.length && 'IntersectionObserver' in window){ var io2 = new IntersectionObserver(function(es){ es.forEach(function(e){ if (e.isIntersecting){ fb.forEach(function(b, i){ setTimeout(function(){ b.classList.add('show'); }, i * 250); }); io2.disconnect(); } }); }, {threshold: .3}); io2.observe(fb[0]); } else fb.forEach(function(b){ b.classList.add('show'); });
+
+/* flip card + quiz (also answers ?a=N from the email) */
+if ($('#flip')) $('#flip').onclick = function(){ this.classList.toggle('on'); };
+function answer(i){ if (!D.quiz) return; var ok = i === D.quiz.answer;
+  $$('#quizBox button').forEach(function(b, j){ b.classList.remove('ok', 'no'); if (j === D.quiz.answer) b.classList.add('ok'); else if (j === i) b.classList.add('no'); });
+  var o = $('#quizOut'); o.style.display = 'block'; o.innerHTML = (ok ? '<b>Correct!</b> ' : '<b>Not quite.</b> ') + D.quiz.explain; }
+$$('#quizBox button').forEach(function(b){ b.onclick = function(){ answer(parseInt(b.dataset.i, 10)); }; });
+var qa = new URLSearchParams(location.search).get('a'); if (qa !== null && D.quiz){ answer(parseInt(qa, 10)); setTimeout(function(){ var q = $('#quiz'); if (q) q.scrollIntoView(); }, 300); }
+
+draw(); drawFii();
+var rz; window.addEventListener('resize', function(){ clearTimeout(rz); rz = setTimeout(function(){ draw(); drawFii(); }, 150); });
+})();
+</script>
+</body>
+</html>

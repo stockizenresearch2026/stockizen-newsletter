@@ -1,0 +1,120 @@
+{
+ "generated_at": "2026-12-03 14:45 IST",
+ "futures": [
+  {
+   "symbol": "ES=F",
+   "name": "S&P 500 futures",
+   "last": 7346.75,
+   "as_of": "Mon 30 Nov, 07:45 IST",
+   "stale": false,
+   "chg_pct": 0.53,
+   "since_nifty_close_pct": 1.37
+  },
+  {
+   "symbol": "NQ=F",
+   "name": "Nasdaq 100 futures",
+   "last": 26935.75,
+   "as_of": "Mon 30 Nov, 07:45 IST",
+   "stale": false,
+   "chg_pct": 0.64,
+   "since_nifty_close_pct": 2.07
+  },
+  {
+   "symbol": "YM=F",
+   "name": "Dow futures",
+   "last": 51004.0,
+   "as_of": "Mon 30 Nov, 07:45 IST",
+   "stale": false,
+   "chg_pct": 0.36,
+   "since_nifty_close_pct": 1.17
+  }
+ ],
+ "asia": [
+  {
+   "symbol": "^N225",
+   "name": "Nikkei 225",
+   "live": true,
+   "last": 59380.9,
+   "as_of": "Mon 30 Nov, 07:45 IST",
+   "chg_pct": -1.15
+  },
+  {
+   "symbol": "^KS11",
+   "name": "Kospi",
+   "live": true,
+   "last": 5078.05,
+   "as_of": "Mon 30 Nov, 07:45 IST",
+   "chg_pct": -2.74
+  },
+  {
+   "symbol": "^HSI",
+   "name": "Hang Seng",
+   "live": true,
+   "last": 22748.24,
+   "as_of": "Mon 30 Nov, 07:45 IST",
+   "chg_pct": -0.67
+  },
+  {
+   "symbol": "^AXJO",
+   "name": "ASX 200",
+   "live": true,
+   "last": 8929.0,
+   "as_of": "Mon 30 Nov, 07:45 IST",
+   "chg_pct": 0.0
+  }
+ ],
+ "macro": [
+  {
+   "symbol": "BZ=F",
+   "name": "Brent crude",
+   "unit": "$",
+   "last": 91.08,
+   "as_of": "Mon 30 Nov, 07:45 IST",
+   "chg_pct": -4.57
+  },
+  {
+   "symbol": "USDINR=X",
+   "name": "USD/INR",
+   "unit": "₹",
+   "last": 92.98,
+   "as_of": "Sat 28 Nov, 03:35 IST",
+   "chg_pct": 0.8
+  },
+  {
+   "symbol": "GC=F",
+   "name": "Gold",
+   "unit": "$",
+   "last": 3690.7,
+   "as_of": "Mon 30 Nov, 07:45 IST",
+   "chg_pct": 1.4
+  }
+ ],
+ "model": {
+  "a": 0.0001,
+  "b_us": 0.2716,
+  "b_nikkei": 0.0771,
+  "r2": 0.3152,
+  "err_pct": 0.4793,
+  "direction_hit": 0.6837,
+  "n": 490
+ },
+ "opening": {
+  "model_gap_pct": 0.3,
+  "implied_open": 25683,
+  "range": [
+   25561,
+   25806
+  ],
+  "inputs": {
+   "us_fut_since_close_pct": 1.37,
+   "nikkei_pct": -1.15,
+   "nikkei_live": true
+  },
+  "basis": "US futures + Asia model",
+  "gap_pct": 0.3,
+  "verdict": "Gap-up",
+  "open_est": 25684,
+  "nifty_close": 25607.2
+ },
+ "snapshot_ist": "07:45 IST, Mon 30 Nov"
+}

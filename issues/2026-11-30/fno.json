@@ -1,0 +1,115 @@
+{
+  "as_of": "2026-11-27",
+  "as_of_label": "Fri 27 Nov 2026",
+  "source": "NSE participant-wise open interest (contracts)",
+  "participants": {
+    "FII": {
+      "idx_fut_long": 36644,
+      "idx_fut_short": 129516,
+      "idx_fut_net": -92872,
+      "idx_fut_long_pct": 22.1,
+      "idx_call_net": -163977,
+      "idx_put_net": 314421,
+      "stk_fut_long_pct": 57.1,
+      "idx_fut_net_chg": -4403,
+      "idx_fut_long_chg": -1016,
+      "idx_fut_short_chg": 3387
+    },
+    "DII": {
+      "idx_fut_long": 54691,
+      "idx_fut_short": 43696,
+      "idx_fut_net": 10995,
+      "idx_fut_long_pct": 55.6,
+      "idx_call_net": 6587,
+      "idx_put_net": 45829,
+      "stk_fut_long_pct": 6.7,
+      "idx_fut_net_chg": 2446,
+      "idx_fut_long_chg": 174,
+      "idx_fut_short_chg": -2272
+    },
+    "Pro": {
+      "idx_fut_long": 25501,
+      "idx_fut_short": 33042,
+      "idx_fut_net": -7541,
+      "idx_fut_long_pct": 43.6,
+      "idx_call_net": -55649,
+      "idx_put_net": 264743,
+      "stk_fut_long_pct": 64.3,
+      "idx_fut_net_chg": -14213,
+      "idx_fut_long_chg": -10009,
+      "idx_fut_short_chg": 4204
+    },
+    "Client": {
+      "idx_fut_long": 160847,
+      "idx_fut_short": 71429,
+      "idx_fut_net": 89418,
+      "idx_fut_long_pct": 69.2,
+      "idx_call_net": 213039,
+      "idx_put_net": -624993,
+      "stk_fut_long_pct": 93.2,
+      "idx_fut_net_chg": 16170,
+      "idx_fut_long_chg": 10229,
+      "idx_fut_short_chg": -5941
+    }
+  },
+  "fii_history": [
+    {
+      "date": "19 Nov",
+      "idx_fut_long_pct": 34.1,
+      "idx_fut_net": -68247
+    },
+    {
+      "date": "20 Nov",
+      "idx_fut_long_pct": 34.1,
+      "idx_fut_net": -70454
+    },
+    {
+      "date": "23 Nov",
+      "idx_fut_long_pct": 20.1,
+      "idx_fut_net": -90949
+    },
+    {
+      "date": "25 Nov",
+      "idx_fut_long_pct": 23.8,
+      "idx_fut_net": -85230
+    },
+    {
+      "date": "26 Nov",
+      "idx_fut_long_pct": 23.0,
+      "idx_fut_net": -88469
+    },
+    {
+      "date": "27 Nov",
+      "idx_fut_long_pct": 22.1,
+      "idx_fut_net": -92872
+    }
+  ],
+  "verdict": {
+    "score": -3,
+    "label": "Cautious flows",
+    "color": "#d98a00",
+    "headline": "FIIs buy in cash, index futures short-heavy (22.1% long)",
+    "signals": [
+      {
+        "points": 2,
+        "text": "FII cash buying ₹1,634.33 cr"
+      },
+      {
+        "points": -1,
+        "text": "DII cash selling ₹556.42 cr"
+      },
+      {
+        "points": -2,
+        "text": "FII index futures 22.1% long"
+      },
+      {
+        "points": -1,
+        "text": "FIIs added shorts / cut longs in index futures (-4,403 contracts)"
+      },
+      {
+        "points": -1,
+        "text": "FIIs net short index calls and net long index puts (hedged stance)"
+      }
+    ]
+  }
+}

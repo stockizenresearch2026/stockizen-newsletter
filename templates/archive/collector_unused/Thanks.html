@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html><head><base target="_top">
+<style>
+ body{margin:0;background:#f6f6f4;font:16px/1.55 Inter,-apple-system,Segoe UI,Helvetica,Arial,sans-serif;color:#222}
+ .w{max-width:460px;margin:0 auto;padding:22px 16px}
+ .brand{display:inline-block;background:#FFD400;color:#111;font-weight:800;font-size:22px;padding:2px 10px}
+ .card{background:#fff;border:1px solid #e6e6e6;border-radius:14px;padding:20px;margin-top:14px}
+ h1{font-size:22px;margin:0 0 6px;color:#111}
+ .bar{height:10px;border-radius:5px;background:#eee;overflow:hidden;margin:4px 0 10px}.bar i{display:block;height:100%;background:#0a8a4a}
+ .row{display:flex;justify-content:space-between;font-size:14px}
+ textarea{width:100%;box-sizing:border-box;border:1.5px solid #cfcfcf;border-radius:8px;padding:10px;font:15px Inter,sans-serif;min-height:80px}
+ button{margin-top:8px;background:#111;color:#fff;border:0;border-radius:999px;padding:10px 18px;font:700 15px Inter,sans-serif;cursor:pointer}
+ .muted{color:#6b6b6b;font-size:13px}
+</style></head>
+<body><div class="w">
+ <span class="brand">Stockizen Daily</span>
+ <div class="card"><h1 id="h">Saving your vote…</h1><div id="res" class="muted"></div></div>
+ <div class="card" id="cbox" style="display:none">
+  <b id="cq">Anything we should add or cut tomorrow?</b>
+  <textarea id="c" maxlength="500" placeholder="Optional, one line is plenty"></textarea>
+  <button id="send">Send</button> <span id="sent" class="muted"></span>
+ </div>
+ <p class="muted" style="text-align:center">You can close this tab. Educational commentary only, not investment advice.</p>
+</div>
+<script>
+var P = <?!= data ?>;
+var FACES = {1:'😡',2:'😕',3:'😐',4:'🙂',5:'🤩'};
+function sid(){ var k='szv_'+P.issue+'_'+P.t, v; try{ v=localStorage.getItem(k); if(!v){ v=Math.random().toString(36).slice(2,12); localStorage.setItem(k,v);} }catch(e){ v=''; } return v; }
+P.sid = sid();
+function show(r){
+  if(!r||!r.ok){ document.getElementById('h').textContent='That link looks incomplete. Please tap the button in the email again.'; return; }
+  var h=document.getElementById('h'), res=document.getElementById('res');
+  if(P.t==='rate'){
+    h.textContent='Thanks! You rated today '+FACES[P.v]+' '+P.v+'/5';
+    res.innerHTML='Readers so far: average <b>'+r.avg+'/5</b> from '+r.n+' rating'+(r.n===1?'':'s')+'.';
+    document.getElementById('cq').textContent = P.v<=3 ? 'What would have made it more useful?' : 'What did you find most useful?';
+  } else {
+    h.textContent='Vote recorded: '+(P.l||('option '+P.v));
+    var html='', keys=Object.keys(r.counts).sort();
+    keys.forEach(function(k){ var pct=Math.round(r.counts[k]/r.n*100);
+      html+='<div class="row"><span>'+(k==String(P.v)?'<b>':'')+(r.labels[k]||('Option '+k))+(k==String(P.v)?' (you)</b>':'')+'</span><span>'+pct+'%</span></div><div class="bar"><i style="width:'+pct+'%"></i></div>'; });
+    res.innerHTML=html+'<div>'+r.n+' vote'+(r.n===1?'':'s')+' so far. Results in tomorrow\'s email.</div>';
+  }
+  document.getElementById('cbox').style.display='block';
+}
+google.script.run.withSuccessHandler(show).withFailureHandler(function(){ show(null); }).record(P);
+document.getElementById('send').onclick=function(){
+  var c=document.getElementById('c').value.trim(); if(!c) return;
+  google.script.run.withSuccessHandler(function(){ document.getElementById('sent').textContent='Thank you, Vivek reads every one.'; document.getElementById('c').disabled=true; })
+    .record({t:'comment', issue:P.issue, c:c, sid:P.sid});
+};
+</script>
+</body></html>

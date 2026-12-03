@@ -1,0 +1,58 @@
+🟢 Gap-up · Nifty line 25,694
+Stockizen Research | SEBI Registered Research Analyst INH000017675
+
+TOP NEWS
+1. Record FPI buying in November: Foreign investors put ₹1.54 lakh crore into Indian equities in November (NSDL data, includes IPOs). The streak is the market's main support.
+2. MSCI changes take effect today: Adani Green, Coforge, Groww, NTPC and LIC are among names that may see heavy volumes at the close as passive funds rebalance.
+3. SEBI eyes a platform for pre-IPO shares: SEBI is considering a regulated platform for trading pre-IPO shares; a consultation paper is due soon.
+4. SEBI examining Tata Steel-APL Apollo deal: The regulator is looking into the deal, sources say. Both stocks may stay in focus.
+5. Big week ahead: RBI policy and GDP data: The RBI's monetary policy decision and India's GDP data are due this week, alongside crude oil moves.
+
+
+OPENING CALL: Gap-up ~25,684 (+0.30%)
+  S&P 500 futures: +1.37% since Nifty close
+  Nasdaq 100 futures: +2.07% since Nifty close
+  Dow futures: +1.17% since Nifty close
+
+INDEX ANALYSIS (S1 / Pivot / R1)
+  Nifty: 25,479 / 25,694 / 25,822
+    - Above its 20 EMA (24,934) and 50 EMA (24,205): the uptrend is intact; it is also above the 10 EMA (25,443).
+    - RSI(14) 66: strong momentum, not yet overbought.
+    - Typical daily range ~367 pts.
+  Bank Nifty: 62,689 / 63,310 / 63,662
+    - Above its 20 EMA (60,764) and 50 EMA (58,517): the uptrend is intact; it is also above the 10 EMA (62,440).
+    - RSI(14) 66: strong momentum, not yet overbought.
+    - Typical daily range ~1,229 pts.
+  Sensex: 82,936 / 83,611 / 84,014
+    - Above its 20 EMA (80,898) and 50 EMA (78,186): the uptrend is intact; it is also above the 10 EMA (82,708).
+    - RSI(14) 67: strong momentum, not yet overbought.
+    - Typical daily range ~1,226 pts.
+  Base case: a range between 25,479 and 25,822 until Nifty reclaims the 25,694 pivot; respect 25,479 if it breaks.
+
+WHAT COULD HURT YOU TODAY
+- Today: MSCI index changes take effect; Tech Mahindra trades ex-bonus (1:1); Tata Sons board meets.
+- US tariff headlines: Any official word on the tariff hits export-heavy sectors first: IT, pharma, textiles.
+- FIIs are hedged (Cautious flows): Only 22.1% of their index futures are long: rallies can meet selling.
+- India VIX 16.6: Wider intraday swings than usual.
+
+STOCKS IN NEWS (news, not tips)
++ Omnitech Engineering [Order]: Development order from BrahMos Aerospace for airframe components and canister sub-assemblies; hit its upper circuit on Friday. Value not disclosed.
++ Waaree Renewable Technologies [Order]: Letter of Award for a 120 MWp solar project (module supply + EPC), to be completed in FY28.
++ Welspun Corp [Order]: About ₹2,264 crore of fresh export pipe orders since 29 Oct; global order book now about ₹50,000 crore.
++ Piramal Pharma [Regulatory]: Raised FY27 revenue-growth guidance by 450 bps to 19.5% on CDMO traction.
+- Zydus Lifesciences [Regulatory]: USFDA Complete Response Letter for its saroglitazar NDA, tied to observations at the Moraiya plant.
+- Apar Industries [Regulatory]: Maharashtra GST department investigation visit at its office and a plant on 26 Nov.
+EVENTS TODAY
+- MSCI index changes: MSCI rebalancing takes effect at today's close (Adani Green, Coforge, Groww, NTPC, LIC among names named)
+- Tech Mahindra: Trades ex-bonus (1:1) this week
+- GMR Airports (IGI stake): Blackstone sold a 1.55% stake in IGI for ₹280 crore to meet public shareholding norms
+
+FROM THE RESEARCH DESK
+Thirteen straight sessions of FII buying in cash, yet only 22% of their index futures are long. Money that buys and hedges at the same time is renting the rally, not owning it. Respect the hedge until it unwinds.
+Transforming Traders. - Team Stockizen Research
+
+Educational commentary only. Not a recommendation to buy, sell or hold any security.
+Stockizen Research | SEBI Registered Research Analyst INH000017675 | BSE Enlistment No. BSE/RA/25072024/6309
+Registration granted by SEBI, enlistment with BSE (RAASB) and certification from NISM in no way guarantee performance of the intermediary or provide any assurance of returns to investors.
+Investment in securities market is subject to market risks. Read all the related documents carefully before investing.
+Unsubscribe: {{{RESEND_UNSUBSCRIBE_URL}}}

@@ -1,0 +1,237 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light only">
+<meta name="supported-color-schemes" content="light">
+<title>{{ d.subject }}</title>
+<style>
+  body { margin:0; padding:0; background:#ffffff; }
+  body, table, td, div, p, span, a { font-family:Inter,Helvetica,Arial,sans-serif; font-variant-numeric:tabular-nums; }
+  @media (max-width: 620px) {
+    .wrap { width:100% !important; }
+    .px { padding-left:10px !important; padding-right:10px !important; }
+    .ttl { font-size:22px !important; }
+    .crd { padding:11px 12px !important; }
+    .big { font-size:24px !important; }
+    .bx { padding:16px 12px 14px !important; }
+  }
+</style>
+</head>
+{#- Stockizen 7:30: a 90-second, risk-first morning brief. -#}
+{%- set INK = "#111111" -%}{%- set BODY = "#222222" -%}{%- set MUTED = "#6b6b6b" -%}{%- set LINE = "#e6e6e6" -%}
+{%- set UPC = "#0a8a4a" -%}{%- set DNC = "#d1342f" -%}{%- set LINK = "#1a5cff" -%}
+{%- set P = "font-size:16px;line-height:1.6;color:" ~ BODY ~ ";margin:0 0 12px;" -%}
+{%- macro chg(v) -%}{%- if v is none -%}n/a{%- else -%}<span style="color:{{ UPC if v >= 0 else DNC }};font-weight:700;white-space:nowrap;">{{ '▲' if v >= 0 else '▼' }} {{ '%+.2f'|format(v) }}%</span>{%- endif -%}{%- endmacro -%}
+{%- macro section(title, anchor=None, link_text=None) -%}
+<tr><td class="px" {% if anchor %}id="{{ anchor }}" {% endif %}style="padding:28px 24px 0;">{% if anchor %}<a name="{{ anchor }}"></a>{% endif %}
+  <table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="border:2px solid #111111;border-radius:12px;"><tr><td class="bx" style="padding:22px 20px 20px;">
+  <div class="ttl" style="font-size:26px;font-weight:800;color:{{ INK }};line-height:1.2;margin-bottom:14px;letter-spacing:-.3px;">{{ title }}</div>
+  {{ caller() }}
+  </td></tr></table>
+</td></tr>
+{%- endmacro -%}
+{%- set CARD = "border:1px solid #c9cdf2;border-radius:12px;padding:12px 14px;margin:0 0 10px;background:#ffffff;" -%}
+{%- set LBL = "font-size:13px;color:#6b6b6b;margin-bottom:6px;" -%}
+{%- macro bottom(text) -%}{% if text %}<div style="margin-top:12px;background:#fff8d6;border-radius:6px;padding:10px 12px;font-size:15px;line-height:1.5;color:{{ INK }};"><b>Bottom line:</b> {{ text }}</div>{% endif %}{%- endmacro -%}
+<body style="margin:0;padding:0;background:#ffffff;">
+<div style="display:none;max-height:0;overflow:hidden;opacity:0;">{{ d.preheader }}&#8199;&#65279;&#847;&#8199;&#65279;&#847;&#8199;&#65279;&#847;&#8199;&#65279;&#847;</div>
+<table role="presentation" width="100%" cellpadding="0" cellspacing="0"><tr><td align="center" style="padding:14px 0 32px;">
+<table role="presentation" class="wrap" width="620" cellpadding="0" cellspacing="0" style="width:620px;max-width:620px;">
+{% set nf = d.index_view.NIFTY %}{% set pre = d.pre %}{% set oc = pre.opening if pre else none %}
+{%- macro hd(t) -%}<div class="ttl" style="font-size:22px;font-weight:800;color:{{ INK }};line-height:1.2;margin-bottom:12px;letter-spacing:-.2px;">{{ t }}</div>{%- endmacro -%}
+{%- macro box_open(pad="20px 18px 16px") -%}<tr><td class="px" style="padding:18px 24px 0;"><table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="border:2px solid #111111;border-radius:12px;"><tr><td class="bx" style="padding:{{ pad }};">{%- endmacro -%}
+{%- macro box_close() -%}</td></tr></table></td></tr>{%- endmacro -%}
+
+<!-- MASTHEAD -->
+<tr><td class="px" style="padding:6px 24px 0;">
+  <table role="presentation" width="100%" cellpadding="0" cellspacing="0"><tr>
+    <td valign="middle"><table role="presentation" cellpadding="0" cellspacing="0"><tr>
+      <td style="background:#FFD400;padding:2px 9px;font-size:22px;font-weight:800;color:#111111;white-space:nowrap;">Stockizen 7:30</td>
+      <td style="padding-left:6px;font-size:22px;font-weight:800;color:#111111;">━➜</td></tr></table></td>
+    <td valign="middle" align="right" style="font-size:12px;color:{{ MUTED }};white-space:nowrap;">{{ d.date_label }}<br>{{ read_min }}-min read</td>
+  </tr></table>
+  <div style="font-size:11px;color:{{ MUTED }};margin-top:6px;">{{ comp.entity.name }} · SEBI Registered Research Analyst {{ comp.entity.sebi_registration_no }} · Educational commentary, not a buy or sell recommendation.</div>
+</td></tr>
+
+<!-- 1. TODAY IN 3 LINES -->
+<tr><td class="px" style="padding:14px 24px 0;">
+  <table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="background:#111111;border-radius:12px;"><tr><td class="bx" style="padding:18px 18px 16px;">
+    <div style="font-size:11px;font-weight:800;color:#FFD400;letter-spacing:.8px;">TODAY IN 3 LINES</div>
+    {% for line in d.three %}
+    <div style="font-size:16px;line-height:1.5;color:#ffffff;padding:9px 0;{{ 'border-top:1px solid #333333;' if not loop.first }}"><b style="color:#FFD400;">{{ loop.index }}.</b> {{ line }}</div>
+    {% endfor %}
+  </td></tr></table>
+</td></tr>
+
+<!-- 2. SCORECARD: every call counted -->
+{% set sc = d.score %}
+<tr><td class="px" style="padding:10px 24px 0;">
+  <table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="border:1px solid #c9cdf2;border-radius:12px;"><tr><td class="crd" style="padding:11px 14px;font-size:14px;line-height:1.5;color:{{ BODY }};">
+    <b style="color:{{ INK }};">📊 Scorecard:</b>
+    {% if sc.last %}
+      yesterday we said <b>{{ sc.last.verdict|lower }}</b> (~{{ sc.last.est|inr0 }}); Nifty opened at <b>{{ sc.last.open|inr0 }}</b> ({{ '%+.2f'|format(sc.last.actual) }}%) {{ '✅' if sc.last.hit else '❌' }}.
+      Last {{ sc.n }} calls: <b>{{ sc.hits }}/{{ sc.n }}</b> right on direction.
+    {% elif pre and pre.model %}
+      our live record starts with today's call. In testing on {{ pre.model.n }} past sessions, the model got the opening direction right {{ '%.0f'|format(pre.model.direction_hit * 100) }}% of the time.
+    {% else %}our live record starts with today's call.{% endif %}
+  </td></tr></table>
+</td></tr>
+
+<!-- 3. OPENING CALL -->
+{% if oc and oc.verdict %}
+{{ box_open() }}
+  {{ hd("🔔 Opening call") }}
+  <table role="presentation" width="100%" cellpadding="0" cellspacing="0"><tr>
+    <td valign="middle"><span style="display:inline-block;background:{{ oc.color }};color:#ffffff;font-size:15px;font-weight:800;padding:5px 10px;border-radius:8px;">{{ oc.verdict|upper }}</span></td>
+    <td valign="middle" align="right"><div style="font-size:24px;font-weight:800;color:{{ INK }};line-height:1.1;">~{{ oc.open_est|inr0 }}</div>
+      <div style="font-size:13px;font-weight:700;color:{{ UPC if oc.pts >= 0 else DNC }};white-space:nowrap;">{{ '%+d'|format(oc.pts|round|int) }} pts · {{ '%+.2f'|format(oc.gap_pct) }}%</div></td>
+  </tr></table>
+  {% if oc.range %}<div style="font-size:13px;color:{{ MUTED }};margin-top:6px;">Likely zone {{ oc.range[0]|inr0 }} to {{ oc.range[1]|inr0 }} · prev close {{ oc.nifty_close|inr0 }}</div>{% endif %}
+  {% if oc.stale_note %}<div style="font-size:13px;color:#a06a00;margin-top:6px;">⚠ {{ oc.stale_note }}</div>{% endif %}
+  <table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="margin-top:10px;border-top:1px solid {{ LINE }};">
+  {% set rows = [] %}
+  {% for f in pre.futures if f.since_nifty_close_pct is not none %}{% set _ = rows.append((f.name|replace(' futures','')|replace('Nasdaq 100','Nasdaq') ~ ' fut', f.since_nifty_close_pct)) %}{% endfor %}
+  {% for x in pre.asia if x.live %}{% set _ = rows.append((x.name, x.chg_pct)) %}{% endfor %}
+  {% if pre.gift and pre.gift.accepted %}{% set _ = rows.append(('GIFT Nifty (adj.)', pre.gift.adj_gap_pct)) %}{% endif %}
+  {% for name, v in rows %}{% if loop.index0 is even %}<tr>{% endif %}
+    <td width="50%" style="padding:7px 0;font-size:14px;color:{{ BODY }};">{{ name }} <b style="color:{{ UPC if v >= 0 else DNC }};">{{ '%+.2f'|format(v) }}%</b></td>
+  {% if loop.index0 is odd or loop.last %}</tr>{% endif %}{% endfor %}
+  </table>
+  <div style="font-size:11px;color:{{ MUTED }};margin-top:6px;line-height:1.5;">US futures: change since Nifty's 3:30 pm close. Live at {{ pre.snapshot_ist.split(',')[0] }}. An estimate, not a promise.</div>
+{{ box_close() }}
+{% endif %}
+
+<!-- 4. INDEX ANALYSIS: Nifty, Bank Nifty, Sensex (charts + read + levels + expiry) -->
+{{ box_open() }}
+  {{ hd("📈 Index analysis") }}
+  {% for e in d.expiry_cards %}
+  <div style="background:#fff8d6;border:1px solid #f0d96b;border-radius:10px;padding:10px 12px;margin-bottom:12px;font-size:14px;line-height:1.5;color:{{ INK }};">
+    <b>⏳ {{ e.name }} weekly expiry today ({{ e.exch }}).</b>{% if e.move %} Expected move ±{{ e.move|inr0 }} pts ({{ e.range[0]|inr0 }} to {{ e.range[1]|inr0 }}).{% endif %}{% if e.rows %} Big strikes: {% for lab, v, k in e.rows %}{{ lab|lower }} {{ v|inr0 }}{{ ', ' if not loop.last }}{% endfor %}.{% endif %}
+    <span style="color:{{ MUTED }};"> SEBI's studies show most individual F&amp;O traders lose money.</span></div>
+  {% endfor %}
+  {% for ic in d.index_cards %}{% set t = ic.t %}
+  <div style="{{ 'border-top:2px solid #111111;padding-top:16px;margin-top:16px;' if not loop.first }}">
+    <table role="presentation" width="100%" cellpadding="0" cellspacing="0"><tr>
+      <td valign="top"><div style="font-size:18px;font-weight:800;color:{{ INK }};">{{ ic.name }}</div>
+        <div style="font-size:14px;color:{{ BODY }};">{{ t.close|inr }} {{ chg(t.change_pct) }}{% if ic.implied %} · <span style="white-space:nowrap;">open seen ~{{ ic.implied|inr0 }}</span>{% endif %}</div></td>
+      {% if ic.tag %}<td valign="top" align="right"><span style="display:inline-block;font-size:11px;font-weight:800;padding:3px 8px;border-radius:6px;white-space:nowrap;{{ 'background:#111111;color:#FFD400;' if ic.tag == 'EXPIRY TODAY' else 'background:#f6f6f4;color:' ~ MUTED ~ ';' }}">{{ ic.tag }}</span></td>{% endif %}
+    </tr></table>
+    {% if ic.chart %}<img src="{{ img(ic.chart) }}" width="540" alt="{{ ic.name }}: last 20 sessions with today's levels" style="display:block;width:100%;max-width:540px;height:auto;border:1px solid #c9cdf2;border-radius:10px;margin-top:10px;">{% endif %}
+    <table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="margin-top:10px;"><tr>
+      <td width="33%" align="center" style="padding:7px 2px;background:#e9f6ec;border-radius:8px 0 0 8px;"><div style="font-size:10px;font-weight:800;color:{{ UPC }};">S1</div><div style="font-size:16px;font-weight:800;color:{{ UPC }};">{{ t.s1|inr0 }}</div></td>
+      <td width="34%" align="center" style="padding:7px 2px;background:#111111;"><div style="font-size:10px;font-weight:800;color:#FFD400;">PIVOT</div><div style="font-size:16px;font-weight:800;color:#ffffff;">{{ t.pivot|inr0 }}</div></td>
+      <td width="33%" align="center" style="padding:7px 2px;background:#fdecec;border-radius:0 8px 8px 0;"><div style="font-size:10px;font-weight:800;color:{{ DNC }};">R1</div><div style="font-size:16px;font-weight:800;color:{{ DNC }};">{{ t.r1|inr0 }}</div></td>
+    </tr></table>
+    {% for line in ic.read %}<div style="font-size:14px;line-height:1.5;color:{{ BODY }};margin-top:6px;">➤ {{ line }}</div>{% endfor %}
+    {% if ic.walls.call_wall and ic.walls.put_base %}<div style="font-size:14px;line-height:1.5;color:{{ BODY }};margin-top:6px;">➤ Option walls: put base <b style="color:{{ UPC }};">{{ ic.walls.put_base|inr0 }}</b> · call wall <b style="color:{{ DNC }};">{{ ic.walls.call_wall|inr0 }}</b>{% if ic.walls.pcr %} · PCR {{ ic.walls.pcr }}{% endif %}</div>{% endif %}
+    {% if ic.key == 'NIFTY' %}<div style="font-size:14px;color:{{ INK }};margin-top:8px;background:#f6f6f4;border-radius:8px;padding:9px 12px;line-height:1.5;">{{ d.plan_base }}</div>{% endif %}
+  </div>
+  {% endfor %}
+  <div style="font-size:11px;color:{{ MUTED }};margin-top:12px;">Levels from the last session's high, low and close; option walls from the nearest weekly expiry. Reference zones for education, not trade calls.</div>
+{{ box_close() }}
+
+<!-- 5. WHAT COULD HURT YOU TODAY -->
+{% if d.risks %}
+{{ box_open() }}
+  {{ hd("⚠️ What could hurt you today") }}
+  {% for r in d.risks %}
+  <div style="padding:9px 0;{{ 'border-top:1px solid ' ~ LINE ~ ';' if not loop.first }}font-size:15px;line-height:1.5;color:{{ BODY }};">
+    {{ r.icon }} <b style="color:{{ INK }};">{{ r.title }}{{ ':' if r.text }}</b> {{ r.text }}</div>
+  {% endfor %}
+{{ box_close() }}
+{% endif %}
+
+<!-- 6. STOCKS IN NEWS (detailed list) -->
+{% set pos = (d.ks.positive_triggers or [])[:6] %}{% set neg = (d.ks.negative_triggers or [])[:4] %}{% set evs = (d.ks.events or [])[:6] %}
+{% if pos or neg or evs %}
+{{ box_open() }}
+  {{ hd("📌 Stocks in news") }}
+  {% for grp, items, up in [("POSITIVE NEWS", pos, true), ("NEGATIVE NEWS", neg, false)] if items %}
+  <div style="font-size:11px;font-weight:800;letter-spacing:.8px;color:{{ UPC if up else DNC }};margin:{{ '0' if loop.first else '14px' }} 0 6px;">{{ '↑' if up else '↓' }} {{ grp }} ({{ items|length }})</div>
+  {% for it in items %}
+  <div class="crd" style="{{ CARD }}">
+    <table role="presentation" width="100%" cellpadding="0" cellspacing="0"><tr>
+      <td valign="top"><div style="font-size:15px;font-weight:800;color:{{ INK }};">{{ it.name }}</div>
+        <div style="font-size:12px;color:{{ MUTED }};">{{ it.symbols|join(', ') if it.symbols else 'not NSE-listed' }}{% if it.type %} · {{ it.type }}{% endif %}</div></td>
+      {% set q = d.stocks[it.symbols[0]] if it.symbols and it.symbols[0] in d.stocks else none %}
+      {% if q %}<td valign="top" align="right" style="white-space:nowrap;"><div style="font-size:14px;font-weight:700;color:{{ INK }};">₹{{ q.last|inr }}</div>
+        <div style="font-size:12px;">{{ chg(q.change_pct) }}</div><div style="font-size:11px;color:{{ MUTED }};">1M {{ '%+.1f'|format(q.month_change_pct) }}%</div></td>{% endif %}
+    </tr></table>
+    <div style="font-size:14px;line-height:1.5;color:{{ BODY }};margin-top:6px;">{{ it.text }}</div>
+    {% if it.status %}<div style="font-size:13px;line-height:1.5;color:{{ INK }};margin-top:4px;"><b>👀 Watch:</b> {{ it.status|unwatch }}</div>{% endif %}
+    {% if it.link %}<div style="font-size:12px;margin-top:4px;"><a href="{{ it.link }}" style="color:{{ LINK }};text-decoration:none;">Source →</a></div>{% endif %}
+  </div>
+  {% endfor %}
+  {% endfor %}
+  {% if evs %}
+  <div style="font-size:11px;font-weight:800;letter-spacing:.8px;color:{{ INK }};margin:14px 0 6px;">📅 EVENTS TODAY ({{ evs|length }})</div>
+  <div class="crd" style="{{ CARD }}padding:4px 14px;">
+  {% for ev in evs %}
+    <div style="padding:9px 0;{{ 'border-top:1px solid ' ~ LINE ~ ';' if not loop.first }}font-size:14px;line-height:1.5;color:{{ BODY }};"><b style="color:{{ INK }};">{{ ev.name }}</b>{% if ev.symbols %} <span style="font-size:12px;color:{{ MUTED }};">{{ ev.symbols|join(', ') }}</span>{% endif %}<br>{{ ev.event }}{% if ev.link %} <a href="{{ ev.link }}" style="color:{{ LINK }};text-decoration:none;font-size:12px;">Source</a>{% endif %}</div>
+  {% endfor %}
+  </div>
+  {% endif %}
+  <div style="font-size:11px;color:{{ MUTED }};margin-top:6px;line-height:1.5;">News and events, not tips or recommendations. Prices are the last session's close (NSE, delayed). {% if d.conflict_hits %}{{ d.conflict_hits|join(' ') }}{% else %}No conflict of interest declared for these companies ({{ comp.conflicts.last_reviewed }}).{% endif %}</div>
+{{ box_close() }}
+{% endif %}
+
+<!-- 7. VIVEK'S NOTE -->
+{% if c.note %}
+<tr><td class="px" style="padding:18px 24px 0;">
+  <table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="background:#fff8d6;border-radius:12px;"><tr><td class="bx" style="padding:16px 18px;">
+    <div style="font-size:11px;font-weight:800;color:{{ MUTED }};letter-spacing:.8px;">✍️ VIVEK'S NOTE</div>
+    <div style="font-size:16px;line-height:1.6;color:{{ INK }};margin-top:6px;">{{ c.note }}</div>
+    <div style="font-size:14px;color:{{ BODY }};margin-top:8px;">Save Capital. Save Self.<br>{{ s.signoff_name }}</div>
+  </td></tr></table>
+</td></tr>
+{% endif %}
+
+<!-- THIS WEEK + SIGN-OFF -->
+<tr><td class="px" style="padding:16px 24px 0;font-size:13px;line-height:1.6;color:{{ BODY }};">
+  {% if d.coming_up %}<b style="color:{{ INK }};">This week:</b> {% for e in d.calendar_links if e.day in d.coming_up|map(attribute='day')|list %}{{ e.day }}, {{ e.event|replace(' (NSE)','')|replace(' (BSE)','') }}{% if e.gcal %} <a href="{{ e.gcal }}" style="color:{{ LINK }};text-decoration:none;">+cal</a>{% endif %}{{ ' · ' if not loop.last }}{% endfor %}<br>{% endif %}
+  <span style="color:{{ MUTED }};">Reply to this email with feedback; I read every one. Forwarded this? <a href="{{ s.subscribe_url }}" style="color:{{ LINK }};">Subscribe free</a>.</span>
+</td></tr>
+
+<!-- PRESENTED BY (approved advertisement, kept after the editorial) -->
+<tr><td class="px" style="padding:30px 24px 0;">
+  <table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="border:2px dashed #39c26b;border-radius:10px;"><tr><td style="padding:16px 18px 12px;">{{ footer_block|safe }}
+    <div style="font-size:11px;line-height:1.5;color:{{ MUTED }};margin-top:10px;padding-top:8px;border-top:1px solid {{ LINE }};">Advertisement · BSE approval ref: {{ comp.promo.approval_ref }}. Registration granted by SEBI, enlistment with BSE (RAASB) and certification from NISM in no way guarantee performance of the intermediary or provide any assurance of returns to investors.</div>
+  </td></tr></table>
+</td></tr>
+
+<!-- COMPACT DISCLOSURES -->
+<tr><td class="px" style="padding:30px 24px 0;font-size:11px;line-height:1.65;color:#7a7a7a;">
+  <div style="text-align:center;font-size:14px;margin-bottom:16px;">
+    {% for so in s.socials %}<a href="{{ so.url }}" style="color:{{ INK }};text-decoration:none;font-weight:600;">{{ so.name }}</a>{{ " &nbsp;·&nbsp; "|safe if not loop.last }}{% endfor %}
+  </div>
+  <b style="color:#555555;">Disclosures.</b>
+  {{ comp.entity.name }}, SEBI Registered Research Analyst, Reg. No. {{ comp.entity.sebi_registration_no }}, BSE (RAASB) Enlistment No. {{ comp.entity.bse_enlistment_no }}.
+  General market commentary and education, not a research recommendation or personal advice.
+  Registration granted by SEBI, enlistment with BSE (RAASB) and certification from NISM in no way guarantee performance of the intermediary or provide any assurance of returns to investors. Investment in securities market is subject to market risks. Read all the related documents carefully before investing.
+  {% if d.conflict_hits %}{{ d.conflict_hits|join(' ') }}{% else %}No financial interest or material conflict in companies named (declaration {{ comp.conflicts.last_reviewed }}).{% endif %}
+  Prepared with AI tools; responsibility rests with {{ comp.entity.name }}. {{ d.source_note }}
+  Grievances: {{ comp.entity.grievance_officer.email }}, then <a href="{{ comp.links.scores }}" style="color:#7a7a7a;">SEBI SCORES</a> and <a href="{{ comp.links.odr }}" style="color:#7a7a7a;">SMART ODR</a>.
+  {% set e = comp.entity %}
+  <div style="margin-top:8px;"><b style="color:#555555;">Registration.</b> Type: {{ e.registration_type }} · Registered on {{ e.registration_date }} · {{ e.registered_office }} · {{ e.phone }}, {{ e.email }} · Principal Officer: {{ e.principal_officer }} · Compliance Officer: {{ e.compliance_officer.name }} ({{ e.compliance_officer.email }}, {{ e.compliance_officer.phone }}) · Grievance Officer: {{ e.grievance_officer.name }} ({{ e.grievance_officer.email }}, {{ e.grievance_officer.phone }}); complaints are acknowledged within 2 working days and resolved within 21 days. Escalation: <a href="{{ comp.links.grievance }}" style="color:#7a7a7a;">grievance redressal</a>.</div>
+  {% if not d.conflict_hits %}<div style="margin-top:6px;"><b style="color:#555555;">Conflicts (Reg. 19).</b> As per our declaration dated {{ comp.conflicts.last_reviewed }}, Stockizen Research, its partners, employees, associates and their relatives have no financial interest in, and do not hold 1% or more of, the companies named; have received no compensation from them or any third party for this issue in the past 12 months; have not served as their officer, director or employee; have not managed their public offer in the past 12 months; and are not market makers in them.</div>{% endif %}
+  <div style="margin-top:6px;"><b style="color:#555555;">Investor safety.</b> We do not assure returns, manage funds, or ask for trading/demat logins, OTPs or passwords. Fees are accepted only through banking channels in the registered entity's name.</div>
+  <div style="margin-top:8px;text-align:center;">
+    <a href="{{ comp.links.disclaimer }}" style="color:#7a7a7a;">Disclaimer</a> ·
+    <a href="{{ comp.links.mitc }}" style="color:#7a7a7a;">MITC</a> ·
+    <a href="{{ comp.links.investor_charter }}" style="color:#7a7a7a;">Investor Charter</a> ·
+    <a href="{{ comp.links.privacy_policy }}" style="color:#7a7a7a;">Privacy</a> ·
+    <a href="{{ comp.links.grievance }}" style="color:#7a7a7a;">Grievances</a> ·
+    <a href="{{ comp.links.refund_policy }}" style="color:#7a7a7a;">Refund policy</a>
+  </div>
+  <div style="margin-top:10px;text-align:center;color:#9a9a9a;">
+    <a href="{{ unsubscribe_url }}" style="color:#9a9a9a;">Unsubscribe or update preferences</a><br>
+    © {{ d.year }} {{ comp.entity.name }} · {{ comp.entity.registered_office }}
+  </div>
+</td></tr>
+
+</table>
+</td></tr></table>
+</body>
+</html>
